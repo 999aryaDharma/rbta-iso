@@ -1,0 +1,60 @@
+{
+ "test": {
+  "per_seed_escalate_min_med_max": [
+   0,
+   18,
+   442
+  ],
+  "cons50_seeds0_49": 17,
+  "cons50_seeds50_99": 16,
+  "jaccard_A_B": 0.941,
+  "cons50_all100": 16,
+  "cons_ids": [
+   1269,
+   1270,
+   2384,
+   2407,
+   13872,
+   13874,
+   13897,
+   13996,
+   14277,
+   14741,
+   14746,
+   15004,
+   15093,
+   15463,
+   15471,
+   15472
+  ]
+ },
+ "new": {
+  "per_seed_escalate_min_med_max": [
+   0,
+   2112,
+   4585
+  ],
+  "cons50_seeds0_49": 2180,
+  "cons50_seeds50_99": 2140,
+  "jaccard_A_B": 0.966,
+  "cons50_all100": 2154,
+  "cons_by_agent": {
+   "elsa": 1853,
+   "pusatkarir": 247,
+   "wazuh-soc": 16,
+   "e-kuesioner": 14,
+   "agent-test": 8,
+   "sads": 6,
+   "siput": 6,
+   "test-n8n": 4
+  },
+  "cons_pct": 9.54
+ },
+ "theta_quantiles": [
+  0.7461,
+  0.8676,
+  0.8931,
+  0.9373,
+  1.0292
+ ]
+}

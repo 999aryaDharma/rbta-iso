@@ -1,0 +1,60 @@
+{
+  "n": 2900026,
+  "start": "2026-04-02 08:32:45.670000+00:00",
+  "end": "2026-08-20 23:59:12.338000+00:00",
+  "agents": {
+    "pusatkarir": 933784,
+    "sads": 932781,
+    "elsa": 892213,
+    "e-kuesioner": 76748,
+    "siput": 55517,
+    "agent-test": 5050,
+    "wazuh-soc": 3011,
+    "proxy-manager": 574,
+    "test-n8n": 348
+  },
+  "n_agents": 9,
+  "n_groups": 17,
+  "groups": {
+    "attack": 1684918,
+    "syscheck": 903535,
+    "web": 261352,
+    "apache": 33448,
+    "syslog": 3443,
+    "virus": 3335,
+    "rootcheck": 2318,
+    "vulnerability-detector": 2207,
+    "sca": 2075,
+    "pam": 1920,
+    "ossec": 674,
+    "docker": 323,
+    "authentication_failed": 232,
+    "wazuh": 182,
+    "local": 42,
+    "stats": 16,
+    "access_control": 6
+  },
+  "mitre_alerts": 1274201,
+  "level_dist": {
+    "3": 134727,
+    "4": 1415,
+    "5": 1484057,
+    "6": 1193,
+    "7": 701953,
+    "8": 2,
+    "9": 92,
+    "10": 369470,
+    "11": 159,
+    "12": 206958
+  },
+  "daily": {
+    "mean": 20567.560283687944,
+    "median": 13028.0,
+    "max": 106798,
+    "max_day": "2026-06-24",
+    "days": 141,
+    "zero_days": 10,
+    "tukey_theta": 92560.0,
+    "days_above_theta": 2
+  }
+}

@@ -1,0 +1,49 @@
+{
+ "with_flush_idle": {
+  "label": "flush_idle",
+  "meta": 16098,
+  "exact_match_pct": 99.14,
+  "drained_at_end": 12,
+  "lat_after_last_member_s": {
+   "p50": 707.432,
+   "p90": 1219.749,
+   "p99": 1800.7319499999992,
+   "max": 3612.663
+  },
+  "lat_after_first_member_s": {
+   "p50": 801.8195000000001,
+   "p90": 1648.02,
+   "p99": 3651.5202,
+   "max": 5984.152
+  },
+  "escalated": 22,
+  "escalated_lat_after_last_s": {
+   "p50": 911.4465,
+   "max": 1534.784
+  }
+ },
+ "without_flush": {
+  "label": "no_flush",
+  "meta": 16003,
+  "exact_match_pct": 100.0,
+  "drained_at_end": 83,
+  "lat_after_last_member_s": {
+   "p50": 3601.666,
+   "p90": 35871.910500000035,
+   "p99": 204358.1748999977,
+   "max": 3771408.472
+  },
+  "lat_after_first_member_s": {
+   "p50": 3604.2889999999998,
+   "p90": 35871.948500000035,
+   "p99": 204367.90299999772,
+   "max": 3771408.472
+  },
+  "escalated": 22,
+  "escalated_lat_after_last_s": {
+   "p50": 6440.3825,
+   "max": 523785.756
+  }
+ },
+ "flush_runtime_s": 2.4
+}

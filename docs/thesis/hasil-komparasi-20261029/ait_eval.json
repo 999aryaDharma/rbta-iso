@@ -1,0 +1,5088 @@
+{
+ "protocol": "Validasi eksternal AIT-ADS, satu protokol untuk semua kombinasi.\nPer skenario: model dilatih hanya pada periode sebelum serangan pertama (75% reference, 25% calibration), dibekukan,\nlalu menilai seluruh periode sesudahnya. Label = rentang waktu fase serangan dari labels.csv.\n\nMetrik:\n- insiden (fase) tertangkap: ada >= 1 meta-alert dieskalasi yang MEMUAT alert fase itu (versi ketat)\n- presisi meta-alert: eskalasi yang memuat alert serangan / total eskalasi, dibanding tingkat dasar\n- P/R/F1 tingkat alert: dihitung pada alert mentah di dalam meta-alert yang dieskalasi\n- beban: eskalasi per hari, ARR, pencampuran meta-alert serangan dengan alert non-serangan\n- stabilitas: fase tertangkap per seed (20 seed) dan konsensus (>= 50% seed)\n",
+ "scenarios": {
+  "fox": {
+   "test_alerts": 438337,
+   "attack_alerts": 412240,
+   "phases_with_alerts": 7,
+   "test_days": 2.617,
+   "ref_alerts": 18139,
+   "cal_alerts": 6047
+  },
+  "harrison": {
+   "test_alerts": 431775,
+   "attack_alerts": 421980,
+   "phases_with_alerts": 10,
+   "test_days": 0.696,
+   "ref_alerts": 113984,
+   "cal_alerts": 37995
+  },
+  "russellmitchell": {
+   "test_alerts": 16121,
+   "attack_alerts": 8537,
+   "phases_with_alerts": 8,
+   "test_days": 0.843,
+   "ref_alerts": 19025,
+   "cal_alerts": 6342
+  },
+  "santos": {
+   "test_alerts": 38555,
+   "attack_alerts": 9569,
+   "phases_with_alerts": 9,
+   "test_days": 1.64,
+   "ref_alerts": 65968,
+   "cal_alerts": 21990
+  },
+  "shaw": {
+   "test_alerts": 30364,
+   "attack_alerts": 5966,
+   "phases_with_alerts": 8,
+   "test_days": 2.096,
+   "ref_alerts": 28631,
+   "cal_alerts": 9544
+  },
+  "wardbeck": {
+   "test_alerts": 55305,
+   "attack_alerts": 6069,
+   "phases_with_alerts": 9,
+   "test_days": 3.035,
+   "ref_alerts": 24674,
+   "cal_alerts": 8225
+  },
+  "wheeler": {
+   "test_alerts": 494305,
+   "attack_alerts": 420981,
+   "phases_with_alerts": 8,
+   "test_days": 1.752,
+   "ref_alerts": 82225,
+   "cal_alerts": 27409
+  },
+  "wilson": {
+   "test_alerts": 505537,
+   "attack_alerts": 432182,
+   "phases_with_alerts": 9,
+   "test_days": 2.542,
+   "ref_alerts": 89824,
+   "cal_alerts": 29942
+  }
+ },
+ "combos": {
+  "K1": {
+   "per_scenario": {
+    "fox": {
+     "units": 610,
+     "attack_units": 53,
+     "attack_units_mixed": 7,
+     "theta": 0.7390205804089558,
+     "seed42": {
+      "escalate": 56,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 11,
+      "esc_alerts": 417617,
+      "esc_attack_alerts": 410676
+     },
+     "consensus": {
+      "escalate": 30,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 9,
+      "esc_alerts": 415605,
+      "esc_attack_alerts": 410669
+     },
+     "phases_per_seed": [
+      5,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      4,
+      4,
+      4,
+      4,
+      5,
+      4,
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "sev10": {
+      "escalate": 63,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 9,
+      "esc_alerts": 40353,
+      "esc_attack_alerts": 30583
+     },
+     "aggregate_sec": 3.18
+    },
+    "harrison": {
+     "units": 156,
+     "attack_units": 57,
+     "attack_units_mixed": 14,
+     "theta": 0.8720861840322349,
+     "seed42": {
+      "escalate": 18,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 415561,
+      "esc_attack_alerts": 415439
+     },
+     "consensus": {
+      "escalate": 18,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 415561,
+      "esc_attack_alerts": 415439
+     },
+     "phases_per_seed": [
+      6,
+      6,
+      6,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      5
+     ],
+     "sev10": {
+      "escalate": 30,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "service_stop",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 16,
+      "esc_alerts": 39250,
+      "esc_attack_alerts": 34660
+     },
+     "aggregate_sec": 3.63
+    },
+    "russellmitchell": {
+     "units": 247,
+     "attack_units": 49,
+     "attack_units_mixed": 6,
+     "theta": 0.8526874269236422,
+     "seed42": {
+      "escalate": 8,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 4,
+      "esc_alerts": 7973,
+      "esc_attack_alerts": 7639
+     },
+     "consensus": {
+      "escalate": 8,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 4,
+      "esc_alerts": 7973,
+      "esc_attack_alerts": 7639
+     },
+     "phases_per_seed": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      1,
+      4,
+      4
+     ],
+     "sev10": {
+      "escalate": 29,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 3546,
+      "esc_attack_alerts": 751
+     },
+     "aggregate_sec": 0.29
+    },
+    "santos": {
+     "units": 348,
+     "attack_units": 43,
+     "attack_units_mixed": 5,
+     "theta": 0.8073714784941668,
+     "seed42": {
+      "escalate": 42,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 15,
+      "esc_alerts": 7406,
+      "esc_attack_alerts": 7250
+     },
+     "consensus": {
+      "escalate": 42,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 15,
+      "esc_alerts": 7406,
+      "esc_attack_alerts": 7250
+     },
+     "phases_per_seed": [
+      8,
+      8,
+      8,
+      8,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      7,
+      8,
+      8,
+      8,
+      8
+     ],
+     "sev10": {
+      "escalate": 53,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 8,
+      "esc_alerts": 15804,
+      "esc_attack_alerts": 1313
+     },
+     "aggregate_sec": 0.9
+    },
+    "shaw": {
+     "units": 507,
+     "attack_units": 21,
+     "attack_units_mixed": 2,
+     "theta": 1.1005607795706862,
+     "seed42": {
+      "escalate": 2,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 70,
+      "esc_attack_alerts": 0
+     },
+     "consensus": {
+      "escalate": 2,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 70,
+      "esc_attack_alerts": 0
+     },
+     "phases_per_seed": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sev10": {
+      "escalate": 68,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "wpscan"
+      ],
+      "esc_with_attack": 2,
+      "esc_alerts": 13424,
+      "esc_attack_alerts": 770
+     },
+     "aggregate_sec": 0.52
+    },
+    "wardbeck": {
+     "units": 961,
+     "attack_units": 36,
+     "attack_units_mixed": 7,
+     "theta": 1.0279195748592087,
+     "seed42": {
+      "escalate": 10,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 3,
+      "esc_alerts": 4867,
+      "esc_attack_alerts": 4842
+     },
+     "consensus": {
+      "escalate": 5,
+      "phases_caught": [
+       "dirb",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 1,
+      "esc_alerts": 4844,
+      "esc_attack_alerts": 4832
+     },
+     "phases_per_seed": [
+      3,
+      3,
+      3,
+      3,
+      0,
+      3,
+      3,
+      3,
+      3,
+      4,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      4,
+      3,
+      3,
+      3
+     ],
+     "sev10": {
+      "escalate": 123,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 6,
+      "esc_alerts": 26974,
+      "esc_attack_alerts": 732
+     },
+     "aggregate_sec": 0.65
+    },
+    "wheeler": {
+     "units": 570,
+     "attack_units": 41,
+     "attack_units_mixed": 13,
+     "theta": 0.854610640903136,
+     "seed42": {
+      "escalate": 18,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 2,
+      "esc_alerts": 388265,
+      "esc_attack_alerts": 388145
+     },
+     "consensus": {
+      "escalate": 17,
+      "phases_caught": [
+       "dirb",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 1,
+      "esc_alerts": 388261,
+      "esc_attack_alerts": 388141
+     },
+     "phases_per_seed": [
+      3,
+      3,
+      3,
+      5,
+      3,
+      3,
+      5,
+      3,
+      3,
+      5,
+      5,
+      3,
+      3,
+      3,
+      3,
+      3,
+      5,
+      3,
+      3,
+      3
+     ],
+     "sev10": {
+      "escalate": 108,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 13,
+      "esc_alerts": 85935,
+      "esc_attack_alerts": 32517
+     },
+     "aggregate_sec": 4.09
+    },
+    "wilson": {
+     "units": 575,
+     "attack_units": 48,
+     "attack_units_mixed": 16,
+     "theta": 0.6790434497446978,
+     "seed42": {
+      "escalate": 14,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 427019,
+      "esc_attack_alerts": 426969
+     },
+     "consensus": {
+      "escalate": 14,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 6,
+      "esc_alerts": 426998,
+      "esc_attack_alerts": 426944
+     },
+     "phases_per_seed": [
+      5,
+      6,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      7,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "sev10": {
+      "escalate": 122,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 11,
+      "esc_alerts": 79512,
+      "esc_attack_alerts": 34584
+     },
+     "aggregate_sec": 4.66
+    }
+   }
+  },
+  "K2": {
+   "per_scenario": {
+    "fox": {
+     "units": 1099,
+     "attack_units": 85,
+     "attack_units_mixed": 1,
+     "theta": 0.9063696229539612,
+     "seed42": {
+      "escalate": 18,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 31056,
+      "esc_attack_alerts": 29963
+     },
+     "consensus": {
+      "escalate": 28,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 13,
+      "esc_alerts": 412034,
+      "esc_attack_alerts": 410643
+     },
+     "phases_per_seed": [
+      4,
+      5,
+      4,
+      4,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "sev10": {
+      "escalate": 91,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 14,
+      "esc_alerts": 38955,
+      "esc_attack_alerts": 30537
+     },
+     "aggregate_sec": 0.86
+    },
+    "harrison": {
+     "units": 401,
+     "attack_units": 153,
+     "attack_units_mixed": 14,
+     "theta": 0.8224061933556155,
+     "seed42": {
+      "escalate": 18,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 11,
+      "esc_alerts": 415465,
+      "esc_attack_alerts": 415415
+     },
+     "consensus": {
+      "escalate": 19,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 12,
+      "esc_alerts": 415455,
+      "esc_attack_alerts": 415405
+     },
+     "phases_per_seed": [
+      4,
+      4,
+      5,
+      4,
+      5,
+      5,
+      5,
+      5,
+      4,
+      5,
+      5,
+      3,
+      4,
+      5,
+      5,
+      5,
+      5,
+      4,
+      3,
+      5
+     ],
+     "sev10": {
+      "escalate": 63,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "service_stop",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 28,
+      "esc_alerts": 36278,
+      "esc_attack_alerts": 32786
+     },
+     "aggregate_sec": 0.93
+    },
+    "russellmitchell": {
+     "units": 355,
+     "attack_units": 59,
+     "attack_units_mixed": 3,
+     "theta": 0.7157179436688973,
+     "seed42": {
+      "escalate": 16,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 6,
+      "esc_alerts": 8274,
+      "esc_attack_alerts": 7657
+     },
+     "consensus": {
+      "escalate": 26,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 16,
+      "esc_alerts": 8284,
+      "esc_attack_alerts": 7667
+     },
+     "phases_per_seed": [
+      4,
+      4,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "sev10": {
+      "escalate": 31,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 2654,
+      "esc_attack_alerts": 717
+     },
+     "aggregate_sec": 0.09
+    },
+    "santos": {
+     "units": 769,
+     "attack_units": 67,
+     "attack_units_mixed": 4,
+     "theta": 0.7594700939071222,
+     "seed42": {
+      "escalate": 45,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 15,
+      "esc_alerts": 8109,
+      "esc_attack_alerts": 7776
+     },
+     "consensus": {
+      "escalate": 37,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 13,
+      "esc_alerts": 7888,
+      "esc_attack_alerts": 7764
+     },
+     "phases_per_seed": [
+      6,
+      6,
+      6,
+      7,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "sev10": {
+      "escalate": 117,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 13,
+      "esc_alerts": 13072,
+      "esc_attack_alerts": 1241
+     },
+     "aggregate_sec": 0.31
+    },
+    "shaw": {
+     "units": 723,
+     "attack_units": 28,
+     "attack_units_mixed": 2,
+     "theta": 0.8713082973863595,
+     "seed42": {
+      "escalate": 47,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 4,
+      "esc_alerts": 9186,
+      "esc_attack_alerts": 5193
+     },
+     "consensus": {
+      "escalate": 44,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 4,
+      "esc_alerts": 8769,
+      "esc_attack_alerts": 5193
+     },
+     "phases_per_seed": [
+      4,
+      4,
+      4,
+      4,
+      0,
+      4,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      2,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3
+     ],
+     "sev10": {
+      "escalate": 96,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "wpscan"
+      ],
+      "esc_with_attack": 3,
+      "esc_alerts": 13206,
+      "esc_attack_alerts": 778
+     },
+     "aggregate_sec": 0.16
+    },
+    "wardbeck": {
+     "units": 1396,
+     "attack_units": 46,
+     "attack_units_mixed": 4,
+     "theta": 0.652725970477097,
+     "seed42": {
+      "escalate": 94,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 9,
+      "esc_alerts": 13008,
+      "esc_attack_alerts": 5298
+     },
+     "consensus": {
+      "escalate": 136,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 14,
+      "esc_alerts": 18625,
+      "esc_attack_alerts": 5390
+     },
+     "phases_per_seed": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "sev10": {
+      "escalate": 176,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 5,
+      "esc_alerts": 24824,
+      "esc_attack_alerts": 626
+     },
+     "aggregate_sec": 0.29
+    },
+    "wheeler": {
+     "units": 1415,
+     "attack_units": 57,
+     "attack_units_mixed": 10,
+     "theta": 0.5208043243972751,
+     "seed42": {
+      "escalate": 120,
+      "phases_caught": [
+       "dirb",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 19,
+      "esc_alerts": 425381,
+      "esc_attack_alerts": 419357
+     },
+     "consensus": {
+      "escalate": 121,
+      "phases_caught": [
+       "dirb",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 20,
+      "esc_alerts": 425935,
+      "esc_attack_alerts": 419375
+     },
+     "phases_per_seed": [
+      7,
+      6,
+      6,
+      7,
+      6,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      6,
+      7,
+      7,
+      7,
+      6
+     ],
+     "sev10": {
+      "escalate": 351,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 14,
+      "esc_alerts": 80323,
+      "esc_attack_alerts": 32247
+     },
+     "aggregate_sec": 1.16
+    },
+    "wilson": {
+     "units": 1350,
+     "attack_units": 96,
+     "attack_units_mixed": 13,
+     "theta": 0.680270482006395,
+     "seed42": {
+      "escalate": 30,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 10,
+      "esc_alerts": 426809,
+      "esc_attack_alerts": 426689
+     },
+     "consensus": {
+      "escalate": 30,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 10,
+      "esc_alerts": 426809,
+      "esc_attack_alerts": 426689
+     },
+     "phases_per_seed": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "sev10": {
+      "escalate": 325,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 24,
+      "esc_alerts": 76124,
+      "esc_attack_alerts": 34400
+     },
+     "aggregate_sec": 1.11
+    }
+   }
+  },
+  "K3": {
+   "per_scenario": {
+    "fox": {
+     "units": 1099,
+     "attack_units": 85,
+     "attack_units_mixed": 1,
+     "theta": 0.281633296195356,
+     "seed42": {
+      "escalate": 207,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 35,
+      "esc_alerts": 417239,
+      "esc_attack_alerts": 411200
+     },
+     "consensus": {
+      "escalate": 207,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 35,
+      "esc_alerts": 417239,
+      "esc_attack_alerts": 411200
+     },
+     "phases_per_seed": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+     ],
+     "sev10": {
+      "escalate": 91,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 14,
+      "esc_alerts": 38955,
+      "esc_attack_alerts": 30537
+     },
+     "aggregate_sec": 0.86
+    },
+    "harrison": {
+     "units": 401,
+     "attack_units": 153,
+     "attack_units_mixed": 14,
+     "theta": 0.6716120142550467,
+     "seed42": {
+      "escalate": 43,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 25,
+      "esc_alerts": 415779,
+      "esc_attack_alerts": 415569
+     },
+     "consensus": {
+      "escalate": 43,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 25,
+      "esc_alerts": 415779,
+      "esc_attack_alerts": 415569
+     },
+     "phases_per_seed": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      6,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      6,
+      7,
+      7,
+      7,
+      6
+     ],
+     "sev10": {
+      "escalate": 63,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "service_stop",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 28,
+      "esc_alerts": 36278,
+      "esc_attack_alerts": 32786
+     },
+     "aggregate_sec": 0.93
+    },
+    "russellmitchell": {
+     "units": 355,
+     "attack_units": 59,
+     "attack_units_mixed": 3,
+     "theta": 0.36735641352870163,
+     "seed42": {
+      "escalate": 59,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 26,
+      "esc_alerts": 9777,
+      "esc_attack_alerts": 7897
+     },
+     "consensus": {
+      "escalate": 59,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 26,
+      "esc_alerts": 9777,
+      "esc_attack_alerts": 7897
+     },
+     "phases_per_seed": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "sev10": {
+      "escalate": 31,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 2654,
+      "esc_attack_alerts": 717
+     },
+     "aggregate_sec": 0.09
+    },
+    "santos": {
+     "units": 769,
+     "attack_units": 67,
+     "attack_units_mixed": 4,
+     "theta": 0.5741927437129868,
+     "seed42": {
+      "escalate": 62,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 19,
+      "esc_alerts": 9520,
+      "esc_attack_alerts": 7854
+     },
+     "consensus": {
+      "escalate": 62,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 19,
+      "esc_alerts": 9520,
+      "esc_attack_alerts": 7854
+     },
+     "phases_per_seed": [
+      7,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+     ],
+     "sev10": {
+      "escalate": 117,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 13,
+      "esc_alerts": 13072,
+      "esc_attack_alerts": 1241
+     },
+     "aggregate_sec": 0.31
+    },
+    "shaw": {
+     "units": 723,
+     "attack_units": 28,
+     "attack_units_mixed": 2,
+     "theta": 0.3315567575175775,
+     "seed42": {
+      "escalate": 59,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 5,
+      "esc_alerts": 10406,
+      "esc_attack_alerts": 5199
+     },
+     "consensus": {
+      "escalate": 59,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 5,
+      "esc_alerts": 10406,
+      "esc_attack_alerts": 5199
+     },
+     "phases_per_seed": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "sev10": {
+      "escalate": 96,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "wpscan"
+      ],
+      "esc_with_attack": 3,
+      "esc_alerts": 13206,
+      "esc_attack_alerts": 778
+     },
+     "aggregate_sec": 0.16
+    },
+    "wardbeck": {
+     "units": 1396,
+     "attack_units": 46,
+     "attack_units_mixed": 4,
+     "theta": 0.5845891190230962,
+     "seed42": {
+      "escalate": 60,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 12,
+      "esc_alerts": 6001,
+      "esc_attack_alerts": 5296
+     },
+     "consensus": {
+      "escalate": 61,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 12,
+      "esc_alerts": 6033,
+      "esc_attack_alerts": 5296
+     },
+     "phases_per_seed": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      5,
+      6,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "sev10": {
+      "escalate": 176,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 5,
+      "esc_alerts": 24824,
+      "esc_attack_alerts": 626
+     },
+     "aggregate_sec": 0.29
+    },
+    "wheeler": {
+     "units": 1415,
+     "attack_units": 57,
+     "attack_units_mixed": 10,
+     "theta": 0.47585973047903113,
+     "seed42": {
+      "escalate": 49,
+      "phases_caught": [
+       "dirb",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 22,
+      "esc_alerts": 420047,
+      "esc_attack_alerts": 419399
+     },
+     "consensus": {
+      "escalate": 49,
+      "phases_caught": [
+       "dirb",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 22,
+      "esc_alerts": 420047,
+      "esc_attack_alerts": 419399
+     },
+     "phases_per_seed": [
+      7,
+      8,
+      7,
+      8,
+      8,
+      7,
+      7,
+      7,
+      7,
+      7,
+      8,
+      7,
+      8,
+      8,
+      7,
+      8,
+      7,
+      7,
+      7,
+      7
+     ],
+     "sev10": {
+      "escalate": 351,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 14,
+      "esc_alerts": 80323,
+      "esc_attack_alerts": 32247
+     },
+     "aggregate_sec": 1.16
+    },
+    "wilson": {
+     "units": 1350,
+     "attack_units": 96,
+     "attack_units_mixed": 13,
+     "theta": 0.35827191908708456,
+     "seed42": {
+      "escalate": 124,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 31,
+      "esc_alerts": 429383,
+      "esc_attack_alerts": 427265
+     },
+     "consensus": {
+      "escalate": 124,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 31,
+      "esc_alerts": 429383,
+      "esc_attack_alerts": 427265
+     },
+     "phases_per_seed": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+     ],
+     "sev10": {
+      "escalate": 325,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 24,
+      "esc_alerts": 76124,
+      "esc_attack_alerts": 34400
+     },
+     "aggregate_sec": 1.11
+    }
+   }
+  },
+  "K4": {
+   "per_scenario": {
+    "fox": {
+     "units": 301,
+     "attack_units": 15,
+     "attack_units_mixed": 2,
+     "theta": 1.74726344546281,
+     "seed42": {
+      "escalate": 0,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 0,
+      "esc_attack_alerts": 0
+     },
+     "consensus": {
+      "escalate": 0,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 0,
+      "esc_attack_alerts": 0
+     },
+     "phases_per_seed": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sev10": {
+      "escalate": 64,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 424319,
+      "esc_attack_alerts": 411846
+     },
+     "aggregate_sec": 0.64
+    },
+    "harrison": {
+     "units": 84,
+     "attack_units": 23,
+     "attack_units_mixed": 3,
+     "theta": 0.8419711494175072,
+     "seed42": {
+      "escalate": 62,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "service_scans",
+       "service_stop",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 15,
+      "esc_alerts": 425311,
+      "esc_attack_alerts": 419629
+     },
+     "consensus": {
+      "escalate": 62,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "service_scans",
+       "service_stop",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 15,
+      "esc_alerts": 425311,
+      "esc_attack_alerts": 419629
+     },
+     "phases_per_seed": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+     ],
+     "sev10": {
+      "escalate": 39,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "service_stop",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 18,
+      "esc_alerts": 427955,
+      "esc_attack_alerts": 421214
+     },
+     "aggregate_sec": 0.87
+    },
+    "russellmitchell": {
+     "units": 108,
+     "attack_units": 13,
+     "attack_units_mixed": 2,
+     "theta": 1.2690877778478518,
+     "seed42": {
+      "escalate": 0,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 0,
+      "esc_attack_alerts": 0
+     },
+     "consensus": {
+      "escalate": 0,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 0,
+      "esc_attack_alerts": 0
+     },
+     "phases_per_seed": [
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      4,
+      4,
+      0,
+      4,
+      0,
+      4,
+      0,
+      0,
+      4,
+      4,
+      0,
+      4,
+      0
+     ],
+     "sev10": {
+      "escalate": 23,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 3,
+      "esc_alerts": 11916,
+      "esc_attack_alerts": 8140
+     },
+     "aggregate_sec": 0.07
+    },
+    "santos": {
+     "units": 198,
+     "attack_units": 12,
+     "attack_units_mixed": 3,
+     "theta": 0.8814689768424042,
+     "seed42": {
+      "escalate": 147,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 11,
+      "esc_alerts": 25765,
+      "esc_attack_alerts": 9271
+     },
+     "consensus": {
+      "escalate": 145,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 11,
+      "esc_alerts": 25288,
+      "esc_attack_alerts": 9271
+     },
+     "phases_per_seed": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+     ],
+     "sev10": {
+      "escalate": 85,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 8,
+      "esc_alerts": 30759,
+      "esc_attack_alerts": 9270
+     },
+     "aggregate_sec": 0.19
+    },
+    "shaw": {
+     "units": 243,
+     "attack_units": 12,
+     "attack_units_mixed": 2,
+     "theta": 0.9153264604501574,
+     "seed42": {
+      "escalate": 7,
+      "phases_caught": [
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 1,
+      "esc_alerts": 5476,
+      "esc_attack_alerts": 5192
+     },
+     "consensus": {
+      "escalate": 2,
+      "phases_caught": [
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 1,
+      "esc_alerts": 5400,
+      "esc_attack_alerts": 5192
+     },
+     "phases_per_seed": [
+      0,
+      0,
+      0,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      0,
+      4,
+      4,
+      0,
+      4,
+      4,
+      4
+     ],
+     "sev10": {
+      "escalate": 68,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 3,
+      "esc_alerts": 22876,
+      "esc_attack_alerts": 5706
+     },
+     "aggregate_sec": 0.12
+    },
+    "wardbeck": {
+     "units": 363,
+     "attack_units": 7,
+     "attack_units_mixed": 1,
+     "theta": 0.6649841637386595,
+     "seed42": {
+      "escalate": 51,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 2,
+      "esc_alerts": 9482,
+      "esc_attack_alerts": 5388
+     },
+     "consensus": {
+      "escalate": 56,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 2,
+      "esc_alerts": 9517,
+      "esc_attack_alerts": 5388
+     },
+     "phases_per_seed": [
+      7,
+      9,
+      7,
+      9,
+      9,
+      7,
+      7,
+      7,
+      9,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      9,
+      7,
+      9,
+      7
+     ],
+     "sev10": {
+      "escalate": 130,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 3,
+      "esc_alerts": 42098,
+      "esc_attack_alerts": 5804
+     },
+     "aggregate_sec": 0.14
+    },
+    "wheeler": {
+     "units": 245,
+     "attack_units": 11,
+     "attack_units_mixed": 4,
+     "theta": 1.083796201563075,
+     "seed42": {
+      "escalate": 0,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 0,
+      "esc_attack_alerts": 0
+     },
+     "consensus": {
+      "escalate": 0,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 0,
+      "esc_attack_alerts": 0
+     },
+     "phases_per_seed": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1
+     ],
+     "sev10": {
+      "escalate": 175,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 491252,
+      "esc_attack_alerts": 420887
+     },
+     "aggregate_sec": 0.92
+    },
+    "wilson": {
+     "units": 308,
+     "attack_units": 13,
+     "attack_units_mixed": 3,
+     "theta": 0.8596935916242918,
+     "seed42": {
+      "escalate": 17,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 4,
+      "esc_alerts": 429331,
+      "esc_attack_alerts": 428479
+     },
+     "consensus": {
+      "escalate": 20,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 4,
+      "esc_alerts": 429427,
+      "esc_attack_alerts": 428479
+     },
+     "phases_per_seed": [
+      6,
+      6,
+      6,
+      6,
+      2,
+      6,
+      4,
+      6,
+      6,
+      6,
+      4,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      2
+     ],
+     "sev10": {
+      "escalate": 215,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 13,
+      "esc_alerts": 502045,
+      "esc_attack_alerts": 432182
+     },
+     "aggregate_sec": 0.97
+    }
+   }
+  },
+  "K5": {
+   "per_scenario": {
+    "fox": {
+     "units": 301,
+     "attack_units": 15,
+     "attack_units_mixed": 2,
+     "theta": 0.8767459159991009,
+     "seed42": {
+      "escalate": 8,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 4,
+      "esc_alerts": 411381,
+      "esc_attack_alerts": 411142
+     },
+     "consensus": {
+      "escalate": 21,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 5,
+      "esc_alerts": 412440,
+      "esc_attack_alerts": 411162
+     },
+     "phases_per_seed": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "sev10": {
+      "escalate": 64,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 424319,
+      "esc_attack_alerts": 411846
+     },
+     "aggregate_sec": 0.64
+    },
+    "harrison": {
+     "units": 84,
+     "attack_units": 23,
+     "attack_units_mixed": 3,
+     "theta": 0.06944026790929736,
+     "seed42": {
+      "escalate": 67,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "service_stop",
+       "webshell"
+      ],
+      "esc_with_attack": 15,
+      "esc_alerts": 417580,
+      "esc_attack_alerts": 409616
+     },
+     "consensus": {
+      "escalate": 67,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "service_stop",
+       "webshell"
+      ],
+      "esc_with_attack": 15,
+      "esc_alerts": 417580,
+      "esc_attack_alerts": 409616
+     },
+     "phases_per_seed": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "sev10": {
+      "escalate": 39,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "service_stop",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 18,
+      "esc_alerts": 427955,
+      "esc_attack_alerts": 421214
+     },
+     "aggregate_sec": 0.87
+    },
+    "russellmitchell": {
+     "units": 108,
+     "attack_units": 13,
+     "attack_units_mixed": 2,
+     "theta": 1.0307264129405098,
+     "seed42": {
+      "escalate": 11,
+      "phases_caught": [
+       "dirb",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 1,
+      "esc_alerts": 8224,
+      "esc_attack_alerts": 7802
+     },
+     "consensus": {
+      "escalate": 12,
+      "phases_caught": [
+       "dirb",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 1,
+      "esc_alerts": 8467,
+      "esc_attack_alerts": 7802
+     },
+     "phases_per_seed": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "sev10": {
+      "escalate": 23,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 3,
+      "esc_alerts": 11916,
+      "esc_attack_alerts": 8140
+     },
+     "aggregate_sec": 0.07
+    },
+    "santos": {
+     "units": 198,
+     "attack_units": 12,
+     "attack_units_mixed": 3,
+     "theta": 0.0,
+     "seed42": {
+      "escalate": 187,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 12,
+      "esc_alerts": 38533,
+      "esc_attack_alerts": 9569
+     },
+     "consensus": {
+      "escalate": 187,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 12,
+      "esc_alerts": 38533,
+      "esc_attack_alerts": 9569
+     },
+     "phases_per_seed": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+     ],
+     "sev10": {
+      "escalate": 85,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 8,
+      "esc_alerts": 30759,
+      "esc_attack_alerts": 9270
+     },
+     "aggregate_sec": 0.19
+    },
+    "shaw": {
+     "units": 243,
+     "attack_units": 12,
+     "attack_units_mixed": 2,
+     "theta": 0.4051612595038577,
+     "seed42": {
+      "escalate": 40,
+      "phases_caught": [
+       "dirb",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 2,
+      "esc_alerts": 14512,
+      "esc_attack_alerts": 5214
+     },
+     "consensus": {
+      "escalate": 40,
+      "phases_caught": [
+       "dirb",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 2,
+      "esc_alerts": 14512,
+      "esc_attack_alerts": 5214
+     },
+     "phases_per_seed": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "sev10": {
+      "escalate": 68,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 3,
+      "esc_alerts": 22876,
+      "esc_attack_alerts": 5706
+     },
+     "aggregate_sec": 0.12
+    },
+    "wardbeck": {
+     "units": 363,
+     "attack_units": 7,
+     "attack_units_mixed": 1,
+     "theta": 1.084333143789661,
+     "seed42": {
+      "escalate": 10,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 566,
+      "esc_attack_alerts": 0
+     },
+     "consensus": {
+      "escalate": 10,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 566,
+      "esc_attack_alerts": 0
+     },
+     "phases_per_seed": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sev10": {
+      "escalate": 130,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 3,
+      "esc_alerts": 42098,
+      "esc_attack_alerts": 5804
+     },
+     "aggregate_sec": 0.14
+    },
+    "wheeler": {
+     "units": 245,
+     "attack_units": 11,
+     "attack_units_mixed": 4,
+     "theta": 0.5074345217801031,
+     "seed42": {
+      "escalate": 4,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 3,
+      "esc_alerts": 406750,
+      "esc_attack_alerts": 406675
+     },
+     "consensus": {
+      "escalate": 4,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 3,
+      "esc_alerts": 406750,
+      "esc_attack_alerts": 406675
+     },
+     "phases_per_seed": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "sev10": {
+      "escalate": 175,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 491252,
+      "esc_attack_alerts": 420887
+     },
+     "aggregate_sec": 0.92
+    },
+    "wilson": {
+     "units": 308,
+     "attack_units": 13,
+     "attack_units_mixed": 3,
+     "theta": 0.5983025036335521,
+     "seed42": {
+      "escalate": 9,
+      "phases_caught": [
+       "dirb",
+       "wpscan"
+      ],
+      "esc_with_attack": 2,
+      "esc_alerts": 419298,
+      "esc_attack_alerts": 418792
+     },
+     "consensus": {
+      "escalate": 10,
+      "phases_caught": [
+       "dirb",
+       "wpscan"
+      ],
+      "esc_with_attack": 2,
+      "esc_alerts": 419322,
+      "esc_attack_alerts": 418792
+     },
+     "phases_per_seed": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+     ],
+     "sev10": {
+      "escalate": 215,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 13,
+      "esc_alerts": 502045,
+      "esc_attack_alerts": 432182
+     },
+     "aggregate_sec": 0.97
+    }
+   }
+  },
+  "R1": {
+   "per_scenario": {
+    "fox": {
+     "units": 636,
+     "attack_units": 56,
+     "attack_units_mixed": 7,
+     "theta": 1.0308734058710716,
+     "seed42": {
+      "escalate": 0,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 0,
+      "esc_attack_alerts": 0
+     },
+     "consensus": {
+      "escalate": 0,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 0,
+      "esc_attack_alerts": 0
+     },
+     "phases_per_seed": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sev10": {
+      "escalate": 68,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 9,
+      "esc_alerts": 40141,
+      "esc_attack_alerts": 30573
+     },
+     "aggregate_sec": 2.13
+    },
+    "harrison": {
+     "units": 167,
+     "attack_units": 62,
+     "attack_units_mixed": 14,
+     "theta": 1.0006061731264972,
+     "seed42": {
+      "escalate": 9,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 6,
+      "esc_alerts": 415450,
+      "esc_attack_alerts": 415424
+     },
+     "consensus": {
+      "escalate": 18,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 8,
+      "esc_alerts": 415552,
+      "esc_attack_alerts": 415446
+     },
+     "phases_per_seed": [
+      6,
+      5,
+      5,
+      6,
+      6,
+      5,
+      6,
+      6,
+      6,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "sev10": {
+      "escalate": 33,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "service_stop",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 15,
+      "esc_alerts": 39096,
+      "esc_attack_alerts": 34618
+     },
+     "aggregate_sec": 2.88
+    },
+    "russellmitchell": {
+     "units": 191,
+     "attack_units": 45,
+     "attack_units_mixed": 6,
+     "theta": 0.8415698529333058,
+     "seed42": {
+      "escalate": 3,
+      "phases_caught": [
+       "privilege_escalation"
+      ],
+      "esc_with_attack": 2,
+      "esc_alerts": 496,
+      "esc_attack_alerts": 6
+     },
+     "consensus": {
+      "escalate": 8,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 3,
+      "esc_alerts": 7595,
+      "esc_attack_alerts": 7082
+     },
+     "phases_per_seed": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      1,
+      1,
+      1,
+      1,
+      4,
+      4,
+      4,
+      4,
+      4,
+      1,
+      4,
+      1,
+      4,
+      1
+     ],
+     "sev10": {
+      "escalate": 25,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 4016,
+      "esc_attack_alerts": 879
+     },
+     "aggregate_sec": 0.2
+    },
+    "santos": {
+     "units": 355,
+     "attack_units": 44,
+     "attack_units_mixed": 6,
+     "theta": 0.8251029047507625,
+     "seed42": {
+      "escalate": 44,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 16,
+      "esc_alerts": 8526,
+      "esc_attack_alerts": 7806
+     },
+     "consensus": {
+      "escalate": 44,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 16,
+      "esc_alerts": 7976,
+      "esc_attack_alerts": 7256
+     },
+     "phases_per_seed": [
+      7,
+      7,
+      8,
+      7,
+      7,
+      7,
+      7,
+      8,
+      8,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      7,
+      8,
+      8,
+      8,
+      8
+     ],
+     "sev10": {
+      "escalate": 55,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 9,
+      "esc_alerts": 15358,
+      "esc_attack_alerts": 1289
+     },
+     "aggregate_sec": 0.63
+    },
+    "shaw": {
+     "units": 411,
+     "attack_units": 19,
+     "attack_units_mixed": 2,
+     "theta": 1.211000482418575,
+     "seed42": {
+      "escalate": 0,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 0,
+      "esc_attack_alerts": 0
+     },
+     "consensus": {
+      "escalate": 1,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 70,
+      "esc_attack_alerts": 0
+     },
+     "phases_per_seed": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sev10": {
+      "escalate": 47,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "wpscan"
+      ],
+      "esc_with_attack": 2,
+      "esc_alerts": 14000,
+      "esc_attack_alerts": 786
+     },
+     "aggregate_sec": 0.34
+    },
+    "wardbeck": {
+     "units": 782,
+     "attack_units": 34,
+     "attack_units_mixed": 8,
+     "theta": 0.7768936904183206,
+     "seed42": {
+      "escalate": 72,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 8,
+      "esc_alerts": 18973,
+      "esc_attack_alerts": 5266
+     },
+     "consensus": {
+      "escalate": 78,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 8,
+      "esc_alerts": 20125,
+      "esc_attack_alerts": 5266
+     },
+     "phases_per_seed": [
+      5,
+      5,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "sev10": {
+      "escalate": 107,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 5,
+      "esc_alerts": 27606,
+      "esc_attack_alerts": 732
+     },
+     "aggregate_sec": 0.45
+    },
+    "wheeler": {
+     "units": 558,
+     "attack_units": 40,
+     "attack_units_mixed": 10,
+     "theta": 0.9119028906185829,
+     "seed42": {
+      "escalate": 17,
+      "phases_caught": [
+       "dirb",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 1,
+      "esc_alerts": 388261,
+      "esc_attack_alerts": 388141
+     },
+     "consensus": {
+      "escalate": 17,
+      "phases_caught": [
+       "dirb",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 1,
+      "esc_alerts": 388261,
+      "esc_attack_alerts": 388141
+     },
+     "phases_per_seed": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      5,
+      3,
+      3,
+      5,
+      3,
+      3,
+      3,
+      0,
+      3,
+      5,
+      3,
+      0,
+      3,
+      3
+     ],
+     "sev10": {
+      "escalate": 112,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 12,
+      "esc_alerts": 85879,
+      "esc_attack_alerts": 32515
+     },
+     "aggregate_sec": 2.87
+    },
+    "wilson": {
+     "units": 608,
+     "attack_units": 46,
+     "attack_units_mixed": 15,
+     "theta": 0.634422243682158,
+     "seed42": {
+      "escalate": 17,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 8,
+      "esc_alerts": 427064,
+      "esc_attack_alerts": 426976
+     },
+     "consensus": {
+      "escalate": 17,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 8,
+      "esc_alerts": 427064,
+      "esc_attack_alerts": 426976
+     },
+     "phases_per_seed": [
+      7,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7,
+      6,
+      7,
+      6,
+      6,
+      7,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      7
+     ],
+     "sev10": {
+      "escalate": 127,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 9,
+      "esc_alerts": 80048,
+      "esc_attack_alerts": 34584
+     },
+     "aggregate_sec": 2.86
+    }
+   }
+  },
+  "R2": {
+   "per_scenario": {
+    "fox": {
+     "units": 610,
+     "attack_units": 53,
+     "attack_units_mixed": 7,
+     "theta": 0.9460274296646751,
+     "seed42": {
+      "escalate": 34,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 18,
+      "esc_alerts": 410796,
+      "esc_attack_alerts": 410699
+     },
+     "consensus": {
+      "escalate": 35,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 18,
+      "esc_alerts": 410802,
+      "esc_attack_alerts": 410699
+     },
+     "phases_per_seed": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      6
+     ],
+     "sev10": {
+      "escalate": 63,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 9,
+      "esc_alerts": 40353,
+      "esc_attack_alerts": 30583
+     },
+     "aggregate_sec": 3.18
+    },
+    "harrison": {
+     "units": 156,
+     "attack_units": 57,
+     "attack_units_mixed": 14,
+     "theta": 0.5010270024220448,
+     "seed42": {
+      "escalate": 26,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 13,
+      "esc_alerts": 417553,
+      "esc_attack_alerts": 415929
+     },
+     "consensus": {
+      "escalate": 26,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 13,
+      "esc_alerts": 417553,
+      "esc_attack_alerts": 415929
+     },
+     "phases_per_seed": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "sev10": {
+      "escalate": 30,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "service_stop",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 16,
+      "esc_alerts": 39250,
+      "esc_attack_alerts": 34660
+     },
+     "aggregate_sec": 3.63
+    },
+    "russellmitchell": {
+     "units": 247,
+     "attack_units": 49,
+     "attack_units_mixed": 6,
+     "theta": 0.27869099012479,
+     "seed42": {
+      "escalate": 60,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 28,
+      "esc_alerts": 10767,
+      "esc_attack_alerts": 8073
+     },
+     "consensus": {
+      "escalate": 60,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 28,
+      "esc_alerts": 10767,
+      "esc_attack_alerts": 8073
+     },
+     "phases_per_seed": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "sev10": {
+      "escalate": 29,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 3546,
+      "esc_attack_alerts": 751
+     },
+     "aggregate_sec": 0.29
+    },
+    "santos": {
+     "units": 348,
+     "attack_units": 43,
+     "attack_units_mixed": 5,
+     "theta": 0.3423613100928954,
+     "seed42": {
+      "escalate": 48,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 17,
+      "esc_alerts": 10086,
+      "esc_attack_alerts": 7792
+     },
+     "consensus": {
+      "escalate": 48,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 17,
+      "esc_alerts": 10086,
+      "esc_attack_alerts": 7792
+     },
+     "phases_per_seed": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+     ],
+     "sev10": {
+      "escalate": 53,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 8,
+      "esc_alerts": 15804,
+      "esc_attack_alerts": 1313
+     },
+     "aggregate_sec": 0.9
+    },
+    "shaw": {
+     "units": 507,
+     "attack_units": 21,
+     "attack_units_mixed": 2,
+     "theta": 0.4810372701422058,
+     "seed42": {
+      "escalate": 51,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 5,
+      "esc_alerts": 13016,
+      "esc_attack_alerts": 5199
+     },
+     "consensus": {
+      "escalate": 51,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 5,
+      "esc_alerts": 13016,
+      "esc_attack_alerts": 5199
+     },
+     "phases_per_seed": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "sev10": {
+      "escalate": 68,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "wpscan"
+      ],
+      "esc_with_attack": 2,
+      "esc_alerts": 13424,
+      "esc_attack_alerts": 770
+     },
+     "aggregate_sec": 0.52
+    },
+    "wardbeck": {
+     "units": 961,
+     "attack_units": 36,
+     "attack_units_mixed": 7,
+     "theta": 0.796929389618733,
+     "seed42": {
+      "escalate": 39,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 8,
+      "esc_alerts": 576,
+      "esc_attack_alerts": 404
+     },
+     "consensus": {
+      "escalate": 38,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 8,
+      "esc_alerts": 564,
+      "esc_attack_alerts": 404
+     },
+     "phases_per_seed": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "sev10": {
+      "escalate": 123,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 6,
+      "esc_alerts": 26974,
+      "esc_attack_alerts": 732
+     },
+     "aggregate_sec": 0.65
+    },
+    "wheeler": {
+     "units": 570,
+     "attack_units": 41,
+     "attack_units_mixed": 13,
+     "theta": 0.4767077208040632,
+     "seed42": {
+      "escalate": 38,
+      "phases_caught": [
+       "dirb",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 18,
+      "esc_alerts": 420217,
+      "esc_attack_alerts": 419807
+     },
+     "consensus": {
+      "escalate": 38,
+      "phases_caught": [
+       "dirb",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 18,
+      "esc_alerts": 420217,
+      "esc_attack_alerts": 419807
+     },
+     "phases_per_seed": [
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "sev10": {
+      "escalate": 108,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 13,
+      "esc_alerts": 85935,
+      "esc_attack_alerts": 32517
+     },
+     "aggregate_sec": 4.09
+    },
+    "wilson": {
+     "units": 575,
+     "attack_units": 48,
+     "attack_units_mixed": 16,
+     "theta": 0.3493599864952781,
+     "seed42": {
+      "escalate": 46,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 20,
+      "esc_alerts": 428705,
+      "esc_attack_alerts": 427009
+     },
+     "consensus": {
+      "escalate": 43,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 20,
+      "esc_alerts": 427883,
+      "esc_attack_alerts": 427009
+     },
+     "phases_per_seed": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+     ],
+     "sev10": {
+      "escalate": 122,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 11,
+      "esc_alerts": 79512,
+      "esc_attack_alerts": 34584
+     },
+     "aggregate_sec": 4.66
+    }
+   }
+  },
+  "N0": {
+   "per_scenario": {
+    "fox": {
+     "units": 438337,
+     "attack_units": 412240,
+     "attack_units_mixed": 0,
+     "theta": 0.3942090131079182,
+     "seed42": {
+      "escalate": 30235,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 30049,
+      "esc_alerts": 30235,
+      "esc_attack_alerts": 30049
+     },
+     "consensus": {
+      "escalate": 30235,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 30049,
+      "esc_alerts": 30235,
+      "esc_attack_alerts": 30049
+     },
+     "phases_per_seed": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+     ],
+     "sev10": {
+      "escalate": 29422,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 29295,
+      "esc_alerts": 29422,
+      "esc_attack_alerts": 29295
+     },
+     "aggregate_sec": 1.68
+    },
+    "harrison": {
+     "units": 431775,
+     "attack_units": 421980,
+     "attack_units_mixed": 0,
+     "theta": 0.7602502579788333,
+     "seed42": {
+      "escalate": 30517,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 30436,
+      "esc_alerts": 30517,
+      "esc_attack_alerts": 30436
+     },
+     "consensus": {
+      "escalate": 30532,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 30442,
+      "esc_alerts": 30532,
+      "esc_attack_alerts": 30442
+     },
+     "phases_per_seed": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+     ],
+     "sev10": {
+      "escalate": 29748,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 29679,
+      "esc_alerts": 29748,
+      "esc_attack_alerts": 29679
+     },
+     "aggregate_sec": 2.21
+    },
+    "russellmitchell": {
+     "units": 16121,
+     "attack_units": 8537,
+     "attack_units_mixed": 0,
+     "theta": 0.3147490360514902,
+     "seed42": {
+      "escalate": 1333,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 613,
+      "esc_alerts": 1333,
+      "esc_attack_alerts": 613
+     },
+     "consensus": {
+      "escalate": 628,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 583,
+      "esc_alerts": 628,
+      "esc_attack_alerts": 583
+     },
+     "phases_per_seed": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "sev10": {
+      "escalate": 591,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 554,
+      "esc_alerts": 591,
+      "esc_attack_alerts": 554
+     },
+     "aggregate_sec": 0.21
+    },
+    "santos": {
+     "units": 38555,
+     "attack_units": 9569,
+     "attack_units_mixed": 0,
+     "theta": 0.1391330850248938,
+     "seed42": {
+      "escalate": 14690,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 1566,
+      "esc_alerts": 14690,
+      "esc_attack_alerts": 1566
+     },
+     "consensus": {
+      "escalate": 14690,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 1566,
+      "esc_alerts": 14690,
+      "esc_attack_alerts": 1566
+     },
+     "phases_per_seed": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+     ],
+     "sev10": {
+      "escalate": 781,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 567,
+      "esc_alerts": 781,
+      "esc_attack_alerts": 567
+     },
+     "aggregate_sec": 0.65
+    },
+    "shaw": {
+     "units": 30364,
+     "attack_units": 5966,
+     "attack_units_mixed": 0,
+     "theta": 0.1874872736471903,
+     "seed42": {
+      "escalate": 635,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 395,
+      "esc_alerts": 635,
+      "esc_attack_alerts": 395
+     },
+     "consensus": {
+      "escalate": 635,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 395,
+      "esc_alerts": 635,
+      "esc_attack_alerts": 395
+     },
+     "phases_per_seed": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "sev10": {
+      "escalate": 547,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "wpscan"
+      ],
+      "esc_with_attack": 371,
+      "esc_alerts": 547,
+      "esc_attack_alerts": 371
+     },
+     "aggregate_sec": 0.23
+    },
+    "wardbeck": {
+     "units": 55305,
+     "attack_units": 6069,
+     "attack_units_mixed": 0,
+     "theta": 0.8004470519659734,
+     "seed42": {
+      "escalate": 803,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 408,
+      "esc_alerts": 803,
+      "esc_attack_alerts": 408
+     },
+     "consensus": {
+      "escalate": 803,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 408,
+      "esc_alerts": 803,
+      "esc_attack_alerts": 408
+     },
+     "phases_per_seed": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4,
+      5,
+      5,
+      5,
+      6,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "sev10": {
+      "escalate": 696,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 375,
+      "esc_alerts": 696,
+      "esc_attack_alerts": 375
+     },
+     "aggregate_sec": 0.31
+    },
+    "wheeler": {
+     "units": 494305,
+     "attack_units": 420981,
+     "attack_units_mixed": 0,
+     "theta": 0.49632088015833015,
+     "seed42": {
+      "escalate": 33375,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 31261,
+      "esc_alerts": 33375,
+      "esc_attack_alerts": 31261
+     },
+     "consensus": {
+      "escalate": 33375,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 31261,
+      "esc_alerts": 33375,
+      "esc_attack_alerts": 31261
+     },
+     "phases_per_seed": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+     ],
+     "sev10": {
+      "escalate": 31298,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 30515,
+      "esc_alerts": 31298,
+      "esc_attack_alerts": 30515
+     },
+     "aggregate_sec": 3.3
+    },
+    "wilson": {
+     "units": 505537,
+     "attack_units": 432182,
+     "attack_units_mixed": 0,
+     "theta": 0.45193449251200635,
+     "seed42": {
+      "escalate": 32356,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 31392,
+      "esc_alerts": 32356,
+      "esc_attack_alerts": 31392
+     },
+     "consensus": {
+      "escalate": 32356,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 31392,
+      "esc_alerts": 32356,
+      "esc_attack_alerts": 31392
+     },
+     "phases_per_seed": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+     ],
+     "sev10": {
+      "escalate": 31457,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 30613,
+      "esc_alerts": 31457,
+      "esc_attack_alerts": 30613
+     },
+     "aggregate_sec": 2.58
+    }
+   }
+  },
+  "K1_1000": {
+   "per_scenario": {
+    "fox": {
+     "units": 610,
+     "attack_units": 53,
+     "attack_units_mixed": 7,
+     "theta": 0.7789280612702401,
+     "seed42": {
+      "escalate": 36,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 10,
+      "esc_alerts": 416775,
+      "esc_attack_alerts": 410670
+     },
+     "consensus": {
+      "escalate": 35,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 10,
+      "esc_alerts": 416387,
+      "esc_attack_alerts": 410670
+     },
+     "phases_per_seed": [
+      5,
+      4,
+      5,
+      5,
+      4,
+      4,
+      4,
+      5,
+      4,
+      4,
+      4,
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5
+     ],
+     "sev10": {
+      "escalate": 63,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "network_scans",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 9,
+      "esc_alerts": 40353,
+      "esc_attack_alerts": 30583
+     },
+     "aggregate_sec": 3.18
+    },
+    "harrison": {
+     "units": 156,
+     "attack_units": 57,
+     "attack_units_mixed": 14,
+     "theta": 0.882865498812743,
+     "seed42": {
+      "escalate": 18,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 415561,
+      "esc_attack_alerts": 415439
+     },
+     "consensus": {
+      "escalate": 18,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 415561,
+      "esc_attack_alerts": 415439
+     },
+     "phases_per_seed": [
+      6,
+      6,
+      6,
+      6,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+     ],
+     "sev10": {
+      "escalate": 30,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "service_stop",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 16,
+      "esc_alerts": 39250,
+      "esc_attack_alerts": 34660
+     },
+     "aggregate_sec": 3.63
+    },
+    "russellmitchell": {
+     "units": 247,
+     "attack_units": 49,
+     "attack_units_mixed": 6,
+     "theta": 0.8167124150960001,
+     "seed42": {
+      "escalate": 8,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 4,
+      "esc_alerts": 7973,
+      "esc_attack_alerts": 7639
+     },
+     "consensus": {
+      "escalate": 8,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 4,
+      "esc_alerts": 7973,
+      "esc_attack_alerts": 7639
+     },
+     "phases_per_seed": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ],
+     "sev10": {
+      "escalate": 29,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 3546,
+      "esc_attack_alerts": 751
+     },
+     "aggregate_sec": 0.29
+    },
+    "santos": {
+     "units": 348,
+     "attack_units": 43,
+     "attack_units_mixed": 5,
+     "theta": 0.7934798489689727,
+     "seed42": {
+      "escalate": 42,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 15,
+      "esc_alerts": 7406,
+      "esc_attack_alerts": 7250
+     },
+     "consensus": {
+      "escalate": 42,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 15,
+      "esc_alerts": 7406,
+      "esc_attack_alerts": 7250
+     },
+     "phases_per_seed": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+     ],
+     "sev10": {
+      "escalate": 53,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 8,
+      "esc_alerts": 15804,
+      "esc_attack_alerts": 1313
+     },
+     "aggregate_sec": 0.9
+    },
+    "shaw": {
+     "units": 507,
+     "attack_units": 21,
+     "attack_units_mixed": 2,
+     "theta": 1.0911941220775423,
+     "seed42": {
+      "escalate": 2,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 70,
+      "esc_attack_alerts": 0
+     },
+     "consensus": {
+      "escalate": 2,
+      "phases_caught": [],
+      "esc_with_attack": 0,
+      "esc_alerts": 70,
+      "esc_attack_alerts": 0
+     },
+     "phases_per_seed": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "sev10": {
+      "escalate": 68,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "wpscan"
+      ],
+      "esc_with_attack": 2,
+      "esc_alerts": 13424,
+      "esc_attack_alerts": 770
+     },
+     "aggregate_sec": 0.52
+    },
+    "wardbeck": {
+     "units": 961,
+     "attack_units": 36,
+     "attack_units_mixed": 7,
+     "theta": 1.114547855031614,
+     "seed42": {
+      "escalate": 3,
+      "phases_caught": [
+       "dirb",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 1,
+      "esc_alerts": 4836,
+      "esc_attack_alerts": 4832
+     },
+     "consensus": {
+      "escalate": 3,
+      "phases_caught": [
+       "dirb",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 1,
+      "esc_alerts": 4836,
+      "esc_attack_alerts": 4832
+     },
+     "phases_per_seed": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+     ],
+     "sev10": {
+      "escalate": 123,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 6,
+      "esc_alerts": 26974,
+      "esc_attack_alerts": 732
+     },
+     "aggregate_sec": 0.65
+    },
+    "wheeler": {
+     "units": 570,
+     "attack_units": 41,
+     "attack_units_mixed": 13,
+     "theta": 0.8771662516903422,
+     "seed42": {
+      "escalate": 17,
+      "phases_caught": [
+       "dirb",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 1,
+      "esc_alerts": 388261,
+      "esc_attack_alerts": 388141
+     },
+     "consensus": {
+      "escalate": 17,
+      "phases_caught": [
+       "dirb",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 1,
+      "esc_alerts": 388261,
+      "esc_attack_alerts": 388141
+     },
+     "phases_per_seed": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      5,
+      5,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      5,
+      3,
+      3,
+      3
+     ],
+     "sev10": {
+      "escalate": 108,
+      "phases_caught": [
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 13,
+      "esc_alerts": 85935,
+      "esc_attack_alerts": 32517
+     },
+     "aggregate_sec": 4.09
+    },
+    "wilson": {
+     "units": 575,
+     "attack_units": 48,
+     "attack_units_mixed": 16,
+     "theta": 0.678860029283155,
+     "seed42": {
+      "escalate": 15,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 7,
+      "esc_alerts": 427023,
+      "esc_attack_alerts": 426969
+     },
+     "consensus": {
+      "escalate": 14,
+      "phases_caught": [
+       "dirb",
+       "privilege_escalation",
+       "reverse_shell",
+       "service_scans",
+       "wpscan"
+      ],
+      "esc_with_attack": 6,
+      "esc_alerts": 426998,
+      "esc_attack_alerts": 426944
+     },
+     "phases_per_seed": [
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ],
+     "sev10": {
+      "escalate": 122,
+      "phases_caught": [
+       "cracking",
+       "dirb",
+       "dnsteal",
+       "network_scans",
+       "reverse_shell",
+       "service_scans",
+       "webshell",
+       "wpscan"
+      ],
+      "esc_with_attack": 11,
+      "esc_alerts": 79512,
+      "esc_attack_alerts": 34584
+     },
+     "aggregate_sec": 4.66
+    }
+   }
+  }
+ }
+}

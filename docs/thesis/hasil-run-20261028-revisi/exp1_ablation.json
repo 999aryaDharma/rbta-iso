@@ -1,0 +1,90 @@
+{
+ "test": {
+  "rbta_adaptive_10": {
+   "meta": 16003,
+   "arr": 94.41,
+   "sec": 1.9,
+   "escalate": 22,
+   "decisions": {
+    "NOISE": 12352,
+    "NOISE_HIGH": 3629,
+    "CRITICAL": 21,
+    "SUSPICIOUS": 1
+   }
+  },
+  "session_static_10": {
+   "meta": 16446,
+   "arr": 94.25,
+   "sec": 1.7,
+   "escalate": 20,
+   "decisions": {
+    "NOISE": 12424,
+    "NOISE_HIGH": 4002,
+    "CRITICAL": 19,
+    "SUSPICIOUS": 1
+   }
+  },
+  "session_static_5": {
+   "meta": 19095,
+   "arr": 93.33,
+   "sec": 1.4
+  },
+  "session_static_15": {
+   "meta": 15137,
+   "arr": 94.71,
+   "sec": 1.6
+  },
+  "ctx_tumbling_5": {
+   "meta": 23614,
+   "arr": 91.75
+  },
+  "ctx_tumbling_10": {
+   "meta": 20519,
+   "arr": 92.83
+  }
+ },
+ "new": {
+  "rbta_adaptive_10": {
+   "meta": 22577,
+   "arr": 99.22,
+   "sec": 23.2,
+   "escalate": 2536,
+   "decisions": {
+    "NOISE": 14536,
+    "NOISE_HIGH": 5505,
+    "CRITICAL": 2529,
+    "SUSPICIOUS": 7
+   }
+  },
+  "session_static_10": {
+   "meta": 25614,
+   "arr": 99.12,
+   "sec": 15.7,
+   "escalate": 2701,
+   "decisions": {
+    "NOISE": 16428,
+    "NOISE_HIGH": 6485,
+    "CRITICAL": 2696,
+    "SUSPICIOUS": 5
+   }
+  },
+  "session_static_5": {
+   "meta": 36185,
+   "arr": 98.75,
+   "sec": 15.2
+  },
+  "session_static_15": {
+   "meta": 22572,
+   "arr": 99.22,
+   "sec": 15.4
+  },
+  "ctx_tumbling_5": {
+   "meta": 84206,
+   "arr": 97.1
+  },
+  "ctx_tumbling_10": {
+   "meta": 55416,
+   "arr": 98.09
+  }
+ }
+}

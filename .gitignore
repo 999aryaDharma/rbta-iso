@@ -131,7 +131,18 @@ docs/*
 !docs/thesis/
 !docs/thesis/**
 docs/thesis/DRAFT_Skripsi_*.docx
-docs/thesis/hasil-run-*/
+# Artefak hasil run skripsi disimpan, kecuali naskah (.docx), skrip pembuat teks naskah,
+# dan skor per meta-alert data INSTIKI (tersedia atas permintaan)
+docs/thesis/**/*.docx
+docs/thesis/hasil-run-*/meta_alerts_scored.csv
+docs/thesis/hasil-run-*/new_meta_alerts_scored.csv
+docs/thesis/hasil-run-20261001/scripts/bab123.py
+docs/thesis/hasil-run-20261001/scripts/bab45.py
+docs/thesis/hasil-run-20261001/scripts/back.py
+docs/thesis/hasil-run-20261001/scripts/front.py
+docs/thesis/hasil-run-20261001/scripts/build_docx.py
+docs/thesis/hasil-run-20261001/scripts/build_full.py
+docs/thesis/hasil-run-20261001/scripts/patch_bab4.py
 !docs/demo/
 !docs/demo/**
 !docs/KNOWN-LIMITATIONS.md
@@ -154,3 +165,8 @@ role-patched*.json
 guardins-ca.pem
 # Pemetaan kekritisan agen di CT (lokal; yang di-commit hanya *.example.json)
 deploy/ct/config/agent_criticality.json
+
+# Catatan kerja agen AI, bukan bagian penelitian
+.agents/
+.codex/
+docs/thesis/**/__pycache__/

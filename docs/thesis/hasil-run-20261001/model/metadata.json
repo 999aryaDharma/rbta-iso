@@ -1,0 +1,22 @@
+{
+  "model_version": "rbta-if-thesis-v1",
+  "created_at_utc": "2026-10-01T05:24:33.529636+00:00",
+  "training_run_id": "old_main",
+  "python_version": "3.11.15 (main, Mar  3 2026, 09:26:23) [GCC 13.3.0]",
+  "sklearn_version": "1.7.2",
+  "n_estimators": 200,
+  "contamination": "auto",
+  "random_state": 42,
+  "training_row_count": 29719,
+  "meta_alert_count": 29719,
+  "calibration_row_count": 14414,
+  "validation_strategy": "chronological_reference_calibration_test",
+  "training_period_start": "2025-05-10T02:06:46.854000+00:00",
+  "training_period_end": "2025-11-26T06:53:15.454000+00:00",
+  "calibration_period_start": "2025-11-26T06:53:15.465000+00:00",
+  "calibration_period_end": "2026-01-31T15:48:07.742000+00:00",
+  "score_calibration_version": "minmax-v1",
+  "git_commit": "16ab5741233ff76e5d980f142971fea68e783c12",
+  "research_config_hash": "85fec2ccde4114fe9da1b4c46a68919761de81a7578314751a2c36bf52044829",
+  "feature_schema_version": "1.0"
+}

@@ -1,0 +1,256 @@
+{
+ "volume": {
+  "ref": {
+   "alerts": 858465,
+   "days": 192,
+   "alerts_per_day_median": 1537.0,
+   "agents": 8,
+   "rule_ids": 102,
+   "level_ge7_pct": 25.31,
+   "top5_rule_share_pct": 85.37,
+   "top_rules": [
+    [
+     "31101",
+     444912
+    ],
+    [
+     "31122",
+     126463
+    ],
+    [
+     "510",
+     86248
+    ],
+    [
+     "553",
+     47507
+    ],
+    [
+     "31151",
+     27746
+    ]
+   ]
+  },
+  "cal": {
+   "alerts": 286155,
+   "days": 67,
+   "alerts_per_day_median": 1149.0,
+   "agents": 8,
+   "rule_ids": 80,
+   "level_ge7_pct": 23.2,
+   "top5_rule_share_pct": 88.73,
+   "top_rules": [
+    [
+     "31122",
+     191467
+    ],
+    [
+     "510",
+     32289
+    ],
+    [
+     "31162",
+     14287
+    ],
+    [
+     "500554",
+     9425
+    ],
+    [
+     "80730",
+     6432
+    ]
+   ]
+  },
+  "test": {
+   "alerts": 286156,
+   "days": 61,
+   "alerts_per_day_median": 1396.0,
+   "agents": 8,
+   "rule_ids": 72,
+   "level_ge7_pct": 23.58
+  },
+  "new": {
+   "alerts": 2900026,
+   "days": 131,
+   "alerts_per_day_median": 15952.0,
+   "agents": 9,
+   "rule_ids": 90,
+   "level_ge7_pct": 44.09,
+   "top5_rule_share_pct": 92.08,
+   "top_rules": [
+    [
+     "31101",
+     1399946
+    ],
+    [
+     "553",
+     691029
+    ],
+    [
+     "31533",
+     281900
+    ],
+    [
+     "500554",
+     206021
+    ],
+    [
+     "31301",
+     91504
+    ]
+   ]
+  }
+ },
+ "feature_drift": {
+  "max_severity": {
+   "ref_p50": 3.0,
+   "ref_p99": 12.0,
+   "ref_max": 15.0,
+   "test_p50": 5.0,
+   "new_p50": 5.0,
+   "test_above_ref_p99_pct": 0.02,
+   "new_above_ref_p99_pct": 0.0,
+   "new_outside_ref_range_pct": 0.0
+  },
+  "mitre_tactic_count": {
+   "ref_p50": 0.0,
+   "ref_p99": 5.0,
+   "ref_max": 5.0,
+   "test_p50": 0.0,
+   "new_p50": 0.0,
+   "test_above_ref_p99_pct": 0.0,
+   "new_above_ref_p99_pct": 0.06,
+   "new_outside_ref_range_pct": 0.06
+  },
+  "critical_mitre_tactic_present": {
+   "ref_p50": 0.0,
+   "ref_p99": 1.0,
+   "ref_max": 1.0,
+   "test_p50": 0.0,
+   "new_p50": 0.0,
+   "test_above_ref_p99_pct": 0.0,
+   "new_above_ref_p99_pct": 0.0,
+   "new_outside_ref_range_pct": 0.0
+  },
+  "alert_count_log": {
+   "ref_p50": 0.6931471805599453,
+   "ref_p99": 6.216246460605583,
+   "ref_max": 10.38856450627934,
+   "test_p50": 0.6931471805599453,
+   "new_p50": 1.9459101490553132,
+   "test_above_ref_p99_pct": 0.25,
+   "new_above_ref_p99_pct": 8.03,
+   "new_outside_ref_range_pct": 0.0
+  },
+  "rule_diversity_shannon": {
+   "ref_p50": 0.0,
+   "ref_p99": 1.0,
+   "ref_max": 1.0,
+   "test_p50": 0.0,
+   "new_p50": 0.0,
+   "test_above_ref_p99_pct": 0.0,
+   "new_above_ref_p99_pct": 0.0,
+   "new_outside_ref_range_pct": 0.0
+  },
+  "severity_dispersion": {
+   "ref_p50": 0.0,
+   "ref_p99": 2.465033242958173,
+   "ref_max": 4.320493798938574,
+   "test_p50": 0.0,
+   "new_p50": 0.0,
+   "test_above_ref_p99_pct": 0.56,
+   "new_above_ref_p99_pct": 7.8,
+   "new_outside_ref_range_pct": 0.0
+  },
+  "agent_criticality": {
+   "ref_p50": 3.0,
+   "ref_p99": 4.0,
+   "ref_max": 4.0,
+   "test_p50": 3.0,
+   "new_p50": 2.0,
+   "test_above_ref_p99_pct": 0.0,
+   "new_above_ref_p99_pct": 0.0,
+   "new_outside_ref_range_pct": 0.0
+  }
+ },
+ "escalated_test": {
+  "n": 22,
+  "share_feature_above_ref_p99_pct": {
+   "max_severity": 18.2,
+   "mitre_tactic_count": 0.0,
+   "critical_mitre_tactic_present": 0.0,
+   "alert_count_log": 18.2,
+   "rule_diversity_shannon": 0.0,
+   "severity_dispersion": 50.0,
+   "agent_criticality": 0.0
+  },
+  "median_alert_count": 4.0,
+  "top_groups": [
+   [
+    "attack",
+    13
+   ],
+   [
+    "vulnerability-detector",
+    4
+   ],
+   [
+    "syslog",
+    2
+   ],
+   [
+    "authentication_failed",
+    2
+   ],
+   [
+    "syscheck",
+    1
+   ]
+  ],
+  "agents": 6,
+  "top3_agent_share_pct": 81.8,
+  "score_p50": 0.3776286590077855,
+  "share_score_ge_theta_pct": 0.14
+ },
+ "escalated_new": {
+  "n": 2536,
+  "share_feature_above_ref_p99_pct": {
+   "max_severity": 0.0,
+   "mitre_tactic_count": 0.4,
+   "critical_mitre_tactic_present": 0.0,
+   "alert_count_log": 27.4,
+   "rule_diversity_shannon": 0.0,
+   "severity_dispersion": 55.4,
+   "agent_criticality": 0.0
+  },
+  "median_alert_count": 188.0,
+  "top_groups": [
+   [
+    "attack",
+    1162
+   ],
+   [
+    "web",
+    1045
+   ],
+   [
+    "syscheck",
+    279
+   ],
+   [
+    "syslog",
+    26
+   ],
+   [
+    "sca",
+    16
+   ]
+  ],
+  "agents": 8,
+  "top3_agent_share_pct": 97.7,
+  "score_p50": 0.4232696269203096,
+  "share_score_ge_theta_pct": 11.23
+ },
+ "theta": 0.8724522092452893
+}

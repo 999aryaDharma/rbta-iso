@@ -1,0 +1,31 @@
+{
+ "test": {
+  "seed42": 22,
+  "cons": 17,
+  "seed42+G": 40,
+  "cons+G": 40,
+  "G_only": 34,
+  "days": 61,
+  "per_day": {
+   "seed42": 0.36,
+   "cons": 0.28,
+   "seed42+G": 0.66,
+   "cons+G": 0.66
+  }
+ },
+ "new": {
+  "seed42": 2536,
+  "cons": 2180,
+  "seed42+G": 2689,
+  "cons+G": 2377,
+  "G_only": 521,
+  "days": 74,
+  "n": 22577,
+  "per_day": {
+   "seed42": 34.27,
+   "cons": 29.46,
+   "seed42+G": 36.34,
+   "cons+G": 32.12
+  }
+ }
+}

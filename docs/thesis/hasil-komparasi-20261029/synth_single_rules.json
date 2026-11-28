@@ -1,0 +1,497 @@
+[
+ {
+  "level": 12,
+  "rule": "100100",
+  "group": "syslog",
+  "count_in_data": 115,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 2,
+   "R1": 0,
+   "R2": 5
+  }
+ },
+ {
+  "level": 10,
+  "rule": "100102",
+  "group": "web",
+  "count_in_data": 2758,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 2,
+   "R1": 0,
+   "R2": 3
+  }
+ },
+ {
+  "level": 12,
+  "rule": "100500",
+  "group": "linux",
+  "count_in_data": 6,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 0,
+   "R1": 0,
+   "R2": 0
+  }
+ },
+ {
+  "level": 12,
+  "rule": "100501",
+  "group": "linux",
+  "count_in_data": 13,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 0,
+   "R1": 0,
+   "R2": 0
+  }
+ },
+ {
+  "level": 15,
+  "rule": "100502",
+  "group": "linux",
+  "count_in_data": 6,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 5,
+   "R1": 0,
+   "R2": 5
+  }
+ },
+ {
+  "level": 12,
+  "rule": "100510",
+  "group": "linux",
+  "count_in_data": 6,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 2,
+   "R1": 0,
+   "R2": 3
+  }
+ },
+ {
+  "level": 12,
+  "rule": "100520",
+  "group": "auditd",
+  "count_in_data": 169,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 4,
+   "R1": 0,
+   "R2": 1
+  }
+ },
+ {
+  "level": 12,
+  "rule": "100521",
+  "group": "auditd",
+  "count_in_data": 118,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 3,
+   "R1": 0,
+   "R2": 4
+  }
+ },
+ {
+  "level": 10,
+  "rule": "110041",
+  "group": "attack",
+  "count_in_data": 683,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 3,
+   "R1": 0,
+   "R2": 4
+  }
+ },
+ {
+  "level": 10,
+  "rule": "2502",
+  "group": "authentication_failed",
+  "count_in_data": 338,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 2,
+   "R1": 0,
+   "R2": 5
+  }
+ },
+ {
+  "level": 7,
+  "rule": "31103",
+  "group": "attack",
+  "count_in_data": 382,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 2,
+   "R1": 0,
+   "R2": 1
+  }
+ },
+ {
+  "level": 10,
+  "rule": "31151",
+  "group": "web",
+  "count_in_data": 27763,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 2,
+   "R1": 0,
+   "R2": 0
+  }
+ },
+ {
+  "level": 10,
+  "rule": "31153",
+  "group": "attack",
+  "count_in_data": 87,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 0,
+   "R1": 0,
+   "R2": 0
+  }
+ },
+ {
+  "level": 10,
+  "rule": "31533",
+  "group": "attack",
+  "count_in_data": 1014,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 2,
+   "R1": 0,
+   "R2": 2
+  }
+ },
+ {
+  "level": 12,
+  "rule": "500500",
+  "group": "linux",
+  "count_in_data": 29,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 0,
+   "R1": 0,
+   "R2": 0
+  }
+ },
+ {
+  "level": 12,
+  "rule": "500501",
+  "group": "linux",
+  "count_in_data": 40,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 0,
+   "R1": 0,
+   "R2": 0
+  }
+ },
+ {
+  "level": 15,
+  "rule": "500502",
+  "group": "webshell",
+  "count_in_data": 14,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 4,
+   "R1": 0,
+   "R2": 4
+  }
+ },
+ {
+  "level": 12,
+  "rule": "500505",
+  "group": "webshell",
+  "count_in_data": 1,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 0,
+   "R1": 0,
+   "R2": 0
+  }
+ },
+ {
+  "level": 12,
+  "rule": "500520",
+  "group": "auditd",
+  "count_in_data": 66,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 5,
+   "R1": 0,
+   "R2": 4
+  }
+ },
+ {
+  "level": 12,
+  "rule": "500521",
+  "group": "auditd",
+  "count_in_data": 64,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 2,
+   "R1": 0,
+   "R2": 4
+  }
+ },
+ {
+  "level": 15,
+  "rule": "500550",
+  "group": "syscheck",
+  "count_in_data": 162,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 5,
+   "R1": 0,
+   "R2": 4
+  }
+ },
+ {
+  "level": 12,
+  "rule": "500552",
+  "group": "syscheck",
+  "count_in_data": 11,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 0,
+   "R1": 0,
+   "R2": 0
+  }
+ },
+ {
+  "level": 12,
+  "rule": "500554",
+  "group": "syscheck",
+  "count_in_data": 41075,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 0,
+   "K4": 0,
+   "K5": 0,
+   "R1": 0,
+   "R2": 0
+  }
+ },
+ {
+  "level": 11,
+  "rule": "521",
+  "group": "rootcheck",
+  "count_in_data": 33,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 5,
+   "R1": 0,
+   "R2": 1
+  }
+ },
+ {
+  "level": 7,
+  "rule": "550",
+  "group": "syscheck",
+  "count_in_data": 18046,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 4,
+   "K4": 0,
+   "K5": 0,
+   "R1": 0,
+   "R2": 0
+  }
+ },
+ {
+  "level": 7,
+  "rule": "553",
+  "group": "syscheck",
+  "count_in_data": 49148,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 0,
+   "R1": 0,
+   "R2": 0
+  }
+ },
+ {
+  "level": 10,
+  "rule": "5551",
+  "group": "pam",
+  "count_in_data": 70,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 2,
+   "R1": 0,
+   "R2": 5
+  }
+ },
+ {
+  "level": 10,
+  "rule": "5712",
+  "group": "syslog",
+  "count_in_data": 23,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 2,
+   "R1": 0,
+   "R2": 5
+  }
+ },
+ {
+  "level": 8,
+  "rule": "5758",
+  "group": "authentication_failed",
+  "count_in_data": 254,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 1,
+   "R1": 0,
+   "R2": 5
+  }
+ },
+ {
+  "level": 10,
+  "rule": "5763",
+  "group": "syslog",
+  "count_in_data": 5,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 0,
+   "R1": 0,
+   "R2": 0
+  }
+ },
+ {
+  "level": 8,
+  "rule": "5902",
+  "group": "syslog",
+  "count_in_data": 3,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 0,
+   "R1": 0,
+   "R2": 0
+  }
+ },
+ {
+  "level": 8,
+  "rule": "5904",
+  "group": "syslog",
+  "count_in_data": 1,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 3,
+   "R1": 0,
+   "R2": 2
+  }
+ },
+ {
+  "level": 12,
+  "rule": "87105",
+  "group": "virustotal",
+  "count_in_data": 1,
+  "escalated": {
+   "K1": 0,
+   "K2": 0,
+   "K3": 5,
+   "K4": 0,
+   "K5": 1,
+   "R1": 0,
+   "R2": 2
+  }
+ }
+]

@@ -1,0 +1,16 @@
+{
+ "test": {
+  "base": 22,
+  "plus_sev13": 22,
+  "plus_crit10": 40,
+  "plus_both": 40,
+  "days": 61
+ },
+ "new": {
+  "base": 2536,
+  "plus_sev13": 2536,
+  "plus_crit10": 2689,
+  "plus_both": 2689,
+  "days": 74
+ }
+}

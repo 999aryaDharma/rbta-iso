@@ -1,0 +1,44 @@
+{
+ "S1_ssh_compromise": {
+  "instances": 25,
+  "escalated_seed42": 25,
+  "escalated_consensus": 25,
+  "rule_sev_ge10": 25,
+  "merged_with_real_alerts": 0,
+  "best_decision_if_not_escalated": {}
+ },
+ "S2_web_attack": {
+  "instances": 25,
+  "escalated_seed42": 19,
+  "escalated_consensus": 6,
+  "rule_sev_ge10": 25,
+  "merged_with_real_alerts": 1,
+  "best_decision_if_not_escalated": {
+   "NOISE_HIGH": 6
+  }
+ },
+ "S3_webshell_fim": {
+  "instances": 25,
+  "escalated_seed42": 21,
+  "escalated_consensus": 16,
+  "rule_sev_ge10": 25,
+  "merged_with_real_alerts": 4,
+  "best_decision_if_not_escalated": {
+   "NOISE_HIGH": 4
+  }
+ },
+ "S4_bruteforce_only": {
+  "instances": 25,
+  "escalated_seed42": 13,
+  "escalated_consensus": 8,
+  "rule_sev_ge10": 25,
+  "merged_with_real_alerts": 0,
+  "best_decision_if_not_escalated": {
+   "NOISE_HIGH": 12
+  }
+ },
+ "cost_rule_sev_ge10_on_test": 2637,
+ "cost_rule_sev_ge12_on_test": 2454,
+ "escalate_total_with_injection_seed42": 99,
+ "escalate_total_consensus": 72
+}

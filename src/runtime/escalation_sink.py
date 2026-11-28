@@ -1,7 +1,8 @@
-"""Escalation dispatch sink interface and deferred Telegram file output adapter."""
+"""Antarmuka sink dispatch eskalasi dan adapter output file Telegram yang ditunda."""
 
 from abc import ABC, abstractmethod
 from datetime import datetime, timezone
+from collections import deque
 import json
 import logging
 from pathlib import Path
@@ -9,34 +10,35 @@ import threading
 from typing import Any, Dict, List, Optional, Set
 
 from src.contracts.scored_meta_alert import ScoredMetaAlert
+from src.runtime.telegram_formatter import format_telegram_alert
 
 logger = logging.getLogger(__name__)
 
 
 class EscalationSink(ABC):
-    """Abstract base class for escalation alert dispatch sinks."""
+    """Base class abstrak untuk sink dispatch alert eskalasi."""
 
     @abstractmethod
     def emit(self, scored: ScoredMetaAlert, run_id: str) -> bool:
-        """Emit an escalation payload. Returns True if emitted, False if skipped/deduplicated."""
+        """Keluarkan payload eskalasi. True bila dikeluarkan, False bila dilewati/duplikat."""
         raise NotImplementedError
 
     @abstractmethod
     def get_latest_payloads(self, limit: int = 50) -> List[Dict[str, Any]]:
-        """Retrieve latest emitted payloads for auditing/inspection."""
+        """Ambil payload terbaru yang sudah dikeluarkan, untuk audit/inspeksi."""
         raise NotImplementedError
 
     @abstractmethod
     def get_total_count(self) -> int:
-        """Retrieve total count of emitted payloads."""
+        """Ambil jumlah total payload yang sudah dikeluarkan."""
         raise NotImplementedError
 
 
 class DeferredTelegramFileSink(EscalationSink):
-    """Append-only thread-safe file sink for deferred Telegram escalation payloads.
+    """Sink file append-only yang thread-safe untuk payload eskalasi Telegram yang ditunda.
 
-    Writes one JSON object per line (JSONL format) to a local audit file with
-    idempotency enforcement on (run_id, meta_id).
+    Menulis satu objek JSON per baris (JSONL) ke file audit lokal dengan idempotensi
+    berdasarkan (run_id, meta_id).
     """
 
     def __init__(self, file_path: Path) -> None:
@@ -44,10 +46,11 @@ class DeferredTelegramFileSink(EscalationSink):
         self.file_path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
         self._seen_idempotency_keys: Set[str] = set()
+        self._recent_payloads: deque = deque(maxlen=100)
         self._load_existing_keys()
 
     def _load_existing_keys(self) -> None:
-        """Scan existing file if present to populate seen idempotency keys."""
+        """Pindai file yang sudah ada untuk mengisi kunci idempotensi dan payload terbaru."""
         if not self.file_path.exists():
             return
         try:
@@ -61,13 +64,14 @@ class DeferredTelegramFileSink(EscalationSink):
                         key = obj.get("idempotency_key")
                         if key:
                             self._seen_idempotency_keys.add(key)
+                        self._recent_payloads.append(obj)
                     except Exception:
                         pass
         except Exception as e:
             logger.warning("Could not read existing Telegram payload sink keys: %s", e)
 
     def emit(self, scored: ScoredMetaAlert, run_id: str) -> bool:
-        """Emit scored meta-alert to deferred Telegram file sink if action == ESCALATE."""
+        """Keluarkan meta-alert terskor ke sink file Telegram bila action == ESCALATE."""
         if scored.action != "ESCALATE":
             return False
 
@@ -82,12 +86,7 @@ class DeferredTelegramFileSink(EscalationSink):
             threshold_val = float(scored.threshold_used)
             score_val = float(scored.anomaly_score)
 
-            message = (
-                f"[{scored.decision}] MetaAlert #{scored.meta_id} | "
-                f"{scored.rule_group_primary} | {scored.alert_count} alerts | "
-                f"severity {scored.max_severity} | "
-                f"anomaly {score_val:.6f} > threshold {threshold_val:.6f}"
-            )
+            message = format_telegram_alert(scored, run_id=run_id)
 
             payload = {
                 "timestamp": now_iso,
@@ -105,6 +104,7 @@ class DeferredTelegramFileSink(EscalationSink):
                 "alert_count": scored.alert_count,
                 "max_severity": scored.max_severity,
                 "message": message,
+                "parse_mode": "HTML",
             }
 
             try:
@@ -113,6 +113,7 @@ class DeferredTelegramFileSink(EscalationSink):
                     f.write(line)
                     f.flush()
                 self._seen_idempotency_keys.add(idempotency_key)
+                self._recent_payloads.append(payload)
                 logger.info("Emitted deferred Telegram payload for %s", idempotency_key)
                 return True
             except Exception as e:
@@ -120,28 +121,14 @@ class DeferredTelegramFileSink(EscalationSink):
                 raise RuntimeError(f"Deferred Telegram sink write error: {e}") from e
 
     def get_latest_payloads(self, limit: int = 50) -> List[Dict[str, Any]]:
-        """Retrieve the latest N payloads from the file."""
-        if not self.file_path.exists():
-            return []
-
-        payloads: List[Dict[str, Any]] = []
+        """Ambil N payload terbaru langsung dari cache memori."""
         with self._lock:
-            try:
-                with open(self.file_path, "r", encoding="utf-8") as f:
-                    for line in f:
-                        line_str = line.strip()
-                        if line_str:
-                            try:
-                                payloads.append(json.loads(line_str))
-                            except Exception:
-                                pass
-            except Exception as e:
-                logger.warning("Error reading deferred Telegram payloads: %s", e)
-                return []
-
-        return payloads[-limit:]
+            if not self._recent_payloads and self.file_path.exists():
+                self._load_existing_keys()
+            items = list(self._recent_payloads)
+            return items[-limit:] if limit < len(items) else items
 
     def get_total_count(self) -> int:
-        """Return total number of recorded escalation payloads."""
+        """Kembalikan jumlah total payload eskalasi yang tercatat."""
         with self._lock:
             return len(self._seen_idempotency_keys)

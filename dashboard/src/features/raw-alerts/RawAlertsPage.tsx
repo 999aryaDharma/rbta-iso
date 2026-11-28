@@ -1,15 +1,22 @@
 import { useQuery, useQueryClient, keepPreviousData } from '@tanstack/react-query';
-import { useParams, useNavigate, useSearchParams, Link } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { fetchMetaAlertRawAlerts } from '@/api/rawAlerts';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { formatDateTime } from '@/lib/formatters';
 import { Banner } from '@cloudflare/kumo/components/banner';
 import { Button } from '@cloudflare/kumo/components/button';
+import { Badge } from '@cloudflare/kumo/components/badge';
 import { InputGroup } from '@cloudflare/kumo/components/input-group';
 import { Table } from '@cloudflare/kumo/components/table';
 import { Pagination } from '@cloudflare/kumo/components/pagination';
 import { MagnifyingGlass, ArrowLeft } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
+
+const RAW_ALERT_PAGE_SIZE = 20;
+
+function ruleDescription(description: string, ruleId: string) {
+  return description.trim() || `Rule ${ruleId}`;
+}
 
 export function RawAlertsPage() {
   const { metaId } = useParams();
@@ -24,10 +31,10 @@ export function RawAlertsPage() {
 
   const withRunId = (path: string) => (runId ? `${path}${path.includes('?') ? '&' : '?'}run_id=${encodeURIComponent(runId)}` : path);
 
-  // Sync local search from URL
+  // Sinkronkan pencarian lokal dari URL
   useEffect(() => { setLocalSearch(urlSearch); }, [urlSearch]);
 
-  // Debounce search
+  // Debounce pencarian
   useEffect(() => {
     const timer = setTimeout(() => {
       if (localSearch !== urlSearch) {
@@ -46,7 +53,7 @@ export function RawAlertsPage() {
     queryFn: () =>
       fetchMetaAlertRawAlerts(id, {
         page,
-        page_size: 20,
+        page_size: RAW_ALERT_PAGE_SIZE,
         search: urlSearch || undefined,
         run_id: runId || undefined,
       }),
@@ -54,16 +61,16 @@ export function RawAlertsPage() {
     staleTime: 5000,
   });
 
-  // Prefetch next page
+  // Prefetch halaman berikutnya
   useEffect(() => {
-    const totalPages = data ? Math.ceil(data.filtered_total / 20) || 1 : 1;
+    const totalPages = data ? Math.ceil(data.filtered_total / RAW_ALERT_PAGE_SIZE) || 1 : 1;
     if (data && page < totalPages) {
       queryClient.prefetchQuery({
         queryKey: ['raw-alerts', id, page + 1, urlSearch, runId || 'live'],
         queryFn: () =>
           fetchMetaAlertRawAlerts(id, {
             page: page + 1,
-            page_size: 20,
+            page_size: RAW_ALERT_PAGE_SIZE,
             search: urlSearch || undefined,
             run_id: runId || undefined,
           }),
@@ -74,114 +81,101 @@ export function RawAlertsPage() {
 
   return (
     <>
-      <div className="px-6 pt-4 text-xs font-mono text-kumo-subtle flex items-center gap-2">
-        <Link to={withRunId('/meta-alerts')} className="hover:underline text-kumo-default">MetaAlerts</Link>
-        <span>/</span>
-        <Link to={withRunId(`/meta-alerts/${id}`)} className="hover:underline text-kumo-default">#{id}</Link>
-        <span>/</span>
-        <span className="text-kumo-strong font-semibold">Raw Alerts</span>
-      </div>
-
       <PageHeader
-        title={`Member Raw Alerts for MetaAlert #${id}`}
-        description="Individual security log events aggregated into this temporal cluster"
+        breadcrumbs={['Analisis', { label: 'Daftar meta-alert', href: '/meta-alerts' }, { label: `#${id}`, href: `/meta-alerts/${id}` }, 'Alert asli']}
+        title={`Alert asli dalam meta-alert #${id}`}
+        description="Kejadian log keamanan yang digabung ke dalam meta-alert ini"
         actions={
           <Button
             variant="ghost"
             size="sm"
             onClick={() => navigate(withRunId(`/meta-alerts/${id}`))}
           >
-            <ArrowLeft size={14} /> Back to MetaAlert
+            <ArrowLeft size={14} className="mr-1" /> Kembali ke meta-alert
           </Button>
         }
       />
 
-      <div className="px-6 py-4 space-y-4">
-        {/* Unresolved Evidence Warning Banner */}
+      <div className="px-6 py-8 lg:px-10 space-y-6">
         {data && data.unresolved_alert_ids && data.unresolved_alert_ids.length > 0 && (
           <Banner
             variant="alert"
             size="sm"
-            title={`Partial Local Evidence: ${data.resolved_total} of ${data.source_total} source alerts resolved.`}
-            description={`${data.unresolved_alert_ids.length} source alert(s) remain referenced by the MetaAlert trace but local audit evidence is unavailable: ${data.unresolved_alert_ids.join(', ')}`}
+            title={`${data.resolved_total} dari ${data.source_total} alert asli tersedia.`}
+            description={`${data.unresolved_alert_ids.length} alert tercatat di meta-alert #${id}, tapi datanya tidak tersimpan lokal: ${data.unresolved_alert_ids.join(', ')}`}
           />
         )}
 
-        {/* Filter Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-kumo-hairline">
-          <div className="relative flex-1 max-w-sm">
+        <div className="p-5 rounded-xl border border-kumo-hairline bg-kumo-canvas shadow-xs flex flex-wrap items-center justify-between gap-4">
+          <div className="w-full sm:w-80">
             <InputGroup>
-              <InputGroup.Addon align="start"><MagnifyingGlass size={14} /></InputGroup.Addon>
+              <InputGroup.Addon align="start"><MagnifyingGlass size={14} className="text-kumo-subtle" /></InputGroup.Addon>
               <InputGroup.Input
-                placeholder="Search Alert ID, Rule ID, Description, IP..."
+                placeholder="Cari ID alert, ID rule, deskripsi, IP…"
                 value={localSearch}
                 onChange={(e) => setLocalSearch(e.target.value)}
               />
             </InputGroup>
           </div>
 
-          <div className="flex items-center gap-2">
-            {isFetching && <span className="text-xs text-kumo-subtle">Refreshing...</span>}
-            <div className="text-xs font-mono text-kumo-subtle">
-              {data ? `Showing ${data.filtered_total} matching / ${data.source_total} total` : 'Loading...'}
-            </div>
+          <div className="flex items-center gap-2 text-xs text-kumo-subtle">
+            {isFetching && <span className="animate-pulse">Memperbarui…</span>}
+            <span className="font-mono bg-kumo-recessed px-2.5 py-1 rounded border border-kumo-hairline text-kumo-strong font-medium">
+              {data ? `Menampilkan ${data.filtered_total} dari ${data.source_total}` : 'Memuat…'}
+            </span>
           </div>
         </div>
 
-        {/* Raw Alerts Table */}
-        <div className={`rounded-lg border border-kumo-hairline bg-kumo-base overflow-hidden transition-opacity ${isPlaceholderData ? 'opacity-70' : ''}`}>
+        <div className={`rounded-xl border border-kumo-hairline bg-kumo-canvas shadow-xs overflow-hidden transition-opacity ${isPlaceholderData ? 'opacity-70' : ''}`}>
           <Table>
             <Table.Header>
-              <Table.Row>
-                <Table.Head>Timestamp</Table.Head>
-                <Table.Head>Wazuh Alert ID</Table.Head>
-                <Table.Head>Rule ID</Table.Head>
+              <Table.Row className="bg-kumo-recessed/50 text-[11px] uppercase tracking-wider">
+                <Table.Head>Waktu</Table.Head>
+                <Table.Head>ID alert Wazuh</Table.Head>
+                <Table.Head>Deskripsi deteksi</Table.Head>
                 <Table.Head className="text-right">Level</Table.Head>
-                <Table.Head>Description</Table.Head>
-                <Table.Head>Source IP</Table.Head>
-                <Table.Head>MITRE Tactics</Table.Head>
+                <Table.Head>Kategori aturan (Rule Group)</Table.Head>
+                <Table.Head>IP sumber</Table.Head>
+                <Table.Head>Taktik MITRE</Table.Head>
               </Table.Row>
             </Table.Header>
             <Table.Body>
               {data?.items.map((a) => (
                 <Table.Row
                   key={a.wazuh_alert_id}
-                  className="cursor-pointer hover:bg-kumo-tint"
+                  className="cursor-pointer hover:bg-kumo-recessed/40 transition-colors text-xs"
                   onClick={() =>
                     navigate(withRunId(`/meta-alerts/${id}/raw-alerts/${encodeURIComponent(a.wazuh_alert_id)}`))
                   }
                 >
-                  <Table.Cell className="text-xs font-mono">{formatDateTime(a.timestamp)}</Table.Cell>
-                  <Table.Cell className="font-mono text-xs font-semibold text-kumo-link truncate max-w-[140px]">
+                  <Table.Cell className="text-xs font-mono text-kumo-subtle">{formatDateTime(a.timestamp)}</Table.Cell>
+                  <Table.Cell className="font-mono text-xs font-semibold text-kumo-strong truncate max-w-[140px]">
                     {a.wazuh_alert_id}
                   </Table.Cell>
-                  <Table.Cell className="font-mono text-xs">{a.rule_id}</Table.Cell>
-                  <Table.Cell className="text-xs text-right font-mono font-semibold">{a.rule_level}</Table.Cell>
-                  <Table.Cell className="text-xs truncate max-w-[220px]">{a.rule_description}</Table.Cell>
-                  <Table.Cell className="font-mono text-xs">{a.srcip || '—'}</Table.Cell>
+                  <Table.Cell className="max-w-[320px] text-xs text-kumo-default"><span title={ruleDescription(a.rule_description, a.rule_id)} className="line-clamp-2">{ruleDescription(a.rule_description, a.rule_id)}</span><div className="mt-1 font-mono text-[10px] text-kumo-subtle">Rule ID: {a.rule_id}</div></Table.Cell>
+                  <Table.Cell className="text-xs text-right font-mono font-bold text-kumo-strong">{a.rule_level}</Table.Cell>
+                  <Table.Cell className="max-w-[320px] text-xs text-kumo-default">{a.rule_group_primary}</Table.Cell>
+                  <Table.Cell className="font-mono text-xs text-kumo-subtle">{a.srcip || '-'}</Table.Cell>
                   <Table.Cell className="text-xs">
                     {a.mitre_tactics && a.mitre_tactics.length > 0 ? (
-                      <span className="px-1.5 py-0.5 rounded-sm text-[11px] font-mono border border-kumo-hairline bg-kumo-recessed text-kumo-default">
-                        {a.mitre_tactics.join(', ')}
-                      </span>
+                      <Badge variant="secondary">{a.mitre_tactics.join(', ')}</Badge>
                     ) : (
-                      <span className="text-kumo-inactive">None</span>
+                      <span className="text-kumo-subtle text-[11px]">Tidak ada</span>
                     )}
                   </Table.Cell>
                 </Table.Row>
               ))}
               {data && data.items.length === 0 && (
                 <Table.Row>
-                  <Table.Cell colSpan={7} className="p-6 text-center text-xs text-kumo-subtle">
-                    No matching raw alerts found.
+                  <Table.Cell colSpan={7} className="py-12 text-center text-xs text-kumo-subtle font-mono">
+                    Tidak ada alert asli yang cocok.
                   </Table.Cell>
                 </Table.Row>
               )}
             </Table.Body>
           </Table>
 
-          {/* Pagination */}
-          <div className="px-4 py-2 border-t border-kumo-hairline">
+          <div className="px-6 py-4 border-t border-kumo-hairline bg-kumo-recessed/20">
             <Pagination
               page={page}
               setPage={(p) => {
@@ -189,7 +183,7 @@ export function RawAlertsPage() {
                 params.set('page', String(p));
                 setSearchParams(params);
               }}
-              perPage={20}
+              perPage={RAW_ALERT_PAGE_SIZE}
               totalCount={data?.filtered_total ?? 0}
             >
               <Pagination.Info />

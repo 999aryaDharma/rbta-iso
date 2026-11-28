@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "features": [
+    "max_severity",
+    "mitre_tactic_count",
+    "critical_mitre_tactic_present",
+    "alert_count_log",
+    "rule_diversity_shannon",
+    "severity_dispersion",
+    "agent_criticality"
+  ]
+}

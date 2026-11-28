@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta, timezone
+from dataclasses import replace
 from pathlib import Path
 from types import MappingProxyType
 import pytest
@@ -77,11 +78,11 @@ def test_setup(tmp_path: Path):
 def test_auth_check_endpoint(test_setup):
     client, headers, _, _, _, _ = test_setup
 
-    # Without key -> 401
+    # Tanpa key -> 401
     resp_unauth = client.get("/api/v1/auth/check")
     assert resp_unauth.status_code == 401
 
-    # With key -> 200
+    # Dengan key -> 200
     resp_auth = client.get("/api/v1/auth/check", headers=headers)
     assert resp_auth.status_code == 200
     assert resp_auth.json()["authenticated"] is True
@@ -90,7 +91,7 @@ def test_auth_check_endpoint(test_setup):
 def test_dashboard_summary_and_verbatim_arr(test_setup):
     client, headers, service, evidence_store, _, _ = test_setup
 
-    # Insert 2 raw alerts
+    # Masukkan 2 raw alert.
     a1 = CanonicalRawAlert(
         wazuh_alert_id="aid-01",
         timestamp=datetime(2026, 8, 29, 12, 0, 0, tzinfo=timezone.utc),
@@ -144,7 +145,7 @@ def test_meta_alerts_raw_alerts_resolution_and_unresolved(test_setup):
     )
     service.ingest_alert(a1)
 
-    # Force a scored meta alert with resolved ID res-1 and missing ID res-unresolved
+    # Paksa satu meta-alert terskor dengan ID ter-resolve res-1 dan ID hilang res-unresolved.
     assert len(service.finalized_history) > 0 or len(service.engine.snapshot_buckets()) >= 0
     flushed = service.engine.flush_idle(datetime(2026, 8, 29, 14, 0, 0, tzinfo=timezone.utc))
     if flushed:
@@ -163,6 +164,91 @@ def test_meta_alerts_raw_alerts_resolution_and_unresolved(test_setup):
         assert "filtered_total" in data
         assert "unresolved_alert_ids" in data
         assert isinstance(data["items"], list)
+
+
+def test_dashboard_bucket_raw_alerts_lists_active_members(test_setup):
+    client, headers, service, evidence_store, _, _ = test_setup
+
+    base = datetime(2026, 8, 29, 12, 0, 0, tzinfo=timezone.utc)
+    for i in (1, 2):
+        alert = CanonicalRawAlert(
+            wazuh_alert_id=f"live-bucket-{i}",
+            timestamp=base + timedelta(seconds=i * 5),
+            agent_id="001",
+            agent_name="agent-ubuntu",
+            rule_group_primary="auth",
+            rule_level=5,
+            rule_id="1001",
+            mitre_tactics=(),
+            srcip=None,
+            agent_criticality=1.0,
+            metadata=MappingProxyType({}),
+        )
+        evidence_store.store(alert)
+        service.ingest_alert(alert)
+
+    resp = client.get(
+        "/api/v1/dashboard/buckets/raw-alerts",
+        params={"agent_id": "001", "rule_group_primary": "auth"},
+        headers=headers,
+    )
+    assert resp.status_code == 200
+    data = resp.json()
+    assert data["agent_id"] == "001"
+    assert data["rule_group_primary"] == "auth"
+    assert data["finalized"] is False
+    assert data["source_total"] == 2
+    assert [item["wazuh_alert_id"] for item in data["items"]] == ["live-bucket-1", "live-bucket-2"]
+
+    page2 = client.get(
+        "/api/v1/dashboard/buckets/raw-alerts",
+        params={"agent_id": "001", "rule_group_primary": "auth", "page": 2, "page_size": 1},
+        headers=headers,
+    )
+    assert page2.status_code == 200
+    assert [item["wazuh_alert_id"] for item in page2.json()["items"]] == ["live-bucket-2"]
+
+
+def test_dashboard_bucket_raw_alerts_unknown_bucket_404(test_setup):
+    client, headers, _, _, _, _ = test_setup
+
+    resp = client.get(
+        "/api/v1/dashboard/buckets/raw-alerts",
+        params={"agent_id": "999", "rule_group_primary": "nope"},
+        headers=headers,
+    )
+    assert resp.status_code == 404
+
+
+def test_meta_alert_trace_uses_evidence_resolution_contract(test_setup):
+    client, headers, service, evidence_store, _, _ = test_setup
+    alert = CanonicalRawAlert(
+        wazuh_alert_id="trace-resolved",
+        timestamp=datetime(2026, 8, 29, 12, 0, tzinfo=timezone.utc),
+        agent_id="001", agent_name="agent-ubuntu", rule_group_primary="auth",
+        rule_level=8, rule_id="5710", mitre_tactics=(), srcip=None,
+        agent_criticality=1.0,
+        metadata=MappingProxyType({"rule_description": "SSH authentication failed"}),
+    )
+    evidence_store.store(alert)
+    service.ingest_alert(alert)
+    flushed = service.engine.flush_idle(datetime(2026, 8, 29, 14, 0, tzinfo=timezone.utc))
+    service.pending_scoring.extend(flushed)
+    scored = service._drain_pending_scoring()[0]
+    # Pertahankan referensi sumber yang hilang agar tetap terlihat, bukan dibuang.
+    scored = replace(scored, source_alert_ids=("trace-resolved", "trace-missing"))
+    service.finalized_history[-1] = scored
+
+    response = client.get(f"/api/v1/meta-alerts/{scored.meta_id}/trace", headers=headers)
+    assert response.status_code == 200
+    trace = response.json()
+    assert trace["rule_group_primary"] == "auth"
+    assert trace["source_total"] == 2
+    assert trace["resolved_total"] == 1
+    assert trace["unresolved_alert_ids"] == ["trace-missing"]
+    assert [member["wazuh_alert_id"] for member in trace["members"]] == ["trace-resolved", "trace-missing"]
+    assert trace["members"][0]["canonical_fingerprint"]
+    assert trace["members"][1]["resolved"] is False
 
 
 def test_raw_alert_detail_redaction(test_setup):
@@ -190,18 +276,27 @@ def test_raw_alert_detail_redaction(test_setup):
 
 
 def test_replay_start_contract_and_datasets(test_setup):
-    client, headers, _, _, _, datasets_dir = test_setup
+    client, headers, _, _, replay_ctrl, datasets_dir = test_setup
 
-    # Create dummy dataset
+    # Buat dataset dummy.
     (datasets_dir / "demo.jsonl").write_text("{\"id\": \"1\", \"timestamp\": \"2026-08-29T10:00:00Z\", \"agent\": {\"id\": \"001\"}, \"rule\": {\"id\": \"1\", \"level\": 3, \"groups\": [\"syslog\"]}}\n", encoding="utf-8")
 
-    # List datasets
+    # Daftar dataset.
     resp_ds = client.get("/api/v1/replay/datasets", headers=headers)
     assert resp_ds.status_code == 200
     assert len(resp_ds.json()["items"]) == 1
     assert resp_ds.json()["items"][0]["name"] == "demo.jsonl"
+    assert resp_ds.json()["items"][0]["inspection_status"] == "pending"
 
-    # Start with Pydantic JSON body
+    refresh = client.post("/api/v1/replay/datasets/refresh", headers=headers)
+    assert refresh.status_code == 200
+    replay_ctrl.wait_for_catalog_refresh(timeout=5.0)
+    catalog_status = client.get("/api/v1/replay/datasets/catalog-status", headers=headers)
+    assert catalog_status.status_code == 200
+    assert catalog_status.json()["status"] == "COMPLETED"
+    assert catalog_status.json()["pending_files"] == 0
+
+    # Mulai dengan body JSON Pydantic.
     resp_start = client.post(
         "/api/v1/replay/start",
         json={"dataset_name": "demo.jsonl", "speed_factor": "MAX"},
@@ -216,3 +311,39 @@ def test_nonexistent_api_route_returns_404_json(test_setup):
     resp = client.get("/api/v1/does_not_exist", headers=headers)
     assert resp.status_code == 404
     assert resp.headers["content-type"].startswith("application/json")
+
+
+def test_post_replay_evaluation_api_lifecycle(test_setup):
+    client, headers, _, _, replay_ctrl, datasets_dir = test_setup
+    base_t = datetime(2026, 8, 29, 10, 0, tzinfo=timezone.utc)
+    records = []
+    for idx in range(30):
+        records.append({
+            "id": f"eval-{idx}",
+            "timestamp": (base_t + timedelta(minutes=idx * 3)).isoformat(),
+            "agent": {"id": f"00{idx % 3 + 1}", "name": f"agent-{idx % 3 + 1}"},
+            "rule": {
+                "id": str(5700 + idx % 5),
+                "level": (idx % 12) + 1,
+                "groups": ["auth" if idx % 2 else "web"],
+                "mitre": {"tactic": ["Execution"] if idx % 5 == 0 else []},
+            },
+        })
+    import json
+    (datasets_dir / "evaluation.jsonl").write_text(
+        "\n".join(json.dumps(record) for record in records) + "\n",
+        encoding="utf-8",
+    )
+
+    replay_ctrl.start("evaluation.jsonl", "MAX")
+    replay_ctrl.wait_until_complete(5.0)
+    started = client.post("/api/v1/replay/evaluation/start", headers=headers)
+    assert started.status_code == 200
+    replay_ctrl.wait_until_evaluation_complete(timeout=15.0)
+
+    status_response = client.get("/api/v1/replay/evaluation/status", headers=headers)
+    assert status_response.status_code == 200
+    assert status_response.json()["status"] == "COMPLETED"
+    artifact_response = client.get("/api/v1/replay/evaluation/artifact", headers=headers)
+    assert artifact_response.status_code == 200
+    assert artifact_response.headers["content-type"].startswith("application/json")

@@ -1,0 +1,1714 @@
+{
+ "ref_profile": {
+  "fox": {
+   "ref_metas": 497,
+   "ref_level_ge10_pct": 14.29,
+   "ref_alert_count_log_p99": 5.8234940870604515,
+   "theta": 0.7390205804089558
+  },
+  "harrison": {
+   "ref_metas": 759,
+   "ref_level_ge10_pct": 22.4,
+   "ref_alert_count_log_p99": 6.74701694501402,
+   "theta": 0.8720861840322349
+  },
+  "russellmitchell": {
+   "ref_metas": 552,
+   "ref_level_ge10_pct": 10.69,
+   "ref_alert_count_log_p99": 5.792947985032631,
+   "theta": 0.8526874269236422
+  },
+  "santos": {
+   "ref_metas": 383,
+   "ref_level_ge10_pct": 23.76,
+   "ref_alert_count_log_p99": 7.139042493410658,
+   "theta": 0.8073714784941668
+  },
+  "shaw": {
+   "ref_metas": 635,
+   "ref_level_ge10_pct": 17.32,
+   "ref_alert_count_log_p99": 5.9889049365249125,
+   "theta": 1.1005607795706862
+  },
+  "wardbeck": {
+   "ref_metas": 465,
+   "ref_level_ge10_pct": 14.19,
+   "ref_alert_count_log_p99": 6.507793398637967,
+   "theta": 1.0279195748592087
+  },
+  "wheeler": {
+   "ref_metas": 781,
+   "ref_level_ge10_pct": 15.49,
+   "ref_alert_count_log_p99": 7.0435004556270275,
+   "theta": 0.854610640903136
+  },
+  "wilson": {
+   "ref_metas": 586,
+   "ref_level_ge10_pct": 19.97,
+   "ref_alert_count_log_p99": 7.3137100906913615,
+   "theta": 0.6790434497446978
+  }
+ },
+ "rows": [
+  {
+   "scenario": "fox",
+   "phase": "network_scans",
+   "alerts": 323,
+   "max_level": 10,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     200
+    ],
+    [
+     "authentication_success",
+     123
+    ]
+   ],
+   "metas": 5,
+   "best_score": 0.577,
+   "theta": 0.739,
+   "best_minus_theta": -0.162,
+   "any_escalated": false,
+   "best_meta_alerts": 273,
+   "best_meta_level": 3,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "fox",
+   "phase": "service_scans",
+   "alerts": 140,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "ids",
+     64
+    ],
+    [
+     "attack",
+     37
+    ]
+   ],
+   "metas": 20,
+   "best_score": 0.957,
+   "theta": 0.739,
+   "best_minus_theta": 0.218,
+   "any_escalated": true,
+   "best_meta_alerts": 380667,
+   "best_meta_level": 6,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "fox",
+   "phase": "wpscan",
+   "alerts": 4979,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     4600
+    ],
+    [
+     "web",
+     367
+    ]
+   ],
+   "metas": 3,
+   "best_score": 1.036,
+   "theta": 0.739,
+   "best_minus_theta": 0.297,
+   "any_escalated": true,
+   "best_meta_alerts": 29931,
+   "best_meta_level": 10,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "fox",
+   "phase": "dirb",
+   "alerts": 406083,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     376275
+    ],
+    [
+     "web",
+     29580
+    ]
+   ],
+   "metas": 12,
+   "best_score": 1.036,
+   "theta": 0.739,
+   "best_minus_theta": 0.297,
+   "any_escalated": true,
+   "best_meta_alerts": 29931,
+   "best_meta_level": 10,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "fox",
+   "phase": "cracking",
+   "alerts": 554,
+   "max_level": 10,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     380
+    ],
+    [
+     "authentication_success",
+     162
+    ]
+   ],
+   "metas": 10,
+   "best_score": 0.763,
+   "theta": 0.739,
+   "best_minus_theta": 0.024,
+   "any_escalated": true,
+   "best_meta_alerts": 6,
+   "best_meta_level": 5,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "fox",
+   "phase": "privilege_escalation",
+   "alerts": 10,
+   "max_level": 3,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "pam",
+     6
+    ],
+    [
+     "syslog",
+     4
+    ]
+   ],
+   "metas": 2,
+   "best_score": 0.931,
+   "theta": 0.739,
+   "best_minus_theta": 0.192,
+   "any_escalated": true,
+   "best_meta_alerts": 4,
+   "best_meta_level": 3,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "fox",
+   "phase": "dnsteal",
+   "alerts": 381,
+   "max_level": 6,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     336
+    ],
+    [
+     "ids",
+     34
+    ]
+   ],
+   "metas": 15,
+   "best_score": 0.7,
+   "theta": 0.739,
+   "best_minus_theta": -0.039,
+   "any_escalated": false,
+   "best_meta_alerts": 2,
+   "best_meta_level": 6,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "harrison",
+   "phase": "network_scans",
+   "alerts": 296,
+   "max_level": 11,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     224
+    ],
+    [
+     "authentication_success",
+     72
+    ]
+   ],
+   "metas": 4,
+   "best_score": 0.617,
+   "theta": 0.872,
+   "best_minus_theta": -0.255,
+   "any_escalated": false,
+   "best_meta_alerts": 882,
+   "best_meta_level": 10,
+   "best_meta_decision": "NOISE_HIGH"
+  },
+  {
+   "scenario": "harrison",
+   "phase": "service_scans",
+   "alerts": 769,
+   "max_level": 11,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     660
+    ],
+    [
+     "authentication_success",
+     75
+    ]
+   ],
+   "metas": 15,
+   "best_score": 1.093,
+   "theta": 0.872,
+   "best_minus_theta": 0.221,
+   "any_escalated": true,
+   "best_meta_alerts": 12,
+   "best_meta_level": 8,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "harrison",
+   "phase": "wpscan",
+   "alerts": 4848,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     4460
+    ],
+    [
+     "web",
+     355
+    ]
+   ],
+   "metas": 6,
+   "best_score": 1.045,
+   "theta": 0.872,
+   "best_minus_theta": 0.173,
+   "any_escalated": true,
+   "best_meta_alerts": 30272,
+   "best_meta_level": 10,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "harrison",
+   "phase": "dirb",
+   "alerts": 411477,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     380660
+    ],
+    [
+     "web",
+     29917
+    ]
+   ],
+   "metas": 9,
+   "best_score": 1.045,
+   "theta": 0.872,
+   "best_minus_theta": 0.173,
+   "any_escalated": true,
+   "best_meta_alerts": 30272,
+   "best_meta_level": 10,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "harrison",
+   "phase": "webshell",
+   "alerts": 31,
+   "max_level": 10,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     16
+    ],
+    [
+     "authentication_success",
+     15
+    ]
+   ],
+   "metas": 4,
+   "best_score": 0.617,
+   "theta": 0.872,
+   "best_minus_theta": -0.255,
+   "any_escalated": false,
+   "best_meta_alerts": 882,
+   "best_meta_level": 10,
+   "best_meta_decision": "NOISE_HIGH"
+  },
+  {
+   "scenario": "harrison",
+   "phase": "cracking",
+   "alerts": 1251,
+   "max_level": 11,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     902
+    ],
+    [
+     "authentication_success",
+     345
+    ]
+   ],
+   "metas": 15,
+   "best_score": 1.01,
+   "theta": 0.872,
+   "best_minus_theta": 0.138,
+   "any_escalated": true,
+   "best_meta_alerts": 385122,
+   "best_meta_level": 6,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "harrison",
+   "phase": "reverse_shell",
+   "alerts": 19,
+   "max_level": 6,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     16
+    ],
+    [
+     "authentication_success",
+     3
+    ]
+   ],
+   "metas": 4,
+   "best_score": 0.682,
+   "theta": 0.872,
+   "best_minus_theta": -0.19,
+   "any_escalated": false,
+   "best_meta_alerts": 405,
+   "best_meta_level": 3,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "harrison",
+   "phase": "privilege_escalation",
+   "alerts": 49,
+   "max_level": 11,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     24
+    ],
+    [
+     "ids",
+     12
+    ]
+   ],
+   "metas": 6,
+   "best_score": 0.952,
+   "theta": 0.872,
+   "best_minus_theta": 0.08,
+   "any_escalated": true,
+   "best_meta_alerts": 5,
+   "best_meta_level": 4,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "harrison",
+   "phase": "service_stop",
+   "alerts": 4,
+   "max_level": 6,
+   "median_level": 4.5,
+   "top_groups": [
+    [
+     "ids",
+     4
+    ]
+   ],
+   "metas": 2,
+   "best_score": 0.73,
+   "theta": 0.872,
+   "best_minus_theta": -0.142,
+   "any_escalated": false,
+   "best_meta_alerts": 900,
+   "best_meta_level": 11,
+   "best_meta_decision": "NOISE_HIGH"
+  },
+  {
+   "scenario": "harrison",
+   "phase": "dnsteal",
+   "alerts": 3236,
+   "max_level": 11,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     1866
+    ],
+    [
+     "authentication_success",
+     1344
+    ]
+   ],
+   "metas": 29,
+   "best_score": 0.969,
+   "theta": 0.872,
+   "best_minus_theta": 0.097,
+   "any_escalated": true,
+   "best_meta_alerts": 16,
+   "best_meta_level": 10,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "russellmitchell",
+   "phase": "network_scans",
+   "alerts": 8,
+   "max_level": 3,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "virus",
+     8
+    ]
+   ],
+   "metas": 3,
+   "best_score": 0.118,
+   "theta": 0.853,
+   "best_minus_theta": -0.735,
+   "any_escalated": false,
+   "best_meta_alerts": 6,
+   "best_meta_level": 3,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "russellmitchell",
+   "phase": "service_scans",
+   "alerts": 167,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "ids",
+     88
+    ],
+    [
+     "attack",
+     43
+    ]
+   ],
+   "metas": 24,
+   "best_score": 0.874,
+   "theta": 0.853,
+   "best_minus_theta": 0.021,
+   "any_escalated": true,
+   "best_meta_alerts": 7076,
+   "best_meta_level": 6,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "russellmitchell",
+   "phase": "dirb",
+   "alerts": 4459,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     4131
+    ],
+    [
+     "web",
+     328
+    ]
+   ],
+   "metas": 2,
+   "best_score": 0.874,
+   "theta": 0.853,
+   "best_minus_theta": 0.021,
+   "any_escalated": true,
+   "best_meta_alerts": 7076,
+   "best_meta_level": 6,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "russellmitchell",
+   "phase": "wpscan",
+   "alerts": 3172,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     2939
+    ],
+    [
+     "web",
+     229
+    ]
+   ],
+   "metas": 3,
+   "best_score": 0.874,
+   "theta": 0.853,
+   "best_minus_theta": 0.021,
+   "any_escalated": true,
+   "best_meta_alerts": 7076,
+   "best_meta_level": 6,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "russellmitchell",
+   "phase": "webshell",
+   "alerts": 4,
+   "max_level": 6,
+   "median_level": 4.5,
+   "top_groups": [
+    [
+     "ids",
+     4
+    ]
+   ],
+   "metas": 1,
+   "best_score": 0.168,
+   "theta": 0.853,
+   "best_minus_theta": -0.685,
+   "any_escalated": false,
+   "best_meta_alerts": 14,
+   "best_meta_level": 6,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "russellmitchell",
+   "phase": "cracking",
+   "alerts": 10,
+   "max_level": 6,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "virus",
+     8
+    ],
+    [
+     "ids",
+     2
+    ]
+   ],
+   "metas": 4,
+   "best_score": 0.494,
+   "theta": 0.853,
+   "best_minus_theta": -0.358,
+   "any_escalated": false,
+   "best_meta_alerts": 36,
+   "best_meta_level": 10,
+   "best_meta_decision": "NOISE_HIGH"
+  },
+  {
+   "scenario": "russellmitchell",
+   "phase": "privilege_escalation",
+   "alerts": 6,
+   "max_level": 3,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "pam",
+     3
+    ],
+    [
+     "syslog",
+     3
+    ]
+   ],
+   "metas": 2,
+   "best_score": 0.978,
+   "theta": 0.853,
+   "best_minus_theta": 0.126,
+   "any_escalated": true,
+   "best_meta_alerts": 3,
+   "best_meta_level": 3,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "russellmitchell",
+   "phase": "dnsteal",
+   "alerts": 711,
+   "max_level": 10,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     375
+    ],
+    [
+     "ids",
+     328
+    ]
+   ],
+   "metas": 16,
+   "best_score": 0.633,
+   "theta": 0.853,
+   "best_minus_theta": -0.22,
+   "any_escalated": false,
+   "best_meta_alerts": 270,
+   "best_meta_level": 3,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "santos",
+   "phase": "network_scans",
+   "alerts": 104,
+   "max_level": 10,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     80
+    ],
+    [
+     "authentication_success",
+     24
+    ]
+   ],
+   "metas": 3,
+   "best_score": 0.509,
+   "theta": 0.807,
+   "best_minus_theta": -0.298,
+   "any_escalated": false,
+   "best_meta_alerts": 378,
+   "best_meta_level": 11,
+   "best_meta_decision": "NOISE_HIGH"
+  },
+  {
+   "scenario": "santos",
+   "phase": "service_scans",
+   "alerts": 90,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "ids",
+     70
+    ],
+    [
+     "attack",
+     14
+    ]
+   ],
+   "metas": 14,
+   "best_score": 1.085,
+   "theta": 0.807,
+   "best_minus_theta": 0.277,
+   "any_escalated": true,
+   "best_meta_alerts": 1,
+   "best_meta_level": 6,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "santos",
+   "phase": "dirb",
+   "alerts": 4459,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     4135
+    ],
+    [
+     "web",
+     324
+    ]
+   ],
+   "metas": 2,
+   "best_score": 1.075,
+   "theta": 0.807,
+   "best_minus_theta": 0.268,
+   "any_escalated": true,
+   "best_meta_alerts": 7169,
+   "best_meta_level": 6,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "santos",
+   "phase": "wpscan",
+   "alerts": 3274,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     3028
+    ],
+    [
+     "web",
+     236
+    ]
+   ],
+   "metas": 4,
+   "best_score": 1.075,
+   "theta": 0.807,
+   "best_minus_theta": 0.268,
+   "any_escalated": true,
+   "best_meta_alerts": 7169,
+   "best_meta_level": 6,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "santos",
+   "phase": "webshell",
+   "alerts": 13,
+   "max_level": 10,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     9
+    ],
+    [
+     "ids",
+     4
+    ]
+   ],
+   "metas": 3,
+   "best_score": 0.919,
+   "theta": 0.807,
+   "best_minus_theta": 0.112,
+   "any_escalated": true,
+   "best_meta_alerts": 30,
+   "best_meta_level": 10,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "santos",
+   "phase": "cracking",
+   "alerts": 773,
+   "max_level": 11,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     384
+    ],
+    [
+     "authentication_success",
+     381
+    ]
+   ],
+   "metas": 14,
+   "best_score": 0.847,
+   "theta": 0.807,
+   "best_minus_theta": 0.04,
+   "any_escalated": true,
+   "best_meta_alerts": 10,
+   "best_meta_level": 8,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "santos",
+   "phase": "reverse_shell",
+   "alerts": 6,
+   "max_level": 3,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     3
+    ],
+    [
+     "pam",
+     2
+    ]
+   ],
+   "metas": 3,
+   "best_score": 0.922,
+   "theta": 0.807,
+   "best_minus_theta": 0.115,
+   "any_escalated": true,
+   "best_meta_alerts": 4,
+   "best_meta_level": 4,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "santos",
+   "phase": "privilege_escalation",
+   "alerts": 22,
+   "max_level": 4,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     12
+    ],
+    [
+     "pam",
+     6
+    ]
+   ],
+   "metas": 4,
+   "best_score": 0.922,
+   "theta": 0.807,
+   "best_minus_theta": 0.115,
+   "any_escalated": true,
+   "best_meta_alerts": 4,
+   "best_meta_level": 4,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "santos",
+   "phase": "dnsteal",
+   "alerts": 831,
+   "max_level": 10,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     522
+    ],
+    [
+     "ids",
+     288
+    ]
+   ],
+   "metas": 14,
+   "best_score": 1.0,
+   "theta": 0.807,
+   "best_minus_theta": 0.193,
+   "any_escalated": true,
+   "best_meta_alerts": 1,
+   "best_meta_level": 3,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "shaw",
+   "phase": "network_scans",
+   "alerts": 3,
+   "max_level": 3,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     3
+    ]
+   ],
+   "metas": 1,
+   "best_score": 0.309,
+   "theta": 1.101,
+   "best_minus_theta": -0.791,
+   "any_escalated": false,
+   "best_meta_alerts": 90,
+   "best_meta_level": 3,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "shaw",
+   "phase": "service_scans",
+   "alerts": 1,
+   "max_level": 6,
+   "median_level": 6.0,
+   "top_groups": [
+    [
+     "syslog",
+     1
+    ]
+   ],
+   "metas": 1,
+   "best_score": 0.936,
+   "theta": 1.101,
+   "best_minus_theta": -0.164,
+   "any_escalated": false,
+   "best_meta_alerts": 1,
+   "best_meta_level": 6,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "shaw",
+   "phase": "wpscan",
+   "alerts": 927,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     859
+    ],
+    [
+     "web",
+     68
+    ]
+   ],
+   "metas": 2,
+   "best_score": 0.973,
+   "theta": 1.101,
+   "best_minus_theta": -0.127,
+   "any_escalated": false,
+   "best_meta_alerts": 4810,
+   "best_meta_level": 6,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "shaw",
+   "phase": "dirb",
+   "alerts": 4459,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     4135
+    ],
+    [
+     "web",
+     324
+    ]
+   ],
+   "metas": 2,
+   "best_score": 0.973,
+   "theta": 1.101,
+   "best_minus_theta": -0.127,
+   "any_escalated": false,
+   "best_meta_alerts": 4810,
+   "best_meta_level": 6,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "shaw",
+   "phase": "cracking",
+   "alerts": 647,
+   "max_level": 10,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     408
+    ],
+    [
+     "authentication_success",
+     234
+    ]
+   ],
+   "metas": 9,
+   "best_score": 0.689,
+   "theta": 1.101,
+   "best_minus_theta": -0.412,
+   "any_escalated": false,
+   "best_meta_alerts": 392,
+   "best_meta_level": 10,
+   "best_meta_decision": "NOISE_HIGH"
+  },
+  {
+   "scenario": "shaw",
+   "phase": "reverse_shell",
+   "alerts": 3,
+   "max_level": 3,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     3
+    ]
+   ],
+   "metas": 1,
+   "best_score": 0.523,
+   "theta": 1.101,
+   "best_minus_theta": -0.577,
+   "any_escalated": false,
+   "best_meta_alerts": 288,
+   "best_meta_level": 3,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "shaw",
+   "phase": "privilege_escalation",
+   "alerts": 19,
+   "max_level": 4,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     9
+    ],
+    [
+     "pam",
+     6
+    ]
+   ],
+   "metas": 3,
+   "best_score": 0.845,
+   "theta": 1.101,
+   "best_minus_theta": -0.255,
+   "any_escalated": false,
+   "best_meta_alerts": 4,
+   "best_meta_level": 4,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "shaw",
+   "phase": "dnsteal",
+   "alerts": 105,
+   "max_level": 3,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     96
+    ],
+    [
+     "virus",
+     9
+    ]
+   ],
+   "metas": 6,
+   "best_score": 0.332,
+   "theta": 1.101,
+   "best_minus_theta": -0.768,
+   "any_escalated": false,
+   "best_meta_alerts": 84,
+   "best_meta_level": 3,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "wardbeck",
+   "phase": "network_scans",
+   "alerts": 3,
+   "max_level": 3,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     3
+    ]
+   ],
+   "metas": 1,
+   "best_score": 0.331,
+   "theta": 1.028,
+   "best_minus_theta": -0.697,
+   "any_escalated": false,
+   "best_meta_alerts": 162,
+   "best_meta_level": 3,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "wardbeck",
+   "phase": "service_scans",
+   "alerts": 56,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "ids",
+     34
+    ],
+    [
+     "attack",
+     15
+    ]
+   ],
+   "metas": 12,
+   "best_score": 1.105,
+   "theta": 1.028,
+   "best_minus_theta": 0.077,
+   "any_escalated": true,
+   "best_meta_alerts": 4832,
+   "best_meta_level": 8,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "wardbeck",
+   "phase": "wpscan",
+   "alerts": 904,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     835
+    ],
+    [
+     "web",
+     66
+    ]
+   ],
+   "metas": 3,
+   "best_score": 1.105,
+   "theta": 1.028,
+   "best_minus_theta": 0.077,
+   "any_escalated": true,
+   "best_meta_alerts": 4832,
+   "best_meta_level": 8,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "wardbeck",
+   "phase": "dirb",
+   "alerts": 4459,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     4134
+    ],
+    [
+     "web",
+     325
+    ]
+   ],
+   "metas": 2,
+   "best_score": 1.105,
+   "theta": 1.028,
+   "best_minus_theta": 0.077,
+   "any_escalated": true,
+   "best_meta_alerts": 4832,
+   "best_meta_level": 8,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "wardbeck",
+   "phase": "webshell",
+   "alerts": 13,
+   "max_level": 8,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     9
+    ],
+    [
+     "ids",
+     4
+    ]
+   ],
+   "metas": 2,
+   "best_score": 0.447,
+   "theta": 1.028,
+   "best_minus_theta": -0.581,
+   "any_escalated": false,
+   "best_meta_alerts": 248,
+   "best_meta_level": 10,
+   "best_meta_decision": "NOISE_HIGH"
+  },
+  {
+   "scenario": "wardbeck",
+   "phase": "cracking",
+   "alerts": 752,
+   "max_level": 11,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     375
+    ],
+    [
+     "ids",
+     368
+    ]
+   ],
+   "metas": 18,
+   "best_score": 0.755,
+   "theta": 1.028,
+   "best_minus_theta": -0.273,
+   "any_escalated": false,
+   "best_meta_alerts": 10,
+   "best_meta_level": 8,
+   "best_meta_decision": "NOISE_HIGH"
+  },
+  {
+   "scenario": "wardbeck",
+   "phase": "reverse_shell",
+   "alerts": 6,
+   "max_level": 3,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     6
+    ]
+   ],
+   "metas": 1,
+   "best_score": 0.298,
+   "theta": 1.028,
+   "best_minus_theta": -0.729,
+   "any_escalated": false,
+   "best_meta_alerts": 138,
+   "best_meta_level": 3,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "wardbeck",
+   "phase": "privilege_escalation",
+   "alerts": 13,
+   "max_level": 4,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "pam",
+     6
+    ],
+    [
+     "syslog",
+     4
+    ]
+   ],
+   "metas": 3,
+   "best_score": 1.041,
+   "theta": 1.028,
+   "best_minus_theta": 0.013,
+   "any_escalated": true,
+   "best_meta_alerts": 6,
+   "best_meta_level": 3,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "wardbeck",
+   "phase": "dnsteal",
+   "alerts": 17,
+   "max_level": 6,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "virus",
+     9
+    ],
+    [
+     "ids",
+     8
+    ]
+   ],
+   "metas": 5,
+   "best_score": 0.251,
+   "theta": 1.028,
+   "best_minus_theta": -0.777,
+   "any_escalated": false,
+   "best_meta_alerts": 6,
+   "best_meta_level": 3,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "wheeler",
+   "phase": "network_scans",
+   "alerts": 643,
+   "max_level": 10,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     628
+    ],
+    [
+     "authentication_success",
+     15
+    ]
+   ],
+   "metas": 6,
+   "best_score": 0.7,
+   "theta": 0.855,
+   "best_minus_theta": -0.155,
+   "any_escalated": false,
+   "best_meta_alerts": 8,
+   "best_meta_level": 8,
+   "best_meta_decision": "NOISE_HIGH"
+  },
+  {
+   "scenario": "wheeler",
+   "phase": "service_scans",
+   "alerts": 161,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "ids",
+     72
+    ],
+    [
+     "attack",
+     56
+    ]
+   ],
+   "metas": 19,
+   "best_score": 0.917,
+   "theta": 0.855,
+   "best_minus_theta": 0.062,
+   "any_escalated": true,
+   "best_meta_alerts": 388141,
+   "best_meta_level": 8,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "wheeler",
+   "phase": "wpscan",
+   "alerts": 6670,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     6160
+    ],
+    [
+     "web",
+     478
+    ]
+   ],
+   "metas": 3,
+   "best_score": 0.917,
+   "theta": 0.855,
+   "best_minus_theta": 0.062,
+   "any_escalated": true,
+   "best_meta_alerts": 388141,
+   "best_meta_level": 8,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "wheeler",
+   "phase": "dirb",
+   "alerts": 413009,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     381975
+    ],
+    [
+     "web",
+     30667
+    ]
+   ],
+   "metas": 8,
+   "best_score": 0.917,
+   "theta": 0.855,
+   "best_minus_theta": 0.062,
+   "any_escalated": true,
+   "best_meta_alerts": 388141,
+   "best_meta_level": 8,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "wheeler",
+   "phase": "webshell",
+   "alerts": 8,
+   "max_level": 6,
+   "median_level": 4.5,
+   "top_groups": [
+    [
+     "ids",
+     8
+    ]
+   ],
+   "metas": 1,
+   "best_score": 0.36,
+   "theta": 0.855,
+   "best_minus_theta": -0.495,
+   "any_escalated": false,
+   "best_meta_alerts": 130,
+   "best_meta_level": 10,
+   "best_meta_decision": "NOISE_HIGH"
+  },
+  {
+   "scenario": "wheeler",
+   "phase": "reverse_shell",
+   "alerts": 26,
+   "max_level": 10,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     24
+    ],
+    [
+     "syslog",
+     1
+    ]
+   ],
+   "metas": 4,
+   "best_score": 0.857,
+   "theta": 0.855,
+   "best_minus_theta": 0.002,
+   "any_escalated": true,
+   "best_meta_alerts": 4,
+   "best_meta_level": 4,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "wheeler",
+   "phase": "privilege_escalation",
+   "alerts": 25,
+   "max_level": 6,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     16
+    ],
+    [
+     "pam",
+     5
+    ]
+   ],
+   "metas": 3,
+   "best_score": 0.857,
+   "theta": 0.855,
+   "best_minus_theta": 0.002,
+   "any_escalated": true,
+   "best_meta_alerts": 4,
+   "best_meta_level": 4,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "wheeler",
+   "phase": "dnsteal",
+   "alerts": 461,
+   "max_level": 10,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     286
+    ],
+    [
+     "authentication_success",
+     165
+    ]
+   ],
+   "metas": 13,
+   "best_score": 0.454,
+   "theta": 0.855,
+   "best_minus_theta": -0.401,
+   "any_escalated": false,
+   "best_meta_alerts": 294,
+   "best_meta_level": 3,
+   "best_meta_decision": "NOISE"
+  },
+  {
+   "scenario": "wilson",
+   "phase": "network_scans",
+   "alerts": 190,
+   "max_level": 11,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     184
+    ],
+    [
+     "authentication_success",
+     6
+    ]
+   ],
+   "metas": 5,
+   "best_score": 0.489,
+   "theta": 0.679,
+   "best_minus_theta": -0.19,
+   "any_escalated": false,
+   "best_meta_alerts": 198,
+   "best_meta_level": 11,
+   "best_meta_decision": "NOISE_HIGH"
+  },
+  {
+   "scenario": "wilson",
+   "phase": "service_scans",
+   "alerts": 384,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     238
+    ],
+    [
+     "ids",
+     96
+    ]
+   ],
+   "metas": 22,
+   "best_score": 0.828,
+   "theta": 0.679,
+   "best_minus_theta": 0.149,
+   "any_escalated": true,
+   "best_meta_alerts": 395709,
+   "best_meta_level": 8,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "wilson",
+   "phase": "wpscan",
+   "alerts": 3247,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     2957
+    ],
+    [
+     "web",
+     233
+    ]
+   ],
+   "metas": 4,
+   "best_score": 0.828,
+   "theta": 0.679,
+   "best_minus_theta": 0.149,
+   "any_escalated": true,
+   "best_meta_alerts": 395709,
+   "best_meta_level": 8,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "wilson",
+   "phase": "dirb",
+   "alerts": 424353,
+   "max_level": 10,
+   "median_level": 5.0,
+   "top_groups": [
+    [
+     "attack",
+     392747
+    ],
+    [
+     "web",
+     30961
+    ]
+   ],
+   "metas": 11,
+   "best_score": 0.828,
+   "theta": 0.679,
+   "best_minus_theta": 0.149,
+   "any_escalated": true,
+   "best_meta_alerts": 395709,
+   "best_meta_level": 8,
+   "best_meta_decision": "CRITICAL"
+  },
+  {
+   "scenario": "wilson",
+   "phase": "webshell",
+   "alerts": 40,
+   "max_level": 10,
+   "median_level": 4.5,
+   "top_groups": [
+    [
+     "ids",
+     40
+    ]
+   ],
+   "metas": 1,
+   "best_score": 0.333,
+   "theta": 0.679,
+   "best_minus_theta": -0.346,
+   "any_escalated": false,
+   "best_meta_alerts": 1432,
+   "best_meta_level": 11,
+   "best_meta_decision": "NOISE_HIGH"
+  },
+  {
+   "scenario": "wilson",
+   "phase": "cracking",
+   "alerts": 1284,
+   "max_level": 11,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     798
+    ],
+    [
+     "authentication_success",
+     477
+    ]
+   ],
+   "metas": 11,
+   "best_score": 0.62,
+   "theta": 0.679,
+   "best_minus_theta": -0.059,
+   "any_escalated": false,
+   "best_meta_alerts": 14,
+   "best_meta_level": 8,
+   "best_meta_decision": "NOISE_HIGH"
+  },
+  {
+   "scenario": "wilson",
+   "phase": "reverse_shell",
+   "alerts": 20,
+   "max_level": 10,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     9
+    ],
+    [
+     "ids",
+     8
+    ]
+   ],
+   "metas": 6,
+   "best_score": 0.927,
+   "theta": 0.679,
+   "best_minus_theta": 0.248,
+   "any_escalated": true,
+   "best_meta_alerts": 5,
+   "best_meta_level": 4,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "wilson",
+   "phase": "privilege_escalation",
+   "alerts": 22,
+   "max_level": 4,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "authentication_success",
+     12
+    ],
+    [
+     "pam",
+     6
+    ]
+   ],
+   "metas": 4,
+   "best_score": 0.927,
+   "theta": 0.679,
+   "best_minus_theta": 0.248,
+   "any_escalated": true,
+   "best_meta_alerts": 5,
+   "best_meta_level": 4,
+   "best_meta_decision": "SUSPICIOUS"
+  },
+  {
+   "scenario": "wilson",
+   "phase": "dnsteal",
+   "alerts": 2861,
+   "max_level": 11,
+   "median_level": 3.0,
+   "top_groups": [
+    [
+     "ids",
+     1760
+    ],
+    [
+     "authentication_success",
+     1086
+    ]
+   ],
+   "metas": 11,
+   "best_score": 0.625,
+   "theta": 0.679,
+   "best_minus_theta": -0.054,
+   "any_escalated": false,
+   "best_meta_alerts": 64,
+   "best_meta_level": 11,
+   "best_meta_decision": "NOISE_HIGH"
+  }
+ ]
+}

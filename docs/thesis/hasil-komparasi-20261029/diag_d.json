@@ -1,0 +1,130 @@
+{
+ "K1": {
+  "theta": 0.8724522092452893,
+  "metas": 22577,
+  "escalated": 2536,
+  "frag_all_pct": 23.86,
+  "frag_escalated_pct": 75.59,
+  "esc_alert_count_median": 188.0,
+  "all_alert_count_median": 6.0,
+  "esc_sev_ge7_pct": 99.72,
+  "esc_duration_median_s": 3538.4049999999997,
+  "esc_top_groups": [
+   [
+    "attack",
+    1162
+   ],
+   [
+    "web",
+    1045
+   ],
+   [
+    "syscheck",
+    279
+   ],
+   [
+    "syslog",
+    26
+   ],
+   [
+    "sca",
+    16
+   ],
+   [
+    "vulnerability-detector",
+    4
+   ]
+  ],
+  "esc_top_agents": [
+   [
+    "elsa",
+    2175
+   ],
+   [
+    "pusatkarir",
+    270
+   ],
+   [
+    "e-kuesioner",
+    32
+   ],
+   [
+    "wazuh-soc",
+    23
+   ],
+   [
+    "siput",
+    16
+   ],
+   [
+    "agent-test",
+    9
+   ]
+  ]
+ },
+ "K2": {
+  "theta": 0.8780908433292691,
+  "metas": 55416,
+  "escalated": 6128,
+  "frag_all_pct": 70.22,
+  "frag_escalated_pct": 96.52,
+  "esc_alert_count_median": 83.0,
+  "all_alert_count_median": 10.0,
+  "esc_sev_ge7_pct": 99.56,
+  "esc_duration_median_s": 568.1089999999999,
+  "esc_top_groups": [
+   [
+    "attack",
+    2839
+   ],
+   [
+    "web",
+    1823
+   ],
+   [
+    "syscheck",
+    1402
+   ],
+   [
+    "syslog",
+    26
+   ],
+   [
+    "sca",
+    18
+   ],
+   [
+    "pam",
+    12
+   ]
+  ],
+  "esc_top_agents": [
+   [
+    "elsa",
+    4643
+   ],
+   [
+    "pusatkarir",
+    1396
+   ],
+   [
+    "wazuh-soc",
+    36
+   ],
+   [
+    "e-kuesioner",
+    18
+   ],
+   [
+    "agent-test",
+    10
+   ],
+   [
+    "sads",
+    9
+   ]
+  ],
+  "esc_not_escalated_by_k1_pct": 2.73,
+  "esc_frag_count": 5915
+ }
+}

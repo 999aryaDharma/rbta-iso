@@ -5,10 +5,21 @@ import {
   MetaAlertSchema,
   RawAlertSchema,
   ReplayStatusSchema,
+  DatasetCatalogStatusSchema,
   SystemInfoSchema,
+  TraceSchema,
 } from './schemas';
 
 describe('Zod v4 Schema Validation & Contract Integrity', () => {
+  it('parses dataset catalog indexing progress', () => {
+    const result = DatasetCatalogStatusSchema.parse({
+      status: 'RUNNING', total_files: 142, completed_files: 38, failed_files: 0, invalid_files: 0,
+      pending_files: 104, current_file: 'wazuh-alerts-4.x-2026.05.10.jsonl',
+      last_error: null, errors: [], started_at_utc: '2026-09-07T10:00:00Z', completed_at_utc: null,
+    });
+    expect(result.completed_files).toBe(38);
+    expect(result.pending_files).toBe(104);
+  });
   it('parses valid dashboard summary without fabricated defaults', () => {
     const valid = {
       raw_alert_count: 100,
@@ -39,7 +50,7 @@ describe('Zod v4 Schema Validation & Contract Integrity', () => {
       critical_meta_count: 1,
       active_buckets_count: 4,
       source_mode: 'LIVE',
-      // system_status omitted
+      // system_status sengaja dihilangkan
     };
     expect(() => DashboardSummarySchema.parse(invalid)).toThrow();
   });
@@ -61,7 +72,7 @@ describe('Zod v4 Schema Validation & Contract Integrity', () => {
       decision: 'ESCALATE',
       action: 'DISPATCH',
       escalate: true,
-      // model_version omitted - must NOT default to v1
+      // model_version sengaja dihilangkan - TIDAK boleh default ke v1
     };
     expect(() => MetaAlertSchema.parse(invalid)).toThrow();
   });
@@ -107,7 +118,7 @@ describe('Zod v4 Schema Validation & Contract Integrity', () => {
       agent_id: '001',
       agent_name: 'test',
       event_count: 10,
-      // warmup_required, base_delta_t_seconds omitted
+      // warmup_required, base_delta_t_seconds sengaja dihilangkan
     };
     expect(() => AgentStateSchema.parse(invalid)).toThrow();
   });
@@ -119,7 +130,8 @@ describe('Zod v4 Schema Validation & Contract Integrity', () => {
       dataset: 'eval.jsonl',
       processed_count: 500,
       total_count: 1000,
-      progress: 50.0,
+      progress: 0.5,
+      updated_at: '2026-08-29T12:00:00Z',
       current_event_time: '2026-08-29T12:00:00Z',
       wall_clock_elapsed_seconds: 12.5,
       speed: 'MAX',
@@ -129,6 +141,30 @@ describe('Zod v4 Schema Validation & Contract Integrity', () => {
     const result = ReplayStatusSchema.parse(valid);
     expect(result.speed).toBe('MAX');
     expect(result.status).toBe('RUNNING');
+  });
+
+  it('rejects a percentage in the normalized replay progress field', () => {
+    expect(() => ReplayStatusSchema.parse({ run_id: null, status: 'RUNNING', dataset: 'x.jsonl', processed_count: 500, total_count: 1000, progress: 50, updated_at: '2026-08-29T12:00:00Z', current_event_time: null, wall_clock_elapsed_seconds: 1, speed: 'MAX', events_per_second: 1, model_version: 'v1' })).toThrow();
+  });
+
+  it('parses resolved and unresolved provenance members without a legacy rule_group alias', () => {
+    const result = TraceSchema.parse({
+      meta_id: 7, agent_id: '001', rule_group_primary: 'auth', decision: 'SUSPICIOUS', action: 'ESCALATE',
+      model_version: 'frozen-v1', feature_schema_version: '7f-v1', score_calibration_version: 'tukey-v1',
+      source_total: 2, resolved_total: 1, unresolved_alert_ids: ['missing'],
+      members: [
+        { wazuh_alert_id: 'found', resolved: true, timestamp: '2026-01-01T00:00:00Z', agent_id: '001', agent_name: 'host', rule_id: '5710', rule_description: 'SSH fail', rule_group_primary: 'auth', source_index: 'idx', source_document_id: 'doc', source_mode: 'REPLAY', canonical_fingerprint: 'a'.repeat(64) },
+        { wazuh_alert_id: 'missing', resolved: false, timestamp: null, agent_id: null, agent_name: null, rule_id: null, rule_description: null, rule_group_primary: null, source_index: null, source_document_id: null, source_mode: null, canonical_fingerprint: null },
+      ],
+    });
+    expect(result.resolved_total).toBe(1);
+  });
+
+  it('adapts the deployed legacy trace response into explicit unresolved members', () => {
+    const trace = TraceSchema.parse({ meta_id: 9, agent_id: '001', rule_group: 'ssh', decision: 'SUSPICIOUS', action: 'ESCALATE', model_version: 'legacy-v1', source_alert_ids: ['a', 'b'], count: 2 });
+    expect(trace.rule_group_primary).toBe('ssh');
+    expect(trace.unresolved_alert_ids).toEqual(['a', 'b']);
+    expect(trace.members).toHaveLength(2);
   });
 
   it('parses valid RawAlert with optional fields defaults', () => {

@@ -1,18 +1,18 @@
-"""Canonical Research Orchestrator for RBTA + Isolation Forest.
+"""Orkestrator penelitian kanonis untuk RBTA + Isolation Forest.
 
-Executes the end-to-end research methodology pipeline across authoritative phases:
-Phase 1: Input Loading & Validation (Real JSONL or Explicit Engineering Fixture)
-Phase 2: Delta-t Sensitivity Analysis (adaptive=False)
-Phase 3: Base Delta-t Selection (Sensitivity Elbow vs Manual Override)
-Phase 4: Final RBTA Temporal Aggregation (Agent-Local ETW, adaptive=True, selected Delta-t)
-Phase 5: Fixed Tumbling Window Baseline (selected Delta-t)
-Phase 6: Noise Robustness Evaluation (selected Delta-t)
-Phase 7: Runtime Complexity Evaluation (8 subsets, selected Delta-t)
-Phase 8: Seven Canonical Feature Extraction
-Phase 9: Isolation Forest Reference Training & Model Publication
-Phase 10: Stream-Safe Anomaly Scoring & Decision Matrix Evaluation
-Phase 11: Phase B Structural Silhouette vs 100 Permutation Baseline
-Phase 12: Structured Run Artifact Publication
+Menjalankan pipeline metodologi penelitian end-to-end dengan urutan fase berikut:
+Fase 1: Pemuatan & validasi input (JSONL asli atau fixture engineering eksplisit)
+Fase 2: Analisis sensitivitas delta-t (adaptive=False)
+Fase 3: Pemilihan delta-t dasar (elbow sensitivitas atau override manual)
+Fase 4: Agregasi temporal RBTA final (ETW lokal per agent, adaptive=True, delta-t terpilih)
+Fase 5: Baseline Fixed Tumbling Window (delta-t terpilih)
+Fase 6: Evaluasi ketahanan noise (delta-t terpilih)
+Fase 7: Evaluasi kompleksitas runtime (8 subset, delta-t terpilih)
+Fase 8: Ekstraksi tujuh fitur kanonis
+Fase 9: Training reference Isolation Forest & publikasi model
+Fase 10: Scoring anomali yang aman untuk stream & evaluasi Decision Matrix
+Fase 11: Silhouette struktural vs baseline 100 permutasi
+Fase 12: Publikasi artefak run yang terstruktur
 """
 
 import argparse
@@ -31,8 +31,9 @@ import numpy as np
 import pandas as pd
 
 from src.contracts.raw_alert import CanonicalRawAlert
-from src.etl.wazuh_canonicalizer import canonicalize_wazuh_alert
 from src.evaluation.fixed_window_baseline import run_fixed_window_baseline
+from src.evaluation.contextual_fixed_baseline import run_contextual_fixed_window_baseline
+from src.evaluation.context_quality import compute_context_quality
 from src.evaluation.metrics import compute_arr
 from src.evaluation.noise_robustness import run_noise_robustness_evaluation
 from src.evaluation.runtime_complexity import RUNTIME_EVALUATION_SUBSETS, run_runtime_complexity_evaluation
@@ -47,18 +48,19 @@ from src.model.scoring_pipeline import (
 )
 from src.rbta.engine import RBTAEngine
 from src.runners.batch_runner import BatchResearchRunner
+from src.research.corpus_input import ResearchCorpusError, load_research_corpus
 
 
 class ResearchInputError(RuntimeError):
-    """Raised when research input is invalid, missing, or contradictory."""
+    """Dilempar bila input penelitian tidak valid, tidak ada, atau saling bertentangan."""
     pass
 
 
 def _generate_engineering_smoke_fixture(n_alerts: int = 250, seed: int = 42) -> List[CanonicalRawAlert]:
-    """Generate deterministic synthetic raw alerts for smoke testing and developer verification.
+    """Bangkitkan raw alert sintetis deterministik untuk smoke test dan verifikasi developer.
 
-    NOTE: This fixture is strictly for engineering smoke testing and must NOT be used
-    as real research data for seminar results.
+    CATATAN: fixture ini hanya untuk smoke test engineering dan TIDAK boleh dipakai
+    sebagai data penelitian untuk hasil seminar.
     """
     rng = np.random.default_rng(seed)
     base_t = datetime(2026, 8, 28, 8, 0, 0, tzinfo=timezone.utc)
@@ -71,7 +73,7 @@ def _generate_engineering_smoke_fixture(n_alerts: int = 250, seed: int = 42) -> 
     n_attack = min(30, max(5, n_alerts // 8))
     n_benign = max(1, n_alerts - n_attack)
 
-    # 1. Benign background traffic
+    # Trafik latar belakang yang benign.
     for i in range(n_benign):
         gap_sec = float(rng.exponential(scale=30.0) + 2.0)
         current_time += timedelta(seconds=gap_sec)
@@ -96,7 +98,7 @@ def _generate_engineering_smoke_fixture(n_alerts: int = 250, seed: int = 42) -> 
             )
         )
 
-    # 2. Severe anomalous attack burst
+    # Burst serangan anomali yang berat.
     attack_time = current_time + timedelta(minutes=10)
     for j in range(n_attack):
         attack_time += timedelta(seconds=float(rng.uniform(1.0, 5.0)))
@@ -123,7 +125,7 @@ def build_research_config_payload(
     random_seed: int,
     model_version: str,
 ) -> Dict[str, Any]:
-    """Construct deterministic configuration dictionary for cryptographic hashing."""
+    """Susun dict konfigurasi deterministik untuk di-hash."""
     return {
         "selected_delta_t_minutes": selected_delta_t_minutes,
         "adaptive_final": True,
@@ -145,13 +147,13 @@ def build_research_config_payload(
 
 
 def compute_research_config_hash(config_payload: Dict[str, Any]) -> str:
-    """Derive deterministic SHA-256 hash from research configuration payload."""
+    """Turunkan hash SHA-256 deterministik dari payload konfigurasi penelitian."""
     serialized = json.dumps(config_payload, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(serialized.encode("utf-8")).hexdigest()
 
 
 def resolve_git_commit(require_git: bool = True) -> str:
-    """Resolve current Git commit SHA-256."""
+    """Ambil SHA commit Git saat ini."""
     try:
         res = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True)
         sha = res.stdout.strip()
@@ -174,7 +176,7 @@ def run_canonical_research_pipeline(
     git_commit: Optional[str] = None,
     training_run_id: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Execute the end-to-end canonical research orchestrator pipeline in authoritative phase order."""
+    """Jalankan pipeline orkestrator penelitian end-to-end sesuai urutan fase."""
     run_id = training_run_id or f"run_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}_{str(uuid.uuid4())[:8]}"
     run_dir = output_base_dir / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -187,11 +189,12 @@ def run_canonical_research_pipeline(
     print(f"Model Version : {model_version}")
     print("=" * 70)
 
-    # Phase 1: Ingestion & Validation
+    # Fase 1: ingestion & validasi.
     print("\n[Phase 1] Ingestion & Input Validation...")
     alerts: List[CanonicalRawAlert] = []
     input_mode = "real_jsonl"
     input_provenance = ""
+    input_corpus: Optional[Dict[str, Any]] = None
     research_valid = True
 
     if raw_alerts is not None:
@@ -200,17 +203,12 @@ def run_canonical_research_pipeline(
         input_mode = "engineering_fixture" if is_fixture_mode else "real_jsonl"
         research_valid = not is_fixture_mode
     elif raw_file_path is not None:
-        if not raw_file_path.exists():
-            raise FileNotFoundError(f"Input alert file not found: {raw_file_path}")
-        with raw_file_path.open("r", encoding="utf-8") as f:
-            for line_no, line in enumerate(f, start=1):
-                line = line.strip()
-                if line:
-                    try:
-                        hit = json.loads(line)
-                        alerts.append(canonicalize_wazuh_alert(hit))
-                    except Exception as exc:
-                        raise ResearchInputError(f"Malformed input alert at line {line_no}: {exc}") from exc
+        try:
+            corpus = load_research_corpus(raw_file_path)
+        except ResearchCorpusError as exc:
+            raise ResearchInputError(str(exc)) from exc
+        alerts = corpus.alerts
+        input_corpus = corpus.provenance
         input_mode = "real_jsonl"
         input_provenance = str(raw_file_path.resolve())
         research_valid = True
@@ -229,19 +227,33 @@ def run_canonical_research_pipeline(
             "or --fixture for explicit engineering smoke testing."
         )
 
-    n_raw = len(alerts)
-    if n_raw == 0:
+    dataset_n_raw = len(alerts)
+    if dataset_n_raw == 0:
         raise ResearchInputError("Input dataset contains zero valid canonical alerts.")
-    print(f"  Loaded {n_raw} canonical raw alerts (input_mode: {input_mode})")
+    sorted_alerts = sorted(alerts, key=lambda alert: alert.timestamp)
+    reference_end = int(dataset_n_raw * 0.60)
+    calibration_end = reference_end + int(dataset_n_raw * 0.20)
+    reference_alerts = sorted_alerts[:reference_end]
+    calibration_alerts = sorted_alerts[reference_end:calibration_end]
+    test_alerts = sorted_alerts[calibration_end:]
+    if min(len(reference_alerts), len(calibration_alerts), len(test_alerts)) < 4:
+        raise ResearchInputError(
+            "Chronological 60/20/20 evaluation requires at least 4 raw alerts in every partition"
+        )
+    print(f"  Loaded {dataset_n_raw} canonical raw alerts (input_mode: {input_mode})")
+    print(
+        "  Chronological split: "
+        f"reference={len(reference_alerts)}, calibration={len(calibration_alerts)}, test={len(test_alerts)}"
+    )
 
-    # Phase 2: Delta-t Sensitivity Analysis (adaptive=False)
+    # Fase 2: analisis sensitivitas delta-t (adaptive=False).
     print("\n[Phase 2] Delta-t Sensitivity Analysis (adaptive=False)...")
-    sens_result = run_delta_t_sensitivity_analysis(alerts)
+    sens_result = run_delta_t_sensitivity_analysis(reference_alerts)
     recommended_delta_t = sens_result.recommended_elbow_delta_t
     print(f"  Sensitivity Curve Evaluated: {list(SENSITIVITY_DELTA_T_MINUTES)}")
     print(f"  Calculated Recommended Elbow Delta-t: {recommended_delta_t} minutes")
 
-    # Phase 3: Base Delta-t Selection
+    # Fase 3: pemilihan delta-t dasar.
     print("\n[Phase 3] Delta-t Window Selection...")
     if str(delta_t_mode).lower() == "auto":
         selected_delta_t = recommended_delta_t
@@ -257,39 +269,79 @@ def run_canonical_research_pipeline(
 
     selected_duration = timedelta(minutes=selected_delta_t)
 
-    # Phase 4: Final RBTA Temporal Aggregation (Agent-Local ETW, adaptive=True, selected Delta-t)
+    # Fase 4: agregasi temporal RBTA final (ETW lokal per agent, adaptive=True, delta-t terpilih).
     print(f"\n[Phase 4] Final RBTA Temporal Aggregation (adaptive=True, base_delta_t={selected_delta_t}m)...")
-    runner = BatchResearchRunner(base_delta_t=selected_duration, adaptive=True)
-    agg_result = runner.run(alerts)
-    meta_alerts = agg_result.meta_alerts
+    reference_result = BatchResearchRunner(base_delta_t=selected_duration, adaptive=True).run(reference_alerts)
+    calibration_result = BatchResearchRunner(base_delta_t=selected_duration, adaptive=True).run(calibration_alerts)
+    test_result = BatchResearchRunner(base_delta_t=selected_duration, adaptive=True).run(test_alerts)
+    reference_metas = reference_result.meta_alerts
+    calibration_metas = calibration_result.meta_alerts
+    meta_alerts = test_result.meta_alerts
+    n_raw = len(test_alerts)
     n_meta = len(meta_alerts)
     arr = compute_arr(n_raw, n_meta)
-    print(f"  Aggregated MetaAlerts: {n_meta}")
+    print(f"  Test MetaAlerts: {n_meta}")
     print(f"  Alert Reduction Rate (ARR): {arr:.2f}%")
 
-    # Phase 5: Fixed Tumbling Window Baseline (selected Delta-t)
+    # Fase 5: baseline Fixed Tumbling Window (delta-t terpilih).
     print(f"\n[Phase 5] Fixed Tumbling Window Baseline (duration={selected_delta_t}m)...")
-    baseline_result = run_fixed_window_baseline(alerts, window_duration=selected_duration)
+    baseline_result = run_fixed_window_baseline(test_alerts, window_duration=selected_duration)
+    contextual_fixed_result = run_contextual_fixed_window_baseline(
+        test_alerts,
+        window_duration=selected_duration,
+    )
+    time_quality = compute_context_quality(baseline_result.meta_alerts, test_alerts)
+    contextual_fixed_quality = compute_context_quality(contextual_fixed_result.meta_alerts, test_alerts)
+    rbta_quality = compute_context_quality(meta_alerts, test_alerts)
     print(f"  Fixed Window Baseline ARR: {baseline_result.arr:.2f}% (RBTA ARR: {arr:.2f}%)")
 
-    # Phase 6: Noise Robustness Evaluation (selected Delta-t)
+    # Fase 6: evaluasi ketahanan noise (delta-t terpilih).
     print(f"\n[Phase 6] Noise Robustness Evaluation (delta_t={selected_delta_t}m)...")
-    noise_result = run_noise_robustness_evaluation(alerts, delta_t=selected_duration, random_seed=random_seed)
+    noise_result = run_noise_robustness_evaluation(test_alerts, delta_t=selected_duration, random_seed=random_seed)
 
-    # Phase 7: Runtime Complexity Proof (selected Delta-t, exactly 8 subsets)
+    # Fase 7: kompleksitas runtime (delta-t terpilih, tepat 8 subset).
     print(f"\n[Phase 7] Runtime Complexity Evaluation (8 subsets, delta_t={selected_delta_t}m)...")
-    complexity_result = run_runtime_complexity_evaluation(alerts, n_subsets=RUNTIME_EVALUATION_SUBSETS, delta_t=selected_duration)
+    complexity_result = run_runtime_complexity_evaluation(test_alerts, n_subsets=RUNTIME_EVALUATION_SUBSETS, delta_t=selected_duration)
     print(f"  Empirical runtime scaling R^2: {complexity_result.r_squared:.4f} (Slope: {complexity_result.slope:.6f} ms/alert)")
 
     phase_a_summary = {
         "rbta_arr": arr,
         "fixed_baseline_arr": baseline_result.arr,
-        "arr_advantage_percent_points": round(arr - baseline_result.arr, 2),
+        "contextual_fixed_arr": contextual_fixed_result.arr,
+        "arr_advantage_percent_points": round(arr - contextual_fixed_result.arr, 2),
+        "aggregation_ablation": [
+            {
+                "variant": "time_only_fixed",
+                "n_raw": baseline_result.n_raw,
+                "n_meta": baseline_result.n_meta,
+                "arr": baseline_result.arr,
+                "context_purity_percent": time_quality.context_purity_percent,
+                "context_contamination_percent": time_quality.context_contamination_percent,
+            },
+            {
+                "variant": "contextual_fixed",
+                "n_raw": contextual_fixed_result.n_raw,
+                "n_meta": contextual_fixed_result.n_meta,
+                "arr": contextual_fixed_result.arr,
+                "context_purity_percent": contextual_fixed_quality.context_purity_percent,
+                "context_contamination_percent": contextual_fixed_quality.context_contamination_percent,
+            },
+            {
+                "variant": "contextual_adaptive",
+                "n_raw": n_raw,
+                "n_meta": n_meta,
+                "arr": arr,
+                "context_purity_percent": rbta_quality.context_purity_percent,
+                "context_contamination_percent": rbta_quality.context_contamination_percent,
+            },
+        ],
         "recommended_elbow_delta_t_minutes": recommended_delta_t,
         "selected_delta_t_minutes": selected_delta_t,
         "delta_t_selection_source": selection_source,
         "runtime_r_squared": complexity_result.r_squared,
         "mean_throughput_alerts_per_ms": complexity_result.mean_throughput,
+        "runtime_repetitions": complexity_result.repetitions,
+        "runtime_preparation_time_ms": complexity_result.preparation_time_ms,
         "sensitivity_curve": sens_result.summary_df.to_dict(orient="records"),
         "noise_robustness": noise_result.summary_df.to_dict(orient="records"),
         "complexity_subsets": complexity_result.subset_df.to_dict(orient="records"),
@@ -297,20 +349,21 @@ def run_canonical_research_pipeline(
     with (run_dir / "phase_a_results.json").open("w", encoding="utf-8") as f:
         json.dump(phase_a_summary, f, indent=2)
 
-    # Phase 8: Seven Canonical Feature Extraction (from final selected-delta meta_alerts)
+    # Fase 8: ekstraksi tujuh fitur kanonis (dari meta_alerts dengan delta-t terpilih).
     print("\n[Phase 8] Seven Canonical Feature Extraction...")
     df_features = SevenFeatureExtractor.extract_features_df(meta_alerts)
     print(f"  Extracted feature matrix shape: {df_features.shape}")
     print(f"  Feature columns: {list(FEATURE_COLUMNS)}")
 
-    # Phase 9: Isolation Forest Reference Training & Model Publication
+    # Fase 9: training reference Isolation Forest & publikasi model.
     print("\n[Phase 9] Isolation Forest Model Training & Artifact Publication...")
     config_payload = build_research_config_payload(selected_delta_t, random_seed, model_version)
     config_hash = compute_research_config_hash(config_payload)
     resolved_git_commit = git_commit or resolve_git_commit(require_git=research_valid)
 
     bundle = train_reference_pipeline(
-        meta_alerts,
+        reference_metas,
+        calibration_metas=calibration_metas,
         random_state=random_seed,
         model_version=model_version,
         training_run_id=run_id,
@@ -323,7 +376,7 @@ def run_canonical_research_pipeline(
     print(f"  Published model bundle to: {published_dir}")
     print(f"  Tukey Threshold (theta)  : {bundle.threshold.threshold:.4f} (Q3={bundle.threshold.q3:.4f}, IQR={bundle.threshold.iqr:.4f})")
 
-    # Phase 10: Stream-Safe Anomaly Scoring & Decision Matrix Evaluation
+    # Fase 10: scoring anomali yang aman untuk stream & evaluasi Decision Matrix.
     print("\n[Phase 10] Anomaly Scoring & Decision Matrix Evaluation...")
     pipeline = ScoringPipeline(bundle)
     df_scored, scored_meta_alerts = pipeline.score_meta_alerts(meta_alerts)
@@ -331,12 +384,13 @@ def run_canonical_research_pipeline(
     df_scored.to_csv(scored_csv_path, index=False)
     print(f"  Scored results exported to: {scored_csv_path}")
 
-    # Phase 11: Phase B Structural Silhouette vs Permutations
+    # Fase 11: Silhouette struktural vs permutasi.
     print("\n[Phase 11] Phase B Structural Silhouette vs 100 Permutations...")
     silhouette_result = run_structural_silhouette_evaluation(
         scored_meta_alerts, bundle, n_permutations=100, random_seed=random_seed
     )
     phase_b_summary = {
+        "evaluation_population": "test_without_refit",
         "is_calculable": silhouette_result.is_calculable,
         "uncalculable_reason": silhouette_result.uncalculable_reason,
         "observed_silhouette": silhouette_result.observed_silhouette,
@@ -360,7 +414,7 @@ def run_canonical_research_pipeline(
     else:
         print(f"  Silhouette evaluation not calculable: {silhouette_result.uncalculable_reason}")
 
-    # Phase 12: Structured Run Artifact Publication
+    # Fase 12: publikasi artefak run yang terstruktur.
     elapsed_total = time.perf_counter() - t_start
     manifest = {
         "run_id": run_id,
@@ -369,6 +423,7 @@ def run_canonical_research_pipeline(
         "git_commit": resolved_git_commit,
         "input_mode": input_mode,
         "input_provenance": input_provenance,
+        "input_corpus": input_corpus,
         "research_results_valid_for_seminar": research_valid,
         "random_seed": random_seed,
         "sensitivity_delta_values": list(SENSITIVITY_DELTA_T_MINUTES),
@@ -378,13 +433,36 @@ def run_canonical_research_pipeline(
         "adaptive_final": True,
         "ema_alpha": 0.10,
         "warmup_count": 100,
-        "n_raw_alerts": n_raw,
+        "n_raw_alerts": dataset_n_raw,
+        "evaluation_n_raw_alerts": n_raw,
         "n_meta_alerts": n_meta,
         "arr": arr,
         "fixed_window_duration_minutes": selected_delta_t,
         "fixed_window_arr": baseline_result.arr,
         "noise_rates": list(noise_result.summary_df["noise_rate"]),
         "runtime_subset_count": RUNTIME_EVALUATION_SUBSETS,
+        "runtime_repetitions": complexity_result.repetitions,
+        "temporal_split": {
+            "strategy": "chronological",
+            "reference": {
+                "n_raw": len(reference_alerts),
+                "n_meta": len(reference_metas),
+                "start": reference_alerts[0].timestamp.isoformat(),
+                "end": reference_alerts[-1].timestamp.isoformat(),
+            },
+            "calibration": {
+                "n_raw": len(calibration_alerts),
+                "n_meta": len(calibration_metas),
+                "start": calibration_alerts[0].timestamp.isoformat(),
+                "end": calibration_alerts[-1].timestamp.isoformat(),
+            },
+            "test": {
+                "n_raw": len(test_alerts),
+                "n_meta": len(meta_alerts),
+                "start": test_alerts[0].timestamp.isoformat(),
+                "end": test_alerts[-1].timestamp.isoformat(),
+            },
+        },
         "model_version": model_version,
         "training_run_id": run_id,
         "feature_schema_version": "1.0",
@@ -421,13 +499,18 @@ def run_canonical_research_pipeline(
 
 
 def build_argument_parser() -> argparse.ArgumentParser:
-    """Construct canonical research CLI argument parser."""
+    """Susun argument parser CLI penelitian."""
     parser = argparse.ArgumentParser(
         description="RBTA + Isolation Forest Canonical Research Orchestrator",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--input", type=Path, default=None, help="Path to raw JSONL Wazuh alerts file")
+    group.add_argument(
+        "--input",
+        type=Path,
+        default=None,
+        help="Path to one Wazuh .jsonl/.jsonl.gz file or a directory of daily exports",
+    )
     group.add_argument("--fixture", action="store_true", help="Run explicit engineering smoke fixture (non-seminar)")
 
     parser.add_argument("--output-dir", type=Path, default=Path("artifacts/research-runs"), help="Output directory")
@@ -439,7 +522,7 @@ def build_argument_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> None:
-    """CLI entrypoint for running the research orchestrator."""
+    """Entrypoint CLI untuk menjalankan orkestrator penelitian."""
     parser = build_argument_parser()
     args = parser.parse_args(argv)
 

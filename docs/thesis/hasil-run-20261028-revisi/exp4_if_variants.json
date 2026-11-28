@@ -1,0 +1,346 @@
+{
+ "base": {
+  "label": "base_7f_seed42",
+  "theta": 0.8725,
+  "escalate": 22,
+  "jaccard_vs_base": 1.0,
+  "overlap": 22,
+  "spearman_vs_base": 1.0,
+  "esc_from_crit1": 7,
+  "esc_13874": true,
+  "esc_by_group": {
+   "attack": 13,
+   "vulnerability-detector": 4,
+   "syslog": 2,
+   "authentication_failed": 2,
+   "syscheck": 1
+  },
+  "esc_by_agent": {
+   "e-kuesioner": 11,
+   "DVWA": 5,
+   "dfir-iris": 2,
+   "soc-1": 2,
+   "pusatkarir": 1,
+   "sads": 1
+  }
+ },
+ "seeds": [
+  {
+   "label": "seed0",
+   "theta": 1.0118,
+   "escalate": 0,
+   "jaccard_vs_base": 0.0,
+   "overlap": 0,
+   "spearman_vs_base": 0.9056,
+   "esc_from_crit1": 0,
+   "esc_13874": false,
+   "esc_by_group": {},
+   "esc_by_agent": {}
+  },
+  {
+   "label": "seed1",
+   "theta": 0.8217,
+   "escalate": 174,
+   "jaccard_vs_base": 0.126,
+   "overlap": 22,
+   "spearman_vs_base": 0.9832,
+   "esc_from_crit1": 22,
+   "esc_13874": true,
+   "esc_by_group": {
+    "syscheck": 108,
+    "attack": 25,
+    "vulnerability-detector": 16,
+    "syslog": 11,
+    "ossec": 6,
+    "web": 5,
+    "authentication_failed": 3
+   },
+   "esc_by_agent": {
+    "pusatkarir": 106,
+    "e-kuesioner": 22,
+    "DVWA": 12,
+    "sads": 11,
+    "soc-1": 10,
+    "siput": 5,
+    "dfir-iris": 4,
+    "proxy-manager": 4
+   }
+  },
+  {
+   "label": "seed2",
+   "theta": 0.7461,
+   "escalate": 442,
+   "jaccard_vs_base": 0.05,
+   "overlap": 22,
+   "spearman_vs_base": 0.8845,
+   "esc_from_crit1": 34,
+   "esc_13874": true,
+   "esc_by_group": {
+    "syscheck": 280,
+    "attack": 44,
+    "web": 30,
+    "vulnerability-detector": 27,
+    "syslog": 20,
+    "pam": 16,
+    "ossec": 9,
+    "sca": 9,
+    "authentication_failed": 4,
+    "audit": 2,
+    "rootcheck": 1
+   },
+   "esc_by_agent": {
+    "pusatkarir": 282,
+    "sads": 44,
+    "e-kuesioner": 40,
+    "siput": 23,
+    "DVWA": 18,
+    "soc-1": 16,
+    "dfir-iris": 12,
+    "proxy-manager": 7
+   }
+  },
+  {
+   "label": "seed3",
+   "theta": 0.9204,
+   "escalate": 9,
+   "jaccard_vs_base": 0.409,
+   "overlap": 9,
+   "spearman_vs_base": 0.9894,
+   "esc_from_crit1": 6,
+   "esc_13874": false,
+   "esc_by_group": {
+    "vulnerability-detector": 4,
+    "authentication_failed": 2,
+    "attack": 1,
+    "syscheck": 1,
+    "syslog": 1
+   },
+   "esc_by_agent": {
+    "DVWA": 5,
+    "dfir-iris": 2,
+    "e-kuesioner": 1,
+    "soc-1": 1
+   }
+  },
+  {
+   "label": "seed4",
+   "theta": 0.9495,
+   "escalate": 3,
+   "jaccard_vs_base": 0.136,
+   "overlap": 3,
+   "spearman_vs_base": 0.996,
+   "esc_from_crit1": 3,
+   "esc_13874": false,
+   "esc_by_group": {
+    "vulnerability-detector": 2,
+    "syscheck": 1
+   },
+   "esc_by_agent": {
+    "DVWA": 3
+   }
+  },
+  {
+   "label": "seed5",
+   "theta": 0.8461,
+   "escalate": 102,
+   "jaccard_vs_base": 0.216,
+   "overlap": 22,
+   "spearman_vs_base": 0.9886,
+   "esc_from_crit1": 7,
+   "esc_13874": true,
+   "esc_by_group": {
+    "syscheck": 69,
+    "attack": 20,
+    "vulnerability-detector": 8,
+    "syslog": 2,
+    "authentication_failed": 2,
+    "ossec": 1
+   },
+   "esc_by_agent": {
+    "pusatkarir": 69,
+    "e-kuesioner": 17,
+    "DVWA": 5,
+    "sads": 4,
+    "siput": 3,
+    "dfir-iris": 2,
+    "soc-1": 2
+   }
+  },
+  {
+   "label": "seed6",
+   "theta": 0.9197,
+   "escalate": 16,
+   "jaccard_vs_base": 0.52,
+   "overlap": 13,
+   "spearman_vs_base": 0.9873,
+   "esc_from_crit1": 6,
+   "esc_13874": false,
+   "esc_by_group": {
+    "vulnerability-detector": 6,
+    "attack": 5,
+    "authentication_failed": 2,
+    "ossec": 1,
+    "syscheck": 1,
+    "syslog": 1
+   },
+   "esc_by_agent": {
+    "e-kuesioner": 6,
+    "DVWA": 5,
+    "dfir-iris": 2,
+    "siput": 2,
+    "soc-1": 1
+   }
+  },
+  {
+   "label": "seed7",
+   "theta": 0.9765,
+   "escalate": 0,
+   "jaccard_vs_base": 0.0,
+   "overlap": 0,
+   "spearman_vs_base": 0.9977,
+   "esc_from_crit1": 0,
+   "esc_13874": false,
+   "esc_by_group": {},
+   "esc_by_agent": {}
+  },
+  {
+   "label": "seed8",
+   "theta": 0.8849,
+   "escalate": 22,
+   "jaccard_vs_base": 0.76,
+   "overlap": 19,
+   "spearman_vs_base": 0.9848,
+   "esc_from_crit1": 10,
+   "esc_13874": true,
+   "esc_by_group": {
+    "attack": 10,
+    "syslog": 5,
+    "vulnerability-detector": 4,
+    "authentication_failed": 2,
+    "syscheck": 1
+   },
+   "esc_by_agent": {
+    "e-kuesioner": 10,
+    "DVWA": 5,
+    "soc-1": 5,
+    "dfir-iris": 2
+   }
+  },
+  {
+   "label": "seed9",
+   "theta": 0.8961,
+   "escalate": 19,
+   "jaccard_vs_base": 0.864,
+   "overlap": 19,
+   "spearman_vs_base": 0.999,
+   "esc_from_crit1": 7,
+   "esc_13874": true,
+   "esc_by_group": {
+    "attack": 10,
+    "vulnerability-detector": 4,
+    "syslog": 2,
+    "authentication_failed": 2,
+    "syscheck": 1
+   },
+   "esc_by_agent": {
+    "e-kuesioner": 8,
+    "DVWA": 5,
+    "dfir-iris": 2,
+    "soc-1": 2,
+    "pusatkarir": 1,
+    "sads": 1
+   }
+  }
+ ],
+ "no_F7": {
+  "label": "no_agent_criticality",
+  "theta": 0.5712,
+  "escalate": 3097,
+  "jaccard_vs_base": 0.007,
+  "overlap": 22,
+  "spearman_vs_base": 0.7865,
+  "esc_from_crit1": 46,
+  "esc_13874": true,
+  "esc_by_group": {
+   "syscheck": 2234,
+   "syslog": 277,
+   "pam": 246,
+   "web": 134,
+   "attack": 115,
+   "vulnerability-detector": 37,
+   "sca": 15,
+   "wazuh": 14,
+   "authentication_failed": 11,
+   "ossec": 10,
+   "audit": 2,
+   "rootcheck": 2
+  },
+  "esc_by_agent": {
+   "pusatkarir": 2266,
+   "sads": 545,
+   "e-kuesioner": 100,
+   "siput": 75,
+   "proxy-manager": 48,
+   "soc-1": 23,
+   "DVWA": 23,
+   "dfir-iris": 17
+  }
+ },
+ "F2_rulecount": {
+  "label": "F2_replaced_by_mitre_rule_count",
+  "theta": 0.8654,
+  "escalate": 16,
+  "jaccard_vs_base": 0.727,
+  "overlap": 16,
+  "spearman_vs_base": 0.9896,
+  "esc_from_crit1": 7,
+  "esc_13874": true,
+  "esc_by_group": {
+   "attack": 7,
+   "vulnerability-detector": 4,
+   "syslog": 2,
+   "authentication_failed": 2,
+   "syscheck": 1
+  },
+  "esc_by_agent": {
+   "e-kuesioner": 7,
+   "DVWA": 5,
+   "dfir-iris": 2,
+   "soc-1": 2
+  }
+ },
+ "both": {
+  "label": "noF7_and_F2_rulecount",
+  "theta": 0.6503,
+  "escalate": 775,
+  "jaccard_vs_base": 0.028,
+  "overlap": 22,
+  "spearman_vs_base": 0.7927,
+  "esc_from_crit1": 34,
+  "esc_13874": true,
+  "esc_by_group": {
+   "syscheck": 281,
+   "web": 123,
+   "pam": 111,
+   "syslog": 105,
+   "attack": 64,
+   "vulnerability-detector": 37,
+   "sca": 15,
+   "wazuh": 14,
+   "authentication_failed": 11,
+   "ossec": 10,
+   "audit": 2,
+   "rootcheck": 2
+  },
+  "esc_by_agent": {
+   "pusatkarir": 310,
+   "sads": 292,
+   "e-kuesioner": 58,
+   "siput": 42,
+   "proxy-manager": 22,
+   "dfir-iris": 17,
+   "soc-1": 17,
+   "DVWA": 17
+  }
+ }
+}

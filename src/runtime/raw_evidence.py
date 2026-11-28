@@ -1,7 +1,9 @@
 import json
 import sqlite3
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any, Dict, List, Optional, Tuple, Union
 
 from src.contracts.raw_alert import CanonicalRawAlert
@@ -14,45 +16,57 @@ from src.runtime.json_safe import (
 
 
 class RawEvidenceConflictError(Exception):
-    """Raised when an alert with identical wazuh_alert_id has conflicting canonical evidence."""
+    """Dilempar bila alert dengan wazuh_alert_id yang sama punya bukti kanonis yang bertentangan."""
     pass
 
 
 class RawEvidenceIntegrityError(Exception):
-    """Raised when persisted raw evidence data violates schema or timestamp integrity."""
+    """Dilempar bila data raw evidence yang tersimpan melanggar integritas skema atau timestamp."""
     pass
 
 
 class RawAlertEvidenceStore:
-    """RawAlertEvidenceStore — SQLite-backed raw alert evidence persistence with WAL mode.
+    """RawAlertEvidenceStore — persistensi raw alert evidence berbasis SQLite dengan mode WAL.
 
-    Guarantees:
-    - Evidence is persisted BEFORE core RBTA state mutation.
-    - Idempotent duplicate: identical alert fingerprint -> NO-OP (returns False).
-    - Conflicting duplicate: different alert fingerprint -> raises RawEvidenceConflictError (fail-closed).
-    - Exact source membership traceability for MetaAlerts (source_total, resolved_total, unresolved_ids).
-    - Multi-field search across alert ID, rule ID, description, IP, full log.
-    - Optional presentation-level secret redaction on read APIs.
+    Jaminan:
+    - Buffer tulis per batch dengan journal WAL dan synchronous FULL.
+    - Duplikat idempoten: fingerprint alert identik -> NO-OP (mengembalikan False).
+    - Duplikat bertentangan: fingerprint berbeda -> melempar RawEvidenceConflictError (gagal tertutup).
+    - Keanggotaan sumber MetaAlert bisa ditelusuri persis (source_total, resolved_total, unresolved_ids).
+    - Pencarian multi-field: ID alert, rule ID, deskripsi, IP, full log.
+    - Flush otomatis di setiap query baca agar konsistensi read-your-own-writes 100%.
     """
 
-    def __init__(self, db_path: Optional[Union[str, Path]] = None) -> None:
+    def __init__(self, db_path: Optional[Union[str, Path]] = None, batch_size: int = 1000) -> None:
         if db_path is None:
             import os
             db_path = os.environ.get("RBTA_RAW_EVIDENCE_DB", "data/runtime/raw_alert_evidence.sqlite3")
 
         self.db_path = Path(db_path)
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
+        self.batch_size = batch_size
+        self._lock = threading.Lock()
+        self._write_buffer: List[Tuple] = []
+        self._recent_fingerprints: Dict[str, str] = {}
+        self._max_recent_fingerprints = 100000
+        self._conn: Optional[sqlite3.Connection] = None
         self._init_db()
 
     def _get_conn(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(self.db_path, timeout=30.0)
-        conn.row_factory = sqlite3.Row
-        return conn
+        if self._conn is None:
+            conn = sqlite3.connect(str(self.db_path), timeout=30.0, check_same_thread=False)
+            conn.row_factory = sqlite3.Row
+            conn.execute("PRAGMA journal_mode=WAL")
+            conn.execute("PRAGMA synchronous=FULL")
+            conn.execute("PRAGMA cache_size=-64000")
+            conn.execute("PRAGMA temp_store=MEMORY")
+            conn.execute("PRAGMA busy_timeout=30000")
+            self._conn = conn
+        return self._conn
 
     def _init_db(self) -> None:
-        with self._get_conn() as conn:
-            conn.execute("PRAGMA journal_mode=WAL")
-            conn.execute("PRAGMA synchronous=NORMAL")
+        with self._lock:
+            conn = self._get_conn()
             conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS raw_alert_evidence (
@@ -82,12 +96,13 @@ class RawAlertEvidenceStore:
                 )
                 """
             )
-            # Automatic schema migration for existing sqlite databases
+            # Migrasi skema otomatis untuk database sqlite yang sudah ada.
             cursor = conn.execute("PRAGMA table_info(raw_alert_evidence)")
             existing_cols = {row["name"] for row in cursor.fetchall()}
 
             column_defs = {
                 "canonical_fingerprint": "TEXT NOT NULL DEFAULT ''",
+                "fingerprint_version": "INTEGER NOT NULL DEFAULT 1",
                 "rule_description": "TEXT DEFAULT ''",
                 "rule_groups_all": "TEXT DEFAULT '[]'",
                 "mitre_tactics": "TEXT DEFAULT '[]'",
@@ -109,29 +124,68 @@ class RawAlertEvidenceStore:
 
             conn.execute("CREATE INDEX IF NOT EXISTS idx_raw_agent ON raw_alert_evidence (agent_id)")
             conn.execute("CREATE INDEX IF NOT EXISTS idx_raw_rule ON raw_alert_evidence (rule_id)")
-            conn.execute("CREATE INDEX IF NOT EXISTS idx_raw_ts ON raw_alert_evidence (timestamp)")
+            conn.execute("CREATE INDEX IF NOT EXISTS idx_raw_timestamp ON raw_alert_evidence (timestamp)")
+            conn.commit()
+
+            row = conn.execute("SELECT COUNT(*) AS total FROM raw_alert_evidence").fetchone()
+            self._cached_count = int(row["total"]) if row else 0
+
+    def flush(self) -> None:
+        """Commit record raw evidence yang masih di buffer ke disk saat itu juga."""
+        with self._lock:
+            self._flush_locked()
+
+    def _flush_locked(self) -> None:
+        """Flush buffer tulis; pemanggil wajib memegang ``self._lock``."""
+        if not self._write_buffer:
+            return
+        conn = self._get_conn()
+        conn.executemany(
+            """
+            INSERT OR IGNORE INTO raw_alert_evidence (
+                wazuh_alert_id, canonical_fingerprint, fingerprint_version, timestamp, agent_id, agent_name,
+                rule_id, rule_level, rule_description, rule_group_primary, rule_groups_all,
+                mitre_tactics, mitre_techniques, srcip, location, decoder,
+                full_log, agent_criticality, metadata, original_source_payload,
+                source_index, source_document_id, source_mode, ingested_at
+            ) VALUES (
+                ?, ?, 2, ?, ?, ?,
+                ?, ?, ?, ?, ?,
+                ?, ?, ?, ?, ?,
+                ?, ?, ?, ?,
+                ?, ?, ?, ?
+            )
+            """,
+            self._write_buffer,
+        )
+        conn.commit()
+        self._write_buffer.clear()
 
     def store(
         self,
         alert: CanonicalRawAlert,
-        source_mode: str = "LIVE",
         original_payload: Optional[Dict[str, Any]] = None,
+        source_mode: str = "LIVE",
+        skip_conflict_check: bool = False,
     ) -> bool:
-        """Store a canonical raw alert.
+        """Simpan raw alert kanonis dengan buffer tulis ber-throughput tinggi.
 
         Returns
         -------
         bool
-            True if newly inserted, False if identical duplicate.
+            True bila baru dimasukkan, False bila duplikat identik.
 
         Raises
         ------
         RawEvidenceConflictError
-            If wazuh_alert_id already exists with conflicting canonical attributes.
+            Bila wazuh_alert_id sudah ada dengan atribut kanonis yang bertentangan.
+            Flag lama ``skip_conflict_check`` dipertahankan untuk kompatibilitas API tetapi
+            tidak pernah melemahkan pengecekan ini: ingestion replay juga menjalankan deteksi
+            konflik kanonis penuh.
         """
         meta = alert.metadata if isinstance(alert.metadata, dict) else dict(alert.metadata)
 
-        # Extract audit/extended fields safely
+        # Ambil field audit/tambahan dengan aman.
         rule_desc = meta.get("rule_description", getattr(alert, "rule_description", ""))
         rule_groups_all = meta.get("rule_groups_all", [alert.rule_group_primary])
         mitre_techs = meta.get("mitre_techniques", ())
@@ -143,10 +197,14 @@ class RawAlertEvidenceStore:
             dec = deterministic_json_dumps(dec)
         flog = meta.get("full_log", "")
 
-        # Unify source index / doc id
+        # Satukan index sumber / doc id.
         source_index = meta.get("source_index", meta.get("opensearch_index", ""))
         source_doc_id = meta.get("source_document_id", meta.get("opensearch_document_id", ""))
 
+        # Dulu replay hanya meng-hash ID/timestamp/agent dan melewati cek duplikat. Optimasi itu
+        # membuat jumlah evidence tidak akurat dan bisa menyembunyikan payload rule/severity yang
+        # bertentangan di balik ID Wazuh yang sama. Flag lama dipertahankan untuk kompatibilitas
+        # API, tetapi integritas evidence tidak pernah dilemahkan.
         fingerprint = compute_canonical_fingerprint(
             wazuh_alert_id=alert.wazuh_alert_id,
             timestamp=alert.timestamp,
@@ -161,67 +219,115 @@ class RawAlertEvidenceStore:
             metadata=meta,
         )
 
-        with self._get_conn() as conn:
-            row = conn.execute(
-                "SELECT canonical_fingerprint FROM raw_alert_evidence WHERE wazuh_alert_id = ?",
-                (alert.wazuh_alert_id,),
-            ).fetchone()
-
-            if row is not None:
-                existing_fp = row["canonical_fingerprint"]
+        with self._lock:
+            if alert.wazuh_alert_id in self._recent_fingerprints:
+                existing_fp = self._recent_fingerprints[alert.wazuh_alert_id]
                 if existing_fp == fingerprint:
-                    return False  # Identical duplicate -> safe NO-OP
+                    return False
                 raise RawEvidenceConflictError(
                     f"Conflicting canonical evidence detected for wazuh_alert_id='{alert.wazuh_alert_id}'. "
                     f"Existing fingerprint '{existing_fp}' != incoming '{fingerprint}'."
                 )
 
+            conn = self._get_conn()
+            row = conn.execute(
+                "SELECT * FROM raw_alert_evidence WHERE wazuh_alert_id = ?",
+                (alert.wazuh_alert_id,),
+            ).fetchone()
+
+            if row is not None:
+                existing_fp = row["canonical_fingerprint"]
+                if not existing_fp:
+                    raise RawEvidenceIntegrityError(
+                        f"Stored raw evidence for wazuh_alert_id='{alert.wazuh_alert_id}' has an empty"
+                        f" canonical fingerprint (fingerprint_version={row['fingerprint_version']});"
+                        " the evidence row is corrupt and must be repaired, not overwritten"
+                    )
+                if row["fingerprint_version"] == 1:
+                    fields = {name: row[name] for name in (
+                        "wazuh_alert_id", "timestamp", "agent_id", "agent_name", "rule_id", "rule_level",
+                        "rule_group_primary", "srcip", "agent_criticality",
+                    )}
+                    fields["metadata"] = json.loads(row["metadata"])
+                    fields["mitre_tactics"] = json.loads(row["mitre_tactics"])
+                    if compute_canonical_fingerprint(**fields, version=1) != existing_fp:
+                        raise RawEvidenceIntegrityError("Legacy evidence fingerprint does not match stored canonical content")
+                    # Bandingkan isi yang sudah dinormalisasi tanpa menulis ulang hash historis.
+                    existing_fp = compute_canonical_fingerprint(**fields)
+                elif row["fingerprint_version"] != 2:
+                    raise RawEvidenceIntegrityError("Unsupported stored fingerprint version")
+                if len(self._recent_fingerprints) < self._max_recent_fingerprints:
+                    self._recent_fingerprints[alert.wazuh_alert_id] = existing_fp
+                if existing_fp == fingerprint:
+                    return False
+                raise RawEvidenceConflictError(
+                    f"Conflicting canonical evidence detected for wazuh_alert_id='{alert.wazuh_alert_id}'. "
+                    f"Existing fingerprint '{existing_fp}' != incoming '{fingerprint}'."
+                )
+
+            if len(self._recent_fingerprints) >= self._max_recent_fingerprints:
+                # Baris yang masih di buffer dan belum di-flush tidak terlihat oleh SELECT di atas, jadi
+                # cache harus di-commit ke SQLite dulu sebelum dikosongkan — kalau tidak, konflik dengan
+                # baris yang masih di buffer tidak terdeteksi.
+                self._flush_locked()
+                self._recent_fingerprints.clear()
+            self._recent_fingerprints[alert.wazuh_alert_id] = fingerprint
+
             ingested_at = datetime.now(timezone.utc).isoformat()
             ts_str = alert.timestamp.isoformat() if isinstance(alert.timestamp, datetime) else str(alert.timestamp)
+            
             original_payload_str = deterministic_json_dumps(original_payload) if original_payload is not None else None
+            meta_str = deterministic_json_dumps(meta)
 
-            conn.execute(
-                """
-                INSERT INTO raw_alert_evidence (
-                    wazuh_alert_id, canonical_fingerprint, timestamp, agent_id, agent_name,
-                    rule_id, rule_level, rule_description, rule_group_primary, rule_groups_all,
-                    mitre_tactics, mitre_techniques, srcip, location, decoder,
-                    full_log, agent_criticality, metadata, original_source_payload,
-                    source_index, source_document_id, source_mode, ingested_at
-                ) VALUES (
-                    ?, ?, ?, ?, ?,
-                    ?, ?, ?, ?, ?,
-                    ?, ?, ?, ?, ?,
-                    ?, ?, ?, ?,
-                    ?, ?, ?, ?
-                )
-                """,
-                (
-                    alert.wazuh_alert_id,
-                    fingerprint,
-                    ts_str,
-                    alert.agent_id,
-                    alert.agent_name,
-                    alert.rule_id,
-                    alert.rule_level,
-                    rule_desc,
-                    alert.rule_group_primary,
-                    json.dumps(to_json_safe(rule_groups_all)),
-                    json.dumps(to_json_safe(alert.mitre_tactics)),
-                    json.dumps(to_json_safe(mitre_techs)),
-                    alert.srcip or "",
-                    loc,
-                    dec,
-                    flog,
-                    float(alert.agent_criticality),
-                    deterministic_json_dumps(meta),
-                    original_payload_str,
-                    source_index,
-                    source_doc_id,
-                    source_mode or "LIVE",
-                    ingested_at,
-                ),
+            record = (
+                alert.wazuh_alert_id,
+                fingerprint,
+                ts_str,
+                alert.agent_id,
+                alert.agent_name,
+                alert.rule_id,
+                alert.rule_level,
+                rule_desc,
+                alert.rule_group_primary,
+                json.dumps(to_json_safe(rule_groups_all)),
+                json.dumps(to_json_safe(alert.mitre_tactics)),
+                json.dumps(to_json_safe(mitre_techs)),
+                alert.srcip or "",
+                loc,
+                dec,
+                flog,
+                float(alert.agent_criticality),
+                meta_str,
+                original_payload_str,
+                source_index,
+                source_doc_id,
+                source_mode,
+                ingested_at,
             )
+            self._write_buffer.append(record)
+            self._cached_count = getattr(self, "_cached_count", 0) + 1
+
+            if len(self._write_buffer) >= self.batch_size:
+                conn.executemany(
+                    """
+                    INSERT OR IGNORE INTO raw_alert_evidence (
+                        wazuh_alert_id, canonical_fingerprint, fingerprint_version, timestamp, agent_id, agent_name,
+                        rule_id, rule_level, rule_description, rule_group_primary, rule_groups_all,
+                        mitre_tactics, mitre_techniques, srcip, location, decoder,
+                        full_log, agent_criticality, metadata, original_source_payload,
+                        source_index, source_document_id, source_mode, ingested_at
+                    ) VALUES (
+                        ?, ?, 2, ?, ?, ?,
+                        ?, ?, ?, ?, ?,
+                        ?, ?, ?, ?, ?,
+                        ?, ?, ?, ?,
+                        ?, ?, ?, ?
+                    )
+                    """,
+                    self._write_buffer,
+                )
+                conn.commit()
+                self._write_buffer.clear()
             return True
 
     def _row_to_dict(self, row: sqlite3.Row, redact: bool = False) -> Dict[str, Any]:
@@ -245,8 +351,10 @@ class RawAlertEvidenceStore:
         return d
 
     def get(self, wazuh_alert_id: str, redact: bool = False) -> Optional[Dict[str, Any]]:
-        """Retrieve a single raw alert evidence record by ID."""
-        with self._get_conn() as conn:
+        """Ambil satu record raw alert evidence berdasarkan ID."""
+        self.flush()
+        with self._lock:
+            conn = self._get_conn()
             row = conn.execute(
                 "SELECT * FROM raw_alert_evidence WHERE wazuh_alert_id = ?",
                 (wazuh_alert_id,),
@@ -256,13 +364,15 @@ class RawAlertEvidenceStore:
             return self._row_to_dict(row, redact=redact)
 
     def get_many(self, wazuh_alert_ids: List[str], redact: bool = False) -> Dict[str, Dict[str, Any]]:
-        """Retrieve multiple raw alert evidence records mapped by ID."""
+        """Ambil beberapa record raw alert evidence, dipetakan per ID."""
         if not wazuh_alert_ids:
             return {}
 
+        self.flush()
         results: Dict[str, Dict[str, Any]] = {}
-        with self._get_conn() as conn:
-            # Batch queries in chunks of 500 to respect SQLite parameter limits
+        with self._lock:
+            conn = self._get_conn()
+            # Query per 500 untuk menghormati batas parameter SQLite.
             chunk_size = 500
             for i in range(0, len(wazuh_alert_ids), chunk_size):
                 chunk = wazuh_alert_ids[i:i + chunk_size]
@@ -275,6 +385,39 @@ class RawAlertEvidenceStore:
                     rec = self._row_to_dict(row, redact=redact)
                     results[rec["wazuh_alert_id"]] = rec
         return results
+
+    def resolve_provenance_members(self, source_alert_ids: List[str]) -> Dict[str, Any]:
+        """Resolusi setiap anggota sumber dengan urutan kanonis untuk penelusuran MetaAlert.
+
+        Evidence yang hilang sengaja ditampilkan sebagai anggota yang belum ter-resolve agar API
+        tidak pernah menampilkan jejak parsial seolah lengkap. Field yang dipilih adalah proyeksi
+        audit yang aman; payload mentah dan kredensial tidak pernah dikembalikan dari method ini.
+        """
+        resolved_map = self.get_many(source_alert_ids, redact=True)
+        members: List[Dict[str, Any]] = []
+        unresolved: List[str] = []
+        fields = (
+            "timestamp", "agent_id", "agent_name", "rule_id", "rule_description",
+            "rule_group_primary", "source_index", "source_document_id", "source_mode",
+            "canonical_fingerprint",
+        )
+        for alert_id in source_alert_ids:
+            evidence = resolved_map.get(alert_id)
+            if evidence is None:
+                unresolved.append(alert_id)
+                members.append({"wazuh_alert_id": alert_id, "resolved": False, **{field: None for field in fields}})
+                continue
+            members.append({
+                "wazuh_alert_id": alert_id,
+                "resolved": True,
+                **{field: evidence.get(field) for field in fields},
+            })
+        return {
+            "source_total": len(source_alert_ids),
+            "resolved_total": len(resolved_map),
+            "unresolved_alert_ids": unresolved,
+            "members": members,
+        }
 
     def get_meta_alert_raw_alerts(
         self,
@@ -290,18 +433,18 @@ class RawAlertEvidenceStore:
         mitre_tactic: Optional[str] = None,
         redact: bool = True,
     ) -> Dict[str, Any]:
-        """Resolve member raw alerts for a MetaAlert with strict resolution traceability and filtering."""
+        """Resolusi raw alert anggota sebuah MetaAlert dengan penelusuran resolusi yang ketat dan filter."""
         source_total = len(source_alert_ids)
         resolved_map = self.get_many(source_alert_ids, redact=redact)
         resolved_total = len(resolved_map)
 
-        # Identify unresolved alert IDs while preserving canonical source order
+        # Kenali ID alert yang belum ter-resolve sambil menjaga urutan sumber kanonis.
         unresolved_alert_ids = [aid for aid in source_alert_ids if aid not in resolved_map]
 
-        # Gather resolved records in canonical source order
+        # Kumpulkan record yang ter-resolve dengan urutan sumber kanonis.
         resolved_items = [resolved_map[aid] for aid in source_alert_ids if aid in resolved_map]
 
-        # Apply multi-field search and filters
+        # Terapkan pencarian multi-field dan filter.
         filtered_items = []
         search_lower = search.strip().lower() if search else None
 
@@ -354,7 +497,8 @@ class RawAlertEvidenceStore:
         offset: int = 0,
         redact: bool = True,
     ) -> List[Dict[str, Any]]:
-        """Search raw alert evidence across multiple indices."""
+        """Cari raw alert evidence di beberapa index."""
+        self.flush()
         conditions = []
         params: List[Any] = []
 
@@ -378,37 +522,151 @@ class RawAlertEvidenceStore:
         sql = f"SELECT * FROM raw_alert_evidence {where_clause} ORDER BY timestamp DESC LIMIT ? OFFSET ?"
         params.extend([limit, offset])
 
-        with self._get_conn() as conn:
+        with self._lock:
+            conn = self._get_conn()
             rows = conn.execute(sql, params).fetchall()
             return [self._row_to_dict(r, redact=redact) for r in rows]
 
-    def count(self) -> int:
-        """Return total number of stored raw alert evidence records."""
-        with self._get_conn() as conn:
+    def prune_older_than(self, cutoff_iso: str) -> int:
+        """Hapus evidence dengan event timestamp < cutoff_iso (retensi T12); kembalikan jumlah baris."""
+        self.flush()
+        with self._lock:
+            conn = self._get_conn()
+            cur = conn.execute("DELETE FROM raw_alert_evidence WHERE timestamp < ?", (cutoff_iso,))
+            conn.commit()
             row = conn.execute("SELECT COUNT(*) AS total FROM raw_alert_evidence").fetchone()
-            return row["total"] if row else 0
+            self._cached_count = int(row["total"]) if row else 0
+            return int(cur.rowcount or 0)
+
+    def vacuum(self) -> None:
+        """VACUUM lewat koneksi milik store (di bawah lock-nya) agar tidak bentrok dengan penulisan."""
+        self.flush()
+        with self._lock:
+            self._get_conn().execute("VACUUM")
+
+    def count(self) -> int:
+        """Kembalikan jumlah record raw alert evidence yang tersimpan, langsung dari cache memori."""
+        if hasattr(self, "_cached_count"):
+            return self._cached_count
+        self.flush()
+        with self._lock:
+            conn = self._get_conn()
+            row = conn.execute("SELECT COUNT(*) AS total FROM raw_alert_evidence").fetchone()
+            self._cached_count = int(row["total"]) if row else 0
+            return self._cached_count
+
+    def count_scoped(
+        self,
+        agent_id: Optional[str] = None,
+        rule_group_primary: Optional[str] = None,
+        start_time: Optional[datetime] = None,
+        end_time: Optional[datetime] = None,
+    ) -> int:
+        """Jumlah raw alert dalam lingkup filter; tanpa filter memakai count() ber-cache."""
+        if not (agent_id or rule_group_primary or start_time or end_time):
+            return self.count()
+        self.flush()
+        clause, params = self._scope_sql(agent_id, rule_group_primary, start_time, end_time)
+        with self._lock:
+            row = self._get_conn().execute(
+                f"SELECT COUNT(*) AS total FROM raw_alert_evidence WHERE {clause}", params
+            ).fetchone()
+        return int(row["total"]) if row else 0
+
+    @staticmethod
+    def _scope_sql(agent_id, rule_group_primary, start_time, end_time):
+        def iso(dt: datetime) -> str:
+            return (dt.astimezone(timezone.utc) if dt.tzinfo else dt.replace(tzinfo=timezone.utc)).isoformat()
+
+        clauses, params = ["1=1"], []
+        if agent_id:
+            clauses.append("agent_id = ?")
+            params.append(agent_id)
+        if rule_group_primary:
+            clauses.append("rule_group_primary = ?")
+            params.append(rule_group_primary)
+        if start_time:
+            clauses.append("timestamp >= ?")
+            params.append(iso(start_time))
+        if end_time:
+            clauses.append("timestamp <= ?")
+            params.append(iso(end_time))
+        return " AND ".join(clauses), params
+
+    def latest_agent_names(self) -> Dict[str, str]:
+        """Kembalikan nama kanonis terbaru (bukan placeholder) untuk setiap agent.
+
+        Proyeksi sempit ini mendukung telemetri replay lama tanpa membuka payload raw alert.
+        Sengaja read-only dan tidak memengaruhi evidence kanonis maupun agregasi RBTA.
+        """
+        self.flush()
+        with self._lock:
+            rows = self._get_conn().execute(
+                """
+                SELECT agent_id, agent_name FROM (
+                    SELECT agent_id, agent_name,
+                           ROW_NUMBER() OVER (
+                               PARTITION BY agent_id
+                               ORDER BY timestamp DESC, wazuh_alert_id DESC
+                           ) AS row_number
+                    FROM raw_alert_evidence
+                    WHERE trim(agent_name) <> '' AND lower(agent_name) <> 'unknown'
+                ) WHERE row_number = 1
+                """
+            ).fetchall()
+        return {str(row["agent_id"]): str(row["agent_name"]) for row in rows}
+
+    def export_canonical_alerts(self) -> List[CanonicalRawAlert]:
+        """Export evidence run yang terisolasi sebagai alert kanonis berurutan menurut event-time."""
+        self.flush()
+        with self._lock:
+            rows = self._get_conn().execute(
+                "SELECT * FROM raw_alert_evidence ORDER BY timestamp ASC, wazuh_alert_id ASC"
+            ).fetchall()
+
+        alerts: List[CanonicalRawAlert] = []
+        for row in rows:
+            item = self._row_to_dict(row, redact=False)
+            alerts.append(
+                CanonicalRawAlert(
+                    wazuh_alert_id=item["wazuh_alert_id"],
+                    timestamp=datetime.fromisoformat(str(item["timestamp"]).replace("Z", "+00:00")),
+                    agent_id=item["agent_id"],
+                    agent_name=item["agent_name"],
+                    rule_group_primary=item["rule_group_primary"],
+                    rule_level=int(item["rule_level"]),
+                    rule_id=item["rule_id"],
+                    mitre_tactics=tuple(item.get("mitre_tactics") or ()),
+                    srcip=item.get("srcip") or None,
+                    agent_criticality=float(item["agent_criticality"]),
+                    metadata=MappingProxyType(item.get("metadata") or {}),
+                )
+            )
+        return alerts
 
     def count_by_hour(
         self,
         start_time: datetime,
         end_time: datetime,
+        agent_id: Optional[str] = None,
+        rule_group_primary: Optional[str] = None,
     ) -> Dict[str, int]:
-        """Aggregate raw alert counts into UTC hourly buckets within [start_time, end_time].
+        """Agregasi jumlah raw alert ke bucket per jam UTC di dalam [start_time, end_time].
 
         Returns
         -------
         Dict[str, int]
-            Map of 'YYYY-MM-DD HH:00' -> count of raw alerts with timestamps in that hour.
+            Peta 'YYYY-MM-DD HH:00' -> jumlah raw alert dengan timestamp di jam tersebut.
         """
+        self.flush()
         st_utc = start_time.astimezone(timezone.utc) if start_time.tzinfo else start_time.replace(tzinfo=timezone.utc)
         et_utc = end_time.astimezone(timezone.utc) if end_time.tzinfo else end_time.replace(tzinfo=timezone.utc)
-        start_iso = st_utc.isoformat()
-        end_iso = et_utc.isoformat()
-
-        sql = "SELECT wazuh_alert_id, timestamp FROM raw_alert_evidence WHERE timestamp >= ? AND timestamp <= ?"
+        clause, params = self._scope_sql(agent_id, rule_group_primary, st_utc, et_utc)
+        sql = f"SELECT wazuh_alert_id, timestamp FROM raw_alert_evidence WHERE {clause}"
         hourly_counts: Dict[str, int] = {}
-        with self._get_conn() as conn:
-            rows = conn.execute(sql, (start_iso, end_iso)).fetchall()
+        with self._lock:
+            conn = self._get_conn()
+            rows = conn.execute(sql, params).fetchall()
             for r in rows:
                 ts_raw = r["timestamp"]
                 try:

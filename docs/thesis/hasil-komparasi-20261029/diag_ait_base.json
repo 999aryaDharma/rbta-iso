@@ -1,0 +1,204 @@
+{
+ "per_scenario": {
+  "fox": {
+   "test_alerts_in_phase_pct": 94.05,
+   "K1": {
+    "base_rate_overlap": 0.087,
+    "precision_overlap": 0.196,
+    "base_rate_contains": 0.087,
+    "precision_contains": 0.196
+   },
+   "K2": {
+    "base_rate_overlap": 0.077,
+    "precision_overlap": 0.389,
+    "base_rate_contains": 0.077,
+    "precision_contains": 0.389
+   },
+   "K4": {
+    "base_rate_overlap": 0.05,
+    "precision_overlap": null,
+    "base_rate_contains": 0.05,
+    "precision_contains": null
+   }
+  },
+  "harrison": {
+   "test_alerts_in_phase_pct": 97.73,
+   "K1": {
+    "base_rate_overlap": 0.365,
+    "precision_overlap": 0.389,
+    "base_rate_contains": 0.365,
+    "precision_contains": 0.389
+   },
+   "K2": {
+    "base_rate_overlap": 0.382,
+    "precision_overlap": 0.611,
+    "base_rate_contains": 0.382,
+    "precision_contains": 0.611
+   },
+   "K4": {
+    "base_rate_overlap": 0.274,
+    "precision_overlap": 0.242,
+    "base_rate_contains": 0.274,
+    "precision_contains": 0.242
+   }
+  },
+  "russellmitchell": {
+   "test_alerts_in_phase_pct": 52.96,
+   "K1": {
+    "base_rate_overlap": 0.198,
+    "precision_overlap": 0.5,
+    "base_rate_contains": 0.198,
+    "precision_contains": 0.5
+   },
+   "K2": {
+    "base_rate_overlap": 0.166,
+    "precision_overlap": 0.375,
+    "base_rate_contains": 0.166,
+    "precision_contains": 0.375
+   },
+   "K4": {
+    "base_rate_overlap": 0.12,
+    "precision_overlap": null,
+    "base_rate_contains": 0.12,
+    "precision_contains": null
+   }
+  },
+  "santos": {
+   "test_alerts_in_phase_pct": 24.82,
+   "K1": {
+    "base_rate_overlap": 0.124,
+    "precision_overlap": 0.357,
+    "base_rate_contains": 0.124,
+    "precision_contains": 0.357
+   },
+   "K2": {
+    "base_rate_overlap": 0.087,
+    "precision_overlap": 0.333,
+    "base_rate_contains": 0.087,
+    "precision_contains": 0.333
+   },
+   "K4": {
+    "base_rate_overlap": 0.061,
+    "precision_overlap": 0.075,
+    "base_rate_contains": 0.061,
+    "precision_contains": 0.075
+   }
+  },
+  "shaw": {
+   "test_alerts_in_phase_pct": 19.65,
+   "K1": {
+    "base_rate_overlap": 0.041,
+    "precision_overlap": 0.0,
+    "base_rate_contains": 0.041,
+    "precision_contains": 0.0
+   },
+   "K2": {
+    "base_rate_overlap": 0.039,
+    "precision_overlap": 0.085,
+    "base_rate_contains": 0.039,
+    "precision_contains": 0.085
+   },
+   "K4": {
+    "base_rate_overlap": 0.049,
+    "precision_overlap": 0.143,
+    "base_rate_contains": 0.049,
+    "precision_contains": 0.143
+   }
+  },
+  "wardbeck": {
+   "test_alerts_in_phase_pct": 10.97,
+   "K1": {
+    "base_rate_overlap": 0.037,
+    "precision_overlap": 0.3,
+    "base_rate_contains": 0.037,
+    "precision_contains": 0.3
+   },
+   "K2": {
+    "base_rate_overlap": 0.033,
+    "precision_overlap": 0.096,
+    "base_rate_contains": 0.033,
+    "precision_contains": 0.096
+   },
+   "K4": {
+    "base_rate_overlap": 0.019,
+    "precision_overlap": 0.039,
+    "base_rate_contains": 0.019,
+    "precision_contains": 0.039
+   }
+  },
+  "wheeler": {
+   "test_alerts_in_phase_pct": 85.17,
+   "K1": {
+    "base_rate_overlap": 0.075,
+    "precision_overlap": 0.111,
+    "base_rate_contains": 0.072,
+    "precision_contains": 0.111
+   },
+   "K2": {
+    "base_rate_overlap": 0.042,
+    "precision_overlap": 0.158,
+    "base_rate_contains": 0.04,
+    "precision_contains": 0.158
+   },
+   "K4": {
+    "base_rate_overlap": 0.045,
+    "precision_overlap": null,
+    "base_rate_contains": 0.045,
+    "precision_contains": null
+   }
+  },
+  "wilson": {
+   "test_alerts_in_phase_pct": 85.49,
+   "K1": {
+    "base_rate_overlap": 0.083,
+    "precision_overlap": 0.5,
+    "base_rate_contains": 0.083,
+    "precision_contains": 0.5
+   },
+   "K2": {
+    "base_rate_overlap": 0.071,
+    "precision_overlap": 0.333,
+    "base_rate_contains": 0.071,
+    "precision_contains": 0.333
+   },
+   "K4": {
+    "base_rate_overlap": 0.042,
+    "precision_overlap": 0.235,
+    "base_rate_contains": 0.042,
+    "precision_contains": 0.235
+   }
+  }
+ },
+ "pooled": {
+  "K1": {
+   "units": 3974,
+   "units_overlap": 350,
+   "esc": 168,
+   "esc_overlap": 49,
+   "esc_contains_attack": 49,
+   "base_rate_overlap": 0.088,
+   "precision_overlap": 0.292,
+   "precision_contains": 0.292
+  },
+  "K2": {
+   "units": 7508,
+   "units_overlap": 593,
+   "esc": 388,
+   "esc_overlap": 81,
+   "esc_contains_attack": 81,
+   "base_rate_overlap": 0.079,
+   "precision_overlap": 0.209,
+   "precision_contains": 0.209
+  },
+  "K4": {
+   "units": 1850,
+   "units_overlap": 106,
+   "esc": 284,
+   "esc_overlap": 33,
+   "esc_contains_attack": 33,
+   "base_rate_overlap": 0.057,
+   "precision_overlap": 0.116,
+   "precision_contains": 0.116
+  }
+ }
+}

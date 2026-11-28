@@ -1,21 +1,32 @@
 import { type ReactNode } from 'react';
+import { Hint } from './Hint';
 
 interface MetricCardProps {
   label: string;
   value: string | number;
   sub?: string;
+  /** Penjelasan singkat (tooltip) di samping label. */
+  hint?: string;
   icon?: ReactNode;
 }
 
-export function MetricCard({ label, value, sub, icon }: MetricCardProps) {
+export function MetricCard({ label, value, sub, hint, icon }: MetricCardProps) {
   return (
-    <div className="p-3 rounded-lg border border-kumo-hairline bg-kumo-base">
-      <div className="text-xs text-kumo-subtle mb-1">
-        {label}
-        {icon && <span className="ml-2 inline-block">{icon}</span>}
+    <div className="p-6 rounded-xl border border-kumo-hairline bg-kumo-canvas hover:border-kumo-line transition-all shadow-xs flex flex-col justify-between space-y-2">
+      <div className="flex items-center justify-between text-xs font-semibold text-kumo-subtle uppercase tracking-wider">
+        <span className="truncate">{label}{hint && <Hint text={hint} />}</span>
+        {icon && <span className="text-kumo-subtle shrink-0 ml-2">{icon}</span>}
       </div>
-      <div className="text-lg font-semibold font-mono text-kumo-default">{value}</div>
-      {sub && <div className="text-xs text-kumo-subtle mt-0.5">{sub}</div>}
+      <div className="text-3xl lg:text-4xl font-bold font-mono text-kumo-strong tracking-tight">
+        {value}
+      </div>
+      {sub ? (
+        <div className="text-xs lg:text-sm text-kumo-subtle truncate">
+          {sub}
+        </div>
+      ) : (
+        <div className="h-4" />
+      )}
     </div>
   );
 }

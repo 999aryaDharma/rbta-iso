@@ -2,8 +2,11 @@ import { usePollingQuery } from '@/hooks/usePolling';
 import { fetchSystemInfo, fetchSummary } from '@/api/dashboard';
 import { PageHeader } from '@/components/shared/PageHeader';
 import { MetricCard } from '@/components/shared/MetricCard';
+import { LiveStatusCard } from '@/features/live/LiveStatusPanel';
 import { useSearchParams } from 'react-router-dom';
 import { HardDrives, Cpu } from '@phosphor-icons/react';
+import { Hint } from '@/components/shared/Hint';
+import { FEATURE_LABELS, TERMS, TERM_HINTS } from '@/lib/labels';
 
 export function SystemPage() {
   const [searchParams] = useSearchParams();
@@ -15,101 +18,116 @@ export function SystemPage() {
   return (
     <>
       <PageHeader
-        title="System Configuration & Diagnostics"
-        description="Runtime architecture, active model bundle parameters, schema invariants, and persistent evidence storage"
+        breadcrumbs={['Operasi', 'Sistem']}
+        title="Sistem"
+        description="Versi model, parameter, dan konfigurasi yang sedang berjalan"
       />
 
-      <div className="px-6 py-4 space-y-4">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <MetricCard label="System Status" value={sys?.system_status ?? 'READY'} />
-          <MetricCard label="Model Version" value={sys?.model_version ?? '—'} />
-          <MetricCard label="Tukey Threshold" value={sys ? sys.tukey_threshold.toFixed(4) : '—'} />
-          <MetricCard label="Base Δt (Seconds)" value={sys ? `${sys.base_delta_t_seconds}s` : '—'} />
+      <div className="px-6 py-8 lg:px-10 space-y-8">
+        <LiveStatusCard />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <MetricCard label="Status sistem" value={sys?.system_status ?? '-'} sub="Dari server" />
+          <MetricCard label={TERMS.modelVersion} value={sys?.model_version ?? '-'} sub={TERMS.frozenModel} />
+          <MetricCard label={TERMS.threshold} value={sys ? sys.tukey_threshold.toFixed(4) : '-'} sub="Batas skor keanehan (Tukey IQR)" />
+          <MetricCard label={`${TERMS.baseDeltaT} (Δt)`} value={sys ? `${sys.base_delta_t_seconds}s` : '-'} sub="Jendela awal pengelompokan" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Model Bundle Card */}
-          <div className="p-4 rounded-lg border border-kumo-hairline bg-kumo-base">
-            <div className="flex items-center gap-2.5 mb-3 pb-2.5 border-b border-kumo-hairline">
-              <Cpu size={16} className="text-kumo-brand" />
-              <h3 className="font-semibold text-xs uppercase tracking-wider text-kumo-default">
-                Active Isolation Forest Bundle
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="p-6 rounded-xl border border-kumo-hairline bg-kumo-canvas shadow-xs space-y-4">
+            <div className="flex items-center gap-3 pb-3 border-b border-kumo-hairline">
+              <div className="w-8 h-8 rounded-lg border border-kumo-hairline bg-kumo-recessed text-kumo-strong flex items-center justify-center">
+                <Cpu size={18} />
+              </div>
+              <h3 className="font-semibold text-xs uppercase tracking-wider text-kumo-strong">
+                Model Isolation Forest aktif<Hint text={TERM_HINTS.IF} />
               </h3>
             </div>
-            <dl className="space-y-2.5 text-xs">
-              <div className="flex justify-between">
-                <dt className="text-kumo-subtle">Model Version</dt>
-                <dd className="font-mono font-semibold text-kumo-default">{sys?.model_version ?? '—'}</dd>
+            <dl className="space-y-3 text-xs">
+              <div className="flex justify-between items-center py-1.5 border-b border-kumo-hairline/40">
+                <dt className="text-kumo-subtle font-medium">{TERMS.modelVersion}</dt>
+                <dd className="font-mono font-semibold text-kumo-strong">{sys?.model_version ?? '-'}</dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-kumo-subtle">Tukey IQR Anomaly Threshold</dt>
-                <dd className="font-mono font-semibold text-kumo-brand">
-                  {sys ? sys.tukey_threshold.toFixed(4) : '—'}
+              <div className="flex justify-between items-center py-1.5 border-b border-kumo-hairline/40">
+                <dt className="text-kumo-subtle font-medium">{TERMS.threshold} (Tukey IQR)</dt>
+                <dd className="font-mono font-bold text-kumo-strong">
+                  {sys ? sys.tukey_threshold.toFixed(4) : '-'}
                 </dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-kumo-subtle">Random State Seed</dt>
+              <div className="flex justify-between items-center py-1.5 border-b border-kumo-hairline/40">
+                <dt className="text-kumo-subtle font-medium">Seed acak (random_state)</dt>
                 <dd className="font-mono text-kumo-default">{sys?.random_state ?? 'None'}</dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-kumo-subtle">Adaptive Temporal Clustering</dt>
-                <dd className="font-mono font-semibold text-kumo-default">{sys?.adaptive ? 'ENABLED' : 'DISABLED'}</dd>
+              <div className="flex justify-between items-center py-1.5 border-b border-kumo-hairline/40">
+                <dt className="text-kumo-subtle font-medium">Jendela waktu adaptif<Hint text={TERM_HINTS.RBTA} /></dt>
+                <dd className="font-mono font-semibold text-kumo-default">{sys?.adaptive ? 'Aktif' : 'Nonaktif'}</dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-kumo-subtle">Decision Strategy</dt>
-                <dd className="font-mono text-kumo-default">FOUR_QUADRANT_MATRIX</dd>
+              <div className="flex justify-between items-center py-1.5 border-b border-kumo-hairline/40">
+                <dt className="text-kumo-subtle font-medium">Aturan keputusan (skor × tingkat keparahan)</dt>
+                <dd className="font-mono text-kumo-default">Matriks 4 kuadran</dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-kumo-subtle">Feature Normalization</dt>
-                <dd className="font-mono text-kumo-default">RobustScaler (Median / IQR)</dd>
+              <div className="flex justify-between items-center py-1.5 border-b border-kumo-hairline/40">
+                <dt className="text-kumo-subtle font-medium">Penyeragaman skala fitur</dt>
+                <dd className="font-mono text-kumo-default">RobustScaler (median / IQR)</dd>
               </div>
-              <div>
-                <dt className="text-kumo-subtle mb-1">Seven Features (Locked Order)</dt>
-                <dd className="font-mono text-[11px] p-2 rounded-md border border-kumo-hairline bg-kumo-recessed text-kumo-default">
-                  {sys?.feature_names && sys.feature_names.length > 0
-                    ? sys.feature_names.join(', ')
-                    : 'max_severity, mitre_tactic_count, critical_mitre_tactic_present, alert_count_log, rule_diversity_shannon, severity_dispersion, agent_criticality'}
+              <div className="flex justify-between items-center py-1.5 border-b border-kumo-hairline/40">
+                <dt className="text-kumo-subtle font-medium">Penyesuaian skor ke rentang 0–1</dt>
+                <dd className="font-mono text-kumo-default">Min–max (minmax-v1)</dd>
+              </div>
+              <div className="pt-1">
+                <dt className="text-kumo-subtle font-medium mb-1.5">7 fitur penilaian</dt>
+                <dd className="font-mono text-[11px] p-3.5 rounded-lg border border-kumo-hairline bg-kumo-recessed/30 text-kumo-default leading-relaxed">
+                  {(sys?.feature_names && sys.feature_names.length > 0 ? sys.feature_names : Object.keys(FEATURE_LABELS)).map((name) => {
+                    const info = FEATURE_LABELS[name as keyof typeof FEATURE_LABELS];
+                    return (
+                      <span key={name} className="block" title={info?.hint}>
+                        {info ? info.label : name}
+                        {info && <span className="ml-1 text-[10px] opacity-60">{name}</span>}
+                      </span>
+                    );
+                  })}
                 </dd>
               </div>
             </dl>
           </div>
 
-          {/* Runtime Environment Card */}
-          <div className="p-4 rounded-lg border border-kumo-hairline bg-kumo-base">
-            <div className="flex items-center gap-2.5 mb-3 pb-2.5 border-b border-kumo-hairline">
-              <HardDrives size={16} className="text-kumo-info" />
-              <h3 className="font-semibold text-xs uppercase tracking-wider text-kumo-default">
-                Runtime & Persistence Diagnostics
+          <div className="p-6 rounded-xl border border-kumo-hairline bg-kumo-canvas shadow-xs space-y-4">
+            <div className="flex items-center gap-3 pb-3 border-b border-kumo-hairline">
+              <div className="w-8 h-8 rounded-lg border border-kumo-hairline bg-kumo-recessed text-kumo-strong flex items-center justify-center">
+                <HardDrives size={18} />
+              </div>
+              <h3 className="font-semibold text-xs uppercase tracking-wider text-kumo-strong">
+                Status server
               </h3>
             </div>
-            <dl className="space-y-2.5 text-xs">
-              <div className="flex justify-between">
-                <dt className="text-kumo-subtle">Liveness Probe (/health)</dt>
-                <dd className="font-mono font-semibold text-kumo-success">200 OK</dd>
+            <dl className="space-y-3 text-xs">
+              <div className="flex justify-between items-center py-1.5 border-b border-kumo-hairline/40">
+                <dt className="text-kumo-subtle font-medium">Server hidup <span className="font-mono text-[10px] opacity-60">/health</span></dt>
+                <dd className="font-mono font-bold text-emerald-500">Merespons</dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-kumo-subtle">Readiness Probe (/ready)</dt>
-                <dd className={`font-mono font-semibold ${summary?.system_status === 'READY' ? 'text-kumo-success' : 'text-kumo-danger'}`}>
-                  {summary?.system_status === 'READY' ? '200 READY' : '503 NOT READY'}
+              <div className="flex justify-between items-center py-1.5 border-b border-kumo-hairline/40">
+                <dt className="text-kumo-subtle font-medium">Server siap <span className="font-mono text-[10px] opacity-60">/ready</span></dt>
+                <dd className={`font-mono font-bold ${summary?.system_status === 'READY' ? 'text-emerald-500' : 'text-rose-500'}`}>
+                  {summary?.system_status === 'READY' ? 'Siap' : 'Belum siap'}
                 </dd>
               </div>
-              <div className="flex justify-between">
-                <dt className="text-kumo-subtle">Ingress Source Mode</dt>
-                <dd className="font-mono text-kumo-default">{sys?.source_mode ?? 'LIVE'}</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-kumo-subtle">Raw Evidence SQLite Engine</dt>
-                <dd className="font-mono text-kumo-default">WAL Mode with SHA-256 Checksums</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-kumo-subtle">Replay Isolation Layer</dt>
-                <dd className="font-mono text-kumo-default">Sandboxed Data Directory per Run ID</dd>
-              </div>
-              <div className="flex justify-between">
-                <dt className="text-kumo-subtle">RBTA Engine Thread Safety</dt>
-                <dd className="font-mono text-kumo-default">Non-overlapping Synchronous Ingress</dd>
-              </div>
             </dl>
+            <details className="text-xs">
+              <summary className="cursor-pointer font-medium text-kumo-subtle">Detail teknis</summary>
+              <dl className="space-y-3 mt-3">
+                <div className="flex justify-between items-center py-1.5 border-b border-kumo-hairline/40">
+                  <dt className="text-kumo-subtle font-medium">Isolasi data replay</dt>
+                  <dd className="font-mono text-kumo-default">Satu direktori data terpisah per ID sesi replay</dd>
+                </div>
+                <div className="flex justify-between items-center py-1.5 border-b border-kumo-hairline/40">
+                  <dt className="text-kumo-subtle font-medium">Penyimpanan</dt>
+                  <dd className="font-mono font-semibold text-kumo-default">SQLite (WAL) + cache terbatas</dd>
+                </div>
+                <div className="flex justify-between items-center py-1.5">
+                  <dt className="text-kumo-subtle font-medium">Pemrosesan alert</dt>
+                  <dd className="font-mono text-kumo-default">Berurutan, tidak tumpang tindih</dd>
+                </div>
+              </dl>
+            </details>
           </div>
         </div>
       </div>

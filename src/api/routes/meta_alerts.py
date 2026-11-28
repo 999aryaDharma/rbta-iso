@@ -1,5 +1,7 @@
+from datetime import date, datetime, timedelta
 from typing import Any, Dict, List, Literal, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from pydantic import BaseModel, Field
 
 from src.api.auth import get_api_key
 from src.runtime.context_resolver import DashboardRuntimeResolver
@@ -36,6 +38,7 @@ def _scored_alert_to_dict(scored: Any) -> Dict[str, Any]:
         "score_calibration_version": scored.score_calibration_version,
         "source_alert_ids": list(scored.source_alert_ids),
         "metadata": dict(scored.metadata),
+        "top_deviations": [list(p) for p in scored.top_deviations] if getattr(scored, "top_deviations", None) else None,
     }
 
 
@@ -46,6 +49,9 @@ def list_meta_alerts(
     decision: Optional[str] = Query(None, description="Filter by decision"),
     action: Optional[str] = Query(None, description="Filter by action (ESCALATE, DAILY_DIGEST, SUPPRESS)"),
     agent_id: Optional[str] = Query(None, description="Filter by agent ID"),
+    rule_group_primary: Optional[str] = Query(None, description="Filter by primary rule group"),
+    start: Optional[datetime] = Query(None, description="end_time >= start"),
+    end: Optional[datetime] = Query(None, description="end_time <= end"),
     search: Optional[str] = Query(None, description="Search across meta_id, rule_group, agent_name"),
     sort_by: SortByField = Query("end_time", description="Sort field allowlist"),
     sort_order: Literal["asc", "desc"] = Query("desc", description="Sort direction"),
@@ -53,38 +59,21 @@ def list_meta_alerts(
     resolver: DashboardRuntimeResolver = Depends(_get_resolver),
     api_key: str = Depends(get_api_key),
 ) -> Dict[str, Any]:
-    service, _, _ = resolver.resolve(run_id)
-    history = list(service.finalized_history)
-
-    filtered = []
-    search_lower = search.strip().lower() if search else None
-
-    for m in history:
-        if decision and m.decision != decision:
-            continue
-        if action and m.action != action:
-            continue
-        if agent_id and m.agent_id != agent_id:
-            continue
-        if search_lower:
-            match = (
-                search_lower in str(m.meta_id)
-                or search_lower in m.rule_group_primary.lower()
-                or search_lower in m.agent_name.lower()
-                or search_lower in m.agent_id.lower()
-            )
-            if not match:
-                continue
-        filtered.append(m)
-
-    # Sort
-    reverse = (sort_order == "desc")
-    filtered.sort(key=lambda x: getattr(x, sort_by, 0), reverse=reverse)
-
-    total = len(filtered)
-    start_idx = (page - 1) * page_size
-    end_idx = start_idx + page_size
-    items = [_scored_alert_to_dict(m) for m in filtered[start_idx:end_idx]]
+    service, evidence_store, _ = resolver.resolve(run_id)
+    history, total = service.query_history(
+        page=page,
+        page_size=page_size,
+        decision=decision,
+        action=action,
+        agent_id=agent_id,
+        rule_group_primary=rule_group_primary,
+        start=start,
+        end=end,
+        search=search,
+        sort_by=sort_by,
+        sort_order=sort_order,
+    )
+    items = [_scored_alert_to_dict(m) for m in history]
 
     return {
         "items": items,
@@ -94,6 +83,47 @@ def list_meta_alerts(
     }
 
 
+class VerdictIn(BaseModel):
+    verdict: Literal["incident", "actionable_benign", "noise"]
+    note: str = Field("", max_length=2000)
+    labeled_by: str = Field("", max_length=100)
+
+
+@router.get("/review-queue")
+def review_queue(
+    end_date: Optional[date] = Query(None, description="Hari terakhir (WITA, YYYY-MM-DD); default hari ini"),
+    days: int = Query(7, ge=1, le=31, description="Jumlah hari ke belakang"),
+    resolver: DashboardRuntimeResolver = Depends(_get_resolver),
+    api_key: str = Depends(get_api_key),
+) -> Dict[str, Any]:
+    """Antrean review live: semua ESCALATE + sampel deterministik 5% SUPPRESS dan 5% DAILY_DIGEST per hari."""
+    from src.runtime.evidence_export import WITA
+    from src.runtime.review_queue import SAMPLE_RATE, build_review_queue, summarize_queue
+
+    service, _, _ = resolver.resolve(None)
+    if service is None:
+        raise HTTPException(status_code=503, detail="Live service uninitialized")
+    last = end_date or datetime.now(WITA).date()
+    day_list = [last - timedelta(days=i) for i in range(days)]
+    items = build_review_queue(service.state_manager, day_list)
+    return {"items": items, "summary": summarize_queue(items), "sample_rate": SAMPLE_RATE,
+            "days": [d.isoformat() for d in day_list]}
+
+
+@router.post("/{meta_id}/verdict")
+def set_meta_alert_verdict(
+    meta_id: int,
+    body: VerdictIn,
+    resolver: DashboardRuntimeResolver = Depends(_get_resolver),
+    api_key: str = Depends(get_api_key),
+) -> Dict[str, Any]:
+    """Simpan label analyst untuk MetaAlert live (tidak mengubah decision/action model)."""
+    service, _, _ = resolver.resolve(None)
+    if service is None or service.get_meta_detail(meta_id) is None:
+        raise HTTPException(status_code=404, detail=f"MetaAlert #{meta_id} not found")
+    return service.state_manager.verdict_set(meta_id, body.verdict, body.note.strip(), body.labeled_by.strip())
+
+
 @router.get("/{meta_id}")
 def get_meta_alert_detail(
     meta_id: int,
@@ -101,10 +131,14 @@ def get_meta_alert_detail(
     resolver: DashboardRuntimeResolver = Depends(_get_resolver),
     api_key: str = Depends(get_api_key),
 ) -> Dict[str, Any]:
-    service, _, _ = resolver.resolve(run_id)
-    for m in service.finalized_history:
-        if m.meta_id == meta_id:
-            return _scored_alert_to_dict(m)
+    service, evidence_store, _ = resolver.resolve(run_id)
+    m = service.get_meta_detail(meta_id)
+    if m is not None:
+        payload = _scored_alert_to_dict(m)
+        if not run_id:
+            # Label analyst hanya untuk MetaAlert live.
+            payload["analyst_verdict"] = service.state_manager.verdict_map().get(meta_id)
+        return payload
     raise HTTPException(status_code=404, detail=f"MetaAlert #{meta_id} not found")
 
 
@@ -115,19 +149,21 @@ def get_meta_alert_trace(
     resolver: DashboardRuntimeResolver = Depends(_get_resolver),
     api_key: str = Depends(get_api_key),
 ) -> Dict[str, Any]:
-    service, _, _ = resolver.resolve(run_id)
-    for m in service.finalized_history:
-        if m.meta_id == meta_id:
-            return {
-                "meta_id": m.meta_id,
-                "agent_id": m.agent_id,
-                "rule_group": m.rule_group_primary,
-                "source_alert_ids": list(m.source_alert_ids),
-                "count": len(m.source_alert_ids),
-                "model_version": m.model_version,
-                "decision": m.decision,
-                "action": m.action,
-            }
+    service, evidence_store, _ = resolver.resolve(run_id)
+    m = service.get_meta_detail(meta_id)
+    if m is not None:
+        resolution = evidence_store.resolve_provenance_members(list(m.source_alert_ids))
+        return {
+            "meta_id": m.meta_id,
+            "agent_id": m.agent_id,
+            "rule_group_primary": m.rule_group_primary,
+            "model_version": m.model_version,
+            "feature_schema_version": m.feature_schema_version,
+            "score_calibration_version": m.score_calibration_version,
+            "decision": m.decision,
+            "action": m.action,
+            **resolution,
+        }
     raise HTTPException(status_code=404, detail=f"MetaAlert #{meta_id} trace not found")
 
 
@@ -147,11 +183,7 @@ def get_meta_alert_raw_alerts(
     api_key: str = Depends(get_api_key),
 ) -> Dict[str, Any]:
     service, evidence_store, _ = resolver.resolve(run_id)
-    meta = None
-    for m in service.finalized_history:
-        if m.meta_id == meta_id:
-            meta = m
-            break
+    meta = service.get_meta_detail(meta_id)
 
     if meta is None:
         raise HTTPException(status_code=404, detail=f"MetaAlert #{meta_id} not found")

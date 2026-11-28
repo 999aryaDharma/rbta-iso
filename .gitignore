@@ -1,6 +1,4 @@
-# =============================================================================
 # Python Ecosystem
-# =============================================================================
 __pycache__/
 *.py[cod]
 *$py.class
@@ -45,9 +43,7 @@ htmlcov/
 # Jupyter Notebook
 .ipynb_checkpoints/
 
-# =============================================================================
 # JavaScript / TypeScript / React (JS, TS, JSX, TSX)
-# =============================================================================
 node_modules/
 */node_modules/
 dashboard/node_modules/
@@ -68,6 +64,7 @@ out/
 
 # JS/TS Testing & Coverage
 coverage/
+coverage.json
 .nyc_output/
 playwright-report/
 blob-report/
@@ -81,9 +78,7 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# =============================================================================
 # IDE & System Files
-# =============================================================================
 .vscode/
 .idea/
 *.swp
@@ -99,9 +94,7 @@ lerna-debug.log*
 ehthumbs.db
 Thumbs.db
 
-# =============================================================================
 # Secrets & Environment Configurations
-# =============================================================================
 .env
 .env.*
 !.env.example
@@ -111,9 +104,7 @@ Thumbs.db
 *.crt
 secrets/
 
-# =============================================================================
 # Model Staging, Local SQLite Databases & Runtime Storage
-# =============================================================================
 artifacts/models/.staging/
 *.staging/
 *.db
@@ -124,6 +115,7 @@ data/runtime/replay-runs/
 
 # Logs & Temporary Files
 *.log
+deploy/ct/.cd.lock
 logs/
 *.tmp
 *.bak
@@ -131,22 +123,50 @@ notebooks/*.png
 output/
 reports/
 
-# =============================================================================
 # Documentation Whitelist
-# =============================================================================
 docs/*
 !docs/research-spec/
 !docs/deployment/
 !docs/design/
-!docs/evidence/
+!docs/thesis/
+!docs/thesis/**
+docs/thesis/DRAFT_Skripsi_*.docx
+# Artefak hasil run skripsi disimpan, kecuali naskah (.docx), skrip pembuat teks naskah,
+# dan skor per meta-alert data INSTIKI (tersedia atas permintaan)
+docs/thesis/**/*.docx
+docs/thesis/hasil-run-*/meta_alerts_scored.csv
+docs/thesis/hasil-run-*/new_meta_alerts_scored.csv
+docs/thesis/hasil-run-20261001/scripts/bab123.py
+docs/thesis/hasil-run-20261001/scripts/bab45.py
+docs/thesis/hasil-run-20261001/scripts/back.py
+docs/thesis/hasil-run-20261001/scripts/front.py
+docs/thesis/hasil-run-20261001/scripts/build_docx.py
+docs/thesis/hasil-run-20261001/scripts/build_full.py
+docs/thesis/hasil-run-20261001/scripts/patch_bab4.py
+!docs/demo/
+!docs/demo/**
+!docs/KNOWN-LIMITATIONS.md
+!docs/ui-copy/
+!docs/ui-copy/**
 
-# =============================================================================
 # Large Data Files & Research Run Outputs
-# =============================================================================
 data/*
 !data/.gitkeep
 artifacts/research-runs/
 
-# ASUS production runtime artifacts
+# Runtime state & model artifact (ditransfer manual, tidak ikut git)
 state/
 models/
+
+# Local-only operational scratch (kredensial dev / helper lokal, jangan commit)
+scripts/run-backend.ps1
+scripts/run-frontend.ps1
+role-patched*.json
+guardins-ca.pem
+# Pemetaan kekritisan agen di CT (lokal; yang di-commit hanya *.example.json)
+deploy/ct/config/agent_criticality.json
+
+# Catatan kerja agen AI, bukan bagian penelitian
+.agents/
+.codex/
+docs/thesis/**/__pycache__/

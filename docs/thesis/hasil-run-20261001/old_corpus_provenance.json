@@ -1,0 +1,10 @@
+{
+  "source": "/mnt/user-data/uploads/rbta + iso/.test-tmp/claude/old.csv.gz",
+  "sha256": "079c47e3772fed5a4cce3cf2d1e9c6b98ff4e5a15433c5acb049a81c4a95b5dd",
+  "rows_read": 1430776,
+  "valid": 1430776,
+  "rejected": 0,
+  "duplicates_dropped": 0,
+  "reject_reasons": {},
+  "load_seconds": 44.0
+}

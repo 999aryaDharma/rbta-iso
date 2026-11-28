@@ -1,8 +1,11 @@
-"""Stateful live RBTA runtime service coordinating aggregation, scoring, and outbox."""
+"""Service runtime RBTA live yang stateful: mengoordinasikan agregasi, scoring, dan outbox."""
 
 from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
+from itertools import islice
 import logging
+from functools import wraps
+from threading import RLock
 from typing import Any, Dict, List, Optional
 
 from src.config.research import DEFAULT_BASE_DELTA_T
@@ -16,8 +19,44 @@ from src.runtime.durable_state import DurableStateManager
 logger = logging.getLogger(__name__)
 
 
+def _serialized(method):
+    """Serialkan satu mutasi service secara utuh, termasuk commit durable-nya."""
+    @wraps(method)
+    def wrapped(self, *args, **kwargs):
+        with self._lock:
+            return method(self, *args, **kwargs)
+    return wrapped
+
+
+class _RecentIdSet(set):
+    """``set`` yang mengingat urutan sisip, sehingga pemangkasan membuang ID TERTUA.
+
+    Hanya hot cache in-memory; dedup acuan tetap tabel durable seen_alert_ids
+    (ingest_alert mengecek has_seen_alert_id sebelum engine). Engine hanya memakai add/in/len.
+    """
+
+    def __init__(self, items=()):
+        items = list(items)
+        super().__init__(items)
+        self._order = dict.fromkeys(items)
+
+    def add(self, item) -> None:
+        super().add(item)
+        self._order.setdefault(item, None)
+
+    def discard(self, item) -> None:
+        super().discard(item)
+        self._order.pop(item, None)
+
+    def keep_newest(self, limit: int) -> None:
+        excess = len(self._order) - limit
+        if excess > 0:
+            for item in list(islice(self._order, excess)):
+                self.discard(item)
+
+
 def _serialize_meta_alert(meta: MetaAlert) -> Dict[str, Any]:
-    """Convert MetaAlert to JSON-serializable dictionary."""
+    """Ubah MetaAlert menjadi dict yang bisa diserialisasi ke JSON."""
     return {
         "meta_id": meta.meta_id,
         "agent_id": meta.agent_id,
@@ -38,7 +77,7 @@ def _serialize_meta_alert(meta: MetaAlert) -> Dict[str, Any]:
 
 
 def _parse_meta_alert(item: Any) -> Optional[MetaAlert]:
-    """Parse dictionary or MetaAlert object safely."""
+    """Parse dict atau objek MetaAlert dengan aman."""
     if isinstance(item, MetaAlert):
         return item
     if isinstance(item, dict) and "meta_id" in item:
@@ -66,7 +105,7 @@ def _parse_meta_alert(item: Any) -> Optional[MetaAlert]:
 
 
 def _serialize_scored_alert(scored: ScoredMetaAlert) -> Dict[str, Any]:
-    """Convert ScoredMetaAlert to JSON-serializable dictionary."""
+    """Ubah ScoredMetaAlert menjadi dict yang bisa diserialisasi ke JSON."""
     return {
         "meta_id": scored.meta_id,
         "agent_id": scored.agent_id,
@@ -89,23 +128,26 @@ def _serialize_scored_alert(scored: ScoredMetaAlert) -> Dict[str, Any]:
         "score_calibration_version": scored.score_calibration_version,
         "source_alert_ids": list(scored.source_alert_ids),
         "metadata": dict(scored.metadata),
+        "top_deviations": [list(p) for p in scored.top_deviations] if scored.top_deviations else None,
     }
 
 
 class LiveRBTAService:
-    """Live stateful operational service managing RBTA, online scoring, and outbox queueing.
+    """Service operasional live yang stateful: mengelola RBTA, scoring online, dan antrean outbox.
 
     Parameters
     ----------
     scoring_pipeline : ScoringPipeline
-        Pre-loaded model scoring pipeline.
+        Scoring pipeline model yang sudah dimuat.
     state_manager : DurableStateManager | None
-        Durable state manager for crash recovery.
+        Pengelola state durable untuk pemulihan crash.
     base_delta_t : timedelta
-        Experiment aggregation time window.
+        Window waktu agregasi eksperimen.
     adaptive : bool
-        Whether to enable per-agent EMA adaptation after 100-event warmup.
+        Aktifkan adaptasi EMA per agent setelah warmup 100 event.
     """
+
+    RECENT_HISTORY_LIMIT = 1000
 
     def __init__(
         self,
@@ -117,6 +159,7 @@ class LiveRBTAService:
         source_mode: str = 'LIVE',
         escalation_sink: Optional[Any] = None,
         run_id: Optional[str] = None,
+        auto_persist: bool = True,
     ) -> None:
         self.scoring_pipeline: ScoringPipeline = scoring_pipeline
         self.state_manager: DurableStateManager = state_manager or DurableStateManager()
@@ -126,15 +169,22 @@ class LiveRBTAService:
         self.source_mode = source_mode
         self.escalation_sink = escalation_sink
         self.run_id = run_id
+        self.auto_persist = auto_persist
+        self._lock = RLock()
 
         self.engine: RBTAEngine = RBTAEngine(base_delta_t=self.base_delta_t, adaptive=self.adaptive)
         self.pending_scoring: List[MetaAlert] = []
         self.outbox: List[ScoredMetaAlert] = []
         self.finalized_history: List[ScoredMetaAlert] = []
         self.source_checkpoint: Dict[str, Any] = {}
+        self._last_persisted_history_idx = 0
+        # Wall-clock UTC saat engine memfinalkan MetaAlert (meta_id -> ISO); ditulis ke kolom
+        # finalized_history.finalized_at saat checkpoint, lalu dibuang dari memori.
+        self._finalized_at: Dict[int, str] = {}
 
-        # Restore from durable state on startup
+        # Pulihkan dari state durable saat startup.
         self._restore_from_disk()
+        self.engine._seen_alert_ids = _RecentIdSet(self.engine._seen_alert_ids)
 
     def _parse_scored_alert(self, item: Any) -> Optional[ScoredMetaAlert]:
         if isinstance(item, ScoredMetaAlert):
@@ -163,14 +213,22 @@ class LiveRBTAService:
                     score_calibration_version=item.get("score_calibration_version", "minmax-v1"),
                     source_alert_ids=tuple(item.get("source_alert_ids", ())),
                     metadata=item.get("metadata", {}),
+                    top_deviations=item.get("top_deviations") or None,
                 )
             except Exception as exc:
                 logger.warning("Error parsing scored alert: %s", exc)
         return None
 
+    def _enqueue_finalized(self, metas: List[MetaAlert]) -> None:
+        """Antrekan MetaAlert final untuk scoring dan catat waktu finalisasinya (latensi T7)."""
+        now = datetime.now(timezone.utc).isoformat()
+        for meta in metas:
+            self._finalized_at.setdefault(meta.meta_id, now)
+        self.pending_scoring.extend(metas)
+
     def _restore_from_disk(self) -> None:
-        """Attempt to restore engine state, pending scoring, and outbox from disk."""
-        restored = self.state_manager.restore_state(self.engine)
+        """Coba pulihkan state engine, pending scoring, dan outbox dari disk."""
+        restored = self.state_manager.restore_state(self.engine, hydrate_seen_ids=False)
         self.source_checkpoint = restored.get("source_checkpoint", {})
         raw_pending = restored.get("pending_scoring", [])
         raw_outbox = restored.get("outbox", [])
@@ -190,30 +248,63 @@ class LiveRBTAService:
             meta = self._parse_scored_alert(item)
             if meta:
                 self.finalized_history.append(meta)
+                
+        self._last_persisted_history_idx = len(self.finalized_history)
 
         if self.scoring_pipeline and self.pending_scoring:
             self._drain_pending_scoring()
 
+    @_serialized
     def _persist_to_disk(self) -> None:
-        """Persist current state, pending scoring, and outbox to disk."""
+        """Simpan state saat ini, pending scoring, dan outbox ke disk."""
+        if self.raw_evidence_store is not None and hasattr(self.raw_evidence_store, "flush"):
+            self.raw_evidence_store.flush()
         pending_payload = [_serialize_meta_alert(item) for item in self.pending_scoring]
         outbox_payload = [_serialize_scored_alert(item) for item in self.outbox]
-        history_payload = [_serialize_scored_alert(item) for item in self.finalized_history]
+        
+        new_items = self.finalized_history[self._last_persisted_history_idx:]
+        history_payload = [_serialize_scored_alert(item) for item in new_items]
+        
         self.state_manager.save_state(
             engine=self.engine,
             outbox=outbox_payload,
             source_checkpoint=self.source_checkpoint,
-            finalized_history=history_payload,
+            new_finalized_history=history_payload,
             pending_scoring=pending_payload,
+            finalized_at=self._finalized_at,
         )
+        for item in new_items:
+            self._finalized_at.pop(item.meta_id, None)
+        # SQLite adalah index duplikat acuan. Di memori cukup disimpan hot set terbatas
+        # untuk request berulang yang cepat di proses ini.
+        # Dulu set(list(set)[-10_000:]) = subset acak; kini buang yang tertua (sudah durable di atas).
+        if not isinstance(self.engine._seen_alert_ids, _RecentIdSet):
+            self.engine._seen_alert_ids = _RecentIdSet(self.engine._seen_alert_ids)
+        self.engine._seen_alert_ids.keep_newest(10_000)
+        if len(self.finalized_history) > self.RECENT_HISTORY_LIMIT:
+            self.finalized_history = self.finalized_history[-self.RECENT_HISTORY_LIMIT:]
+        self._last_persisted_history_idx = len(self.finalized_history)
 
-    def _drain_pending_scoring(self) -> List[ScoredMetaAlert]:
-        """Score pending meta-alerts and safely commit them to outbox and history."""
+    @_serialized
+    def checkpoint(self) -> None:
+        """Simpan state durable saat ini ke disk secara eksplisit."""
+        self._persist_to_disk()
+
+    @_serialized
+    def _drain_pending_scoring(self, auto_persist: Optional[bool] = None) -> List[ScoredMetaAlert]:
+        """Skor meta-alert yang tertunda lalu commit dengan aman ke outbox dan history.
+
+        Diserialkan dengan lock service (RLock reentrant, jadi pemanggilan bersarang dari
+        ingest/flush/shutdown aman) agar pemanggilan langsung dari luar tidak balapan dengan
+        mutasi ingest/flush yang berjalan bersamaan.
+        """
+        should_persist = self.auto_persist if auto_persist is None else auto_persist
         new_scored: List[ScoredMetaAlert] = []
         while self.pending_scoring:
             meta = self.pending_scoring[0]
             scored = self.scoring_pipeline.score_single(meta)
-            self.outbox.append(scored)
+            if scored.action == "ESCALATE":
+                self.outbox.append(scored)
             self.finalized_history.append(scored)
             if self.escalation_sink is not None and scored.action == "ESCALATE":
                 try:
@@ -222,64 +313,94 @@ class LiveRBTAService:
                     logger.error("Failed to emit escalation to sink: %s", exc)
             new_scored.append(scored)
             self.pending_scoring.pop(0)
-            self._persist_to_disk()
+            if should_persist:
+                self._persist_to_disk()
         return new_scored
 
-    def ingest_alert(self, alert: CanonicalRawAlert) -> List[ScoredMetaAlert]:
-        """Process an incoming canonical raw alert through RBTA and scoring.
+    @_serialized
+    def ingest_alert(
+        self,
+        alert: CanonicalRawAlert,
+        auto_persist: Optional[bool] = None,
+        original_payload: Optional[Dict[str, Any]] = None,
+    ) -> List[ScoredMetaAlert]:
+        """Proses raw alert kanonis yang masuk lewat RBTA dan scoring.
 
         Parameters
         ----------
         alert : CanonicalRawAlert
-            Incoming normalized alert.
+            Alert yang masuk, sudah dinormalisasi.
+        auto_persist : bool | None
+            Apakah alert ini memicu flush file state secara sinkron.
 
         Returns
         -------
         List[ScoredMetaAlert]
-            Any newly finalized and scored meta-alerts produced during this step.
+            Meta-alert yang baru difinalkan dan diskor pada langkah ini.
         """
+        should_persist = self.auto_persist if auto_persist is None else auto_persist
         if self.raw_evidence_store is not None:
-            # We don't have original payload here directly, pass None
-            self.raw_evidence_store.store(alert, source_mode=self.source_mode)
+            # Payload asli tidak tersedia di sini, jadi diteruskan None.
+            # CATATAN: skip_conflict_check adalah no-op lama yang dipertahankan untuk kompatibilitas
+            # API; store selalu menjalankan deteksi konflik kanonis, termasuk untuk mode sumber REPLAY.
+            self.raw_evidence_store.store(
+                alert,
+                original_payload=original_payload,
+                source_mode=self.source_mode,
+                skip_conflict_check=(self.source_mode == "REPLAY")
+            )
+            if should_persist and hasattr(self.raw_evidence_store, "flush"):
+                self.raw_evidence_store.flush()
+
+        if self.state_manager.has_seen_alert_id(alert.wazuh_alert_id):
+            return []
 
         finalized_metas = self.engine.process(alert)
         if finalized_metas:
-            self.pending_scoring.extend(finalized_metas)
+            self._enqueue_finalized(finalized_metas)
 
-        self._persist_to_disk()
-        return self._drain_pending_scoring()
+        if should_persist:
+            self._persist_to_disk()
+        return self._drain_pending_scoring(auto_persist=should_persist)
 
-    def check_idle_flush(self, current_event_time: datetime) -> List[ScoredMetaAlert]:
-        """Flush and score active buckets whose idle duration strictly exceeds delta_t.
+    @_serialized
+    def check_idle_flush(self, current_event_time: datetime, auto_persist: Optional[bool] = None) -> List[ScoredMetaAlert]:
+        """Flush dan skor bucket aktif yang lama idle-nya benar-benar melebihi delta_t.
 
         Parameters
         ----------
         current_event_time : datetime
-            Reference event timestamp.
+            Timestamp event acuan.
+        auto_persist : bool | None
+            Apakah memicu flush file state secara sinkron.
 
         Returns
         -------
         List[ScoredMetaAlert]
-            Any newly finalized and scored meta-alerts.
+            Meta-alert yang baru difinalkan dan diskor.
         """
+        should_persist = self.auto_persist if auto_persist is None else auto_persist
         finalized_metas = self.engine.flush_idle(current_event_time)
         if finalized_metas:
-            self.pending_scoring.extend(finalized_metas)
-            self._persist_to_disk()
+            self._enqueue_finalized(finalized_metas)
+            if should_persist:
+                self._persist_to_disk()
 
-        return self._drain_pending_scoring()
+        return self._drain_pending_scoring(auto_persist=should_persist)
 
     def get_outbox(self) -> List[ScoredMetaAlert]:
-        """Retrieve unacknowledged scored meta-alerts in the outbox."""
+        """Ambil meta-alert terskor di outbox yang belum dikonfirmasi."""
         return list(self.outbox)
 
+    @_serialized
     def acknowledge_outbox(self, meta_id: int) -> None:
-        """Acknowledge and remove a scored meta-alert from the outbox."""
+        """Konfirmasi dan hapus satu meta-alert terskor dari outbox."""
         self.outbox = [item for item in self.outbox if item.meta_id != meta_id]
         self._persist_to_disk()
 
+    @_serialized
     def commit_outbox(self, meta_ids: List[int]) -> int:
-        """Acknowledge and remove multiple scored meta-alerts from the outbox."""
+        """Konfirmasi dan hapus beberapa meta-alert terskor dari outbox."""
         initial = len(self.outbox)
         self.outbox = [item for item in self.outbox if item.meta_id not in meta_ids]
         self._persist_to_disk()
@@ -288,51 +409,69 @@ class LiveRBTAService:
     def get_history(self) -> List[ScoredMetaAlert]:
         return list(self.finalized_history)
 
+    def unpersisted_history(self) -> List[ScoredMetaAlert]:
+        """MetaAlert final yang belum masuk SQLite (ekor sejak checkpoint terakhir)."""
+        return self.finalized_history[self._last_persisted_history_idx:]
+
+    def finalized_total(self) -> int:
+        """Jumlah seluruh MetaAlert final; cache memori dipotong, SQLite tidak."""
+        return self.state_manager.count_finalized() + len(self.unpersisted_history())
+
+    def query_history(self, **filters: Any) -> tuple[List[ScoredMetaAlert], int]:
+        raw_items, total = self.state_manager.query_finalized(**filters)
+        items = [parsed for raw in raw_items if (parsed := self._parse_scored_alert(raw)) is not None]
+        return items, total
+
     def get_meta_detail(self, meta_id: int) -> Optional[ScoredMetaAlert]:
         for item in self.finalized_history:
             if item.meta_id == meta_id:
                 return item
-        return None
+        raw = self.state_manager.get_finalized(meta_id)
+        return self._parse_scored_alert(raw) if raw else None
 
     def is_seen(self, wazuh_alert_id: str) -> bool:
-        """Check if an alert ID has already been committed in RBTAEngine."""
-        return self.engine.has_seen_alert(wazuh_alert_id) if hasattr(self.engine, "has_seen_alert") else (wazuh_alert_id in self.engine._seen_alert_ids)
+        """Cek apakah ID alert sudah di-commit di RBTAEngine."""
+        in_memory = self.engine.has_seen_alert(wazuh_alert_id) if hasattr(self.engine, "has_seen_alert") else (wazuh_alert_id in self.engine._seen_alert_ids)
+        return in_memory or self.state_manager.has_seen_alert_id(wazuh_alert_id)
 
+    @_serialized
     def drain_and_score(self) -> List[ScoredMetaAlert]:
-        """Drain all currently active engine buckets, score them, and persist."""
+        """Kuras semua bucket engine yang sedang aktif, skor, lalu simpan."""
         drained_metas = self.engine.drain()
         if drained_metas:
-            self.pending_scoring.extend(drained_metas)
+            self._enqueue_finalized(drained_metas)
             self._persist_to_disk()
             return self._drain_pending_scoring()
         return []
 
     def get_live_source_state(self) -> Dict[str, Any]:
-        """Retrieve copy of durable live source transport state."""
+        """Ambil salinan state transport live source yang durable."""
         return dict(self.source_checkpoint)
 
+    @_serialized
     def update_live_source_state(self, state: Dict[str, Any]) -> None:
-        """Update and atomically persist live source transport state."""
+        """Perbarui dan simpan state transport live source secara atomik."""
         self.source_checkpoint.update(state)
         self._persist_to_disk()
 
+    @_serialized
     def shutdown(self, drain: bool = False) -> List[ScoredMetaAlert]:
-        """Perform a controlled shutdown, optionally draining active buckets.
+        """Shutdown terkendali, opsional dengan menguras bucket aktif.
 
         Parameters
         ----------
         drain : bool
-            Whether to finalize and flush all active buckets on shutdown.
+            Apakah semua bucket aktif difinalkan dan di-flush saat shutdown.
 
         Returns
         -------
         List[ScoredMetaAlert]
-            Any finalized meta-alerts flushed during drain.
+            Meta-alert final yang di-flush selama drain.
         """
         if drain:
             drained_metas = self.engine.drain()
             if drained_metas:
-                self.pending_scoring.extend(drained_metas)
+                self._enqueue_finalized(drained_metas)
 
         self._persist_to_disk()
         return self._drain_pending_scoring()

@@ -1,0 +1,84 @@
+{
+  "run_id": "old_main",
+  "created_at_utc": "2026-10-01T05:28:42.358304+00:00",
+  "elapsed_seconds": 369.911,
+  "git_commit": "16ab5741233ff76e5d980f142971fea68e783c12",
+  "input_mode": "real_jsonl",
+  "input_provenance": "in_memory_alerts",
+  "input_corpus": null,
+  "research_results_valid_for_seminar": true,
+  "random_seed": 42,
+  "sensitivity_delta_values": [
+    1,
+    5,
+    10,
+    15,
+    20,
+    30,
+    45,
+    60
+  ],
+  "recommended_delta_t_minutes": 10,
+  "selected_delta_t_minutes": 10,
+  "delta_t_selection_source": "sensitivity_elbow",
+  "adaptive_final": true,
+  "ema_alpha": 0.1,
+  "warmup_count": 100,
+  "n_raw_alerts": 1430776,
+  "evaluation_n_raw_alerts": 286156,
+  "n_meta_alerts": 16003,
+  "arr": 94.40759585680539,
+  "fixed_window_duration_minutes": 10,
+  "fixed_window_arr": 97.19768238303583,
+  "noise_rates": [
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.05,
+    0.05,
+    0.1,
+    0.1,
+    0.1,
+    0.2,
+    0.2,
+    0.2,
+    0.3,
+    0.3,
+    0.3
+  ],
+  "runtime_subset_count": 8,
+  "runtime_repetitions": 5,
+  "temporal_split": {
+    "strategy": "chronological",
+    "reference": {
+      "n_raw": 858465,
+      "n_meta": 29719,
+      "start": "2025-05-10T02:06:46.854000+00:00",
+      "end": "2025-11-26T06:53:15.454000+00:00"
+    },
+    "calibration": {
+      "n_raw": 286155,
+      "n_meta": 14414,
+      "start": "2025-11-26T06:53:15.465000+00:00",
+      "end": "2026-01-31T15:48:07.742000+00:00"
+    },
+    "test": {
+      "n_raw": 286156,
+      "n_meta": 16003,
+      "start": "2026-01-31T15:48:07.742000+00:00",
+      "end": "2026-04-01T23:59:05.013000+00:00"
+    }
+  },
+  "model_version": "rbta-if-thesis-v1",
+  "training_run_id": "old_main",
+  "feature_schema_version": "1.0",
+  "research_config_hash": "85fec2ccde4114fe9da1b4c46a68919761de81a7578314751a2c36bf52044829",
+  "n_permutations": 100,
+  "published_artifacts": {
+    "phase_a_results": "phase_a_results.json",
+    "phase_b_results": "phase_b_results.json",
+    "meta_alerts_scored": "meta_alerts_scored.csv",
+    "research_summary": "research_summary.json"
+  }
+}

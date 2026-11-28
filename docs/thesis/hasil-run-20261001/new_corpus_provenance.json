@@ -1,0 +1,667 @@
+{
+  "source": "/mnt/user-data/uploads/indexer-export",
+  "file_count": 131,
+  "valid": 2900026,
+  "rejected": 0,
+  "duplicates_dropped": 11690,
+  "reject_reasons": {},
+  "corpus_sha256": "9c6c5dcdac61b1831b57cd3c5c9dcf6994187d275cb736453c2d945aea3c8990",
+  "files": [
+    {
+      "name": "wazuh-alerts-4.x-2026.04.02.jsonl.gz",
+      "events": 313,
+      "sha256": "0ccba1bf6fea8929d3413a186c527148dacbc0ab028a5f4eeea5e2820a612625"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.03.jsonl.gz",
+      "events": 72,
+      "sha256": "3abd22debbe67e37a56c5b09ba0854dde2ec9b30b24bd10fe93375c41f59f1bd"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.04.jsonl.gz",
+      "events": 10,
+      "sha256": "36cfd314d72acdcc0c8045475c0416d7da6b9c22650ed061da3bf65ddbb500e7"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.05.jsonl.gz",
+      "events": 10,
+      "sha256": "60f9ff24148d6e30c6e341befdd10b0c10a54991b880fb186324e49c080fddbc"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.06.jsonl.gz",
+      "events": 10,
+      "sha256": "b88ad677498f8e073b1c45d8e5535d8b6a0990cd2818d45a84244a85d0837bc2"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.07.jsonl.gz",
+      "events": 10,
+      "sha256": "c1798ac45d011ac0a30aef596117918b62517353e04685d57ecb37c784b6a0f5"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.08.jsonl.gz",
+      "events": 10,
+      "sha256": "636e4b908ac4c8a308802e1b2094ddfb8960430122faac938dfa910c919d4cb3"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.09.jsonl.gz",
+      "events": 23,
+      "sha256": "039703c105c1544080dd78eccf3c88795a960f071dd9bf73c681bc9757a342a8"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.10.jsonl.gz",
+      "events": 10,
+      "sha256": "919686638737086d9222a799c8105462bb294b5cc0cc130a1d4e2bc799d7f5f2"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.11.jsonl.gz",
+      "events": 10,
+      "sha256": "5d08785010811c1b988e8113e737c5f5e8a499ddc4fb876d7f1b9c7ec79eb6d5"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.12.jsonl.gz",
+      "events": 10,
+      "sha256": "8e19a7315f04d170246d2ced22264adaeab242802e717cefed3f58e25ba4567b"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.13.jsonl.gz",
+      "events": 10,
+      "sha256": "97b4ac34f7cdc0d5a5b5992acf04fa8cd53d930aaeab551a3cec6362fcc01998"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.14.jsonl.gz",
+      "events": 32,
+      "sha256": "bce1248bd733a3193b1bc39bfeea088e7171c4ac8557629e7f85f454a381965f"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.15.jsonl.gz",
+      "events": 10,
+      "sha256": "d4f318ba558bd94523db46db32e987d8765b1d029ed77bb88d17557212dab945"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.16.jsonl.gz",
+      "events": 35,
+      "sha256": "627402aecb1e532c2db1a9b58a1db9951550bcc7e7a433a71a20280f076c6e33"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.17.jsonl.gz",
+      "events": 98,
+      "sha256": "058be26c83f8217489e3ece26e7af70f650a7e9b40f09bf52b67e60e9763cdab"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.18.jsonl.gz",
+      "events": 10,
+      "sha256": "b3123136040cac2a1a40fae1653405b7e00617c6d7fab98e7c8cc7e98a67738b"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.19.jsonl.gz",
+      "events": 10,
+      "sha256": "254e6bf6e2c81536fcc9be39c4dd37c2bf38632aa7842aa6a800771d5aab113d"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.20.jsonl.gz",
+      "events": 10,
+      "sha256": "643098846068373fead3805c1c48b712db02d072917ce5abc3f53c6f6356d5c4"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.21.jsonl.gz",
+      "events": 10,
+      "sha256": "49067594e46a95c6dee8c878293bb6a564b3cbf0b92f5b951c116ab60e6e218e"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.22.jsonl.gz",
+      "events": 881,
+      "sha256": "584750af579983c193363d207f11c8721afe3b11efc0eed913276d5b91de9584"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.23.jsonl.gz",
+      "events": 180,
+      "sha256": "d7b357de2c516ac54597ba1643e35f99427c647d062062c8e13aeb2096d888ad"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.24.jsonl.gz",
+      "events": 122,
+      "sha256": "5e1b58fbd30d2367b2017b59b965d5be62aa5f9484fb7b1376cd04e4d5206983"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.25.jsonl.gz",
+      "events": 123,
+      "sha256": "a5d5069b3c2a8d1cc836aaad0afa24ad38e374cd188ed7793c7c31d3783ac218"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.26.jsonl.gz",
+      "events": 110,
+      "sha256": "853614bf565f5fcc4bfa5ac6865188d894838d2698bc49d315280a9f0aa41c8b"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.27.jsonl.gz",
+      "events": 110,
+      "sha256": "88a7f93ddc5c1d76c72f670644aa9e98a742fd57f32d60014c31fb656f8a6761"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.28.jsonl.gz",
+      "events": 136,
+      "sha256": "20d361dd5e8150fbb6d514eb0b6a88935395a7ae141f0d04882d7ba64b9ee3f5"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.29.jsonl.gz",
+      "events": 110,
+      "sha256": "40ba40c8f0a21f684ffb3ade99521d4400d97e3d0fad2249bb0cde1931a15f57"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.04.30.jsonl.gz",
+      "events": 110,
+      "sha256": "589aca9cc2b7a386c9f6be6cc91ff3f14562cce037733a7cd762f4c832bae163"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.01.jsonl.gz",
+      "events": 169,
+      "sha256": "93ffacdb8049b90a34a010e7b38d50eb78d231cd151ebbe9c53e21c01dd823f5"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.02.jsonl.gz",
+      "events": 110,
+      "sha256": "b1c940d629427fc1cb343864f53a7990e2a0b0451c4a79e9d01c203efca9375f"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.03.jsonl.gz",
+      "events": 110,
+      "sha256": "10e4514f6201829e88e9f59025c20762f812ccd5f2a1d7da60ede891104bad5e"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.04.jsonl.gz",
+      "events": 110,
+      "sha256": "7eaced01abec4d8e8f052de163a42ab4dacf4a5dbb67a79ffcc76d17ced3eee1"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.05.jsonl.gz",
+      "events": 110,
+      "sha256": "89e8e249824b82e5e2145cb8bca0265d8f649ccc5a389628ff2421df8d3cad8e"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.06.jsonl.gz",
+      "events": 216,
+      "sha256": "68c83385d88ee09bfc8efd28f4ae85ebf31fec8f81c26675ba1713c27a437060"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.07.jsonl.gz",
+      "events": 116,
+      "sha256": "e22f6153ced9b99e114141764524d61623116ac50222484fc84a4154141f80ed"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.08.jsonl.gz",
+      "events": 110,
+      "sha256": "f6b83f939a401a77d88acf73d33246f4ab4d78e090c8483a0512ec559f937f23"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.09.jsonl.gz",
+      "events": 179,
+      "sha256": "6f01d5cc45e16b65eeb3a590b394f36fb4a14a7dc5f9ffcf9982a4d9090062af"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.10.jsonl.gz",
+      "events": 110,
+      "sha256": "e866cabe3aa3221d42107b2e6eb634df26ac54d8928cd2089e40d8ba3eb56bbf"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.11.jsonl.gz",
+      "events": 110,
+      "sha256": "fa95087fe3de39d8bd3fd5de81e56eba75da5e06f608eaa4ed5b79956b64351a"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.12.jsonl.gz",
+      "events": 110,
+      "sha256": "d95ffc233fe029fe98a6da91404c0110878335285243ada564f982d209cff06f"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.13.jsonl.gz",
+      "events": 181,
+      "sha256": "c141b3fa474d480d5377ca6cefe8b881e92a953f55264b178b93289de7b86474"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.14.jsonl.gz",
+      "events": 14,
+      "sha256": "b9a0485c0eab3febe2b77e4ba6da98ca8a6dc9558b0844585e1b08d2d0efdb3a"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.15.jsonl.gz",
+      "events": 14,
+      "sha256": "66ac0d03e4d6e84611718fc877f1bcc1c692fa6052f58a08f5fab080baa74bee"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.16.jsonl.gz",
+      "events": 47,
+      "sha256": "c1fea7a4b9852d083e0f23069301d0f39bff4f3c5dd849114f317ffe52a81a33"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.17.jsonl.gz",
+      "events": 14,
+      "sha256": "dbdccbcd271a8620277cdf8533e208f047d740e3a0e81b15fae93e5ee0a4f092"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.18.jsonl.gz",
+      "events": 14,
+      "sha256": "c96623d862566fe9a79c16f71ae681771a49295dffed58292fd9c11b78ac8392"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.19.jsonl.gz",
+      "events": 14,
+      "sha256": "871c90c09abf4a637c5836bd0ad5c43739f0826f4006404769de832fb6a6a7bf"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.20.jsonl.gz",
+      "events": 14,
+      "sha256": "0bdc976d85f29921edaf28d0c0ad588f28b731be73a4e64f20909fb35d8cc550"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.21.jsonl.gz",
+      "events": 41,
+      "sha256": "b2501244a72e2a09b768afa9ad709c7c839179c91c4213ce45442c19d82683b8"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.22.jsonl.gz",
+      "events": 22,
+      "sha256": "1c72b75a3dd8b04d0c3702e5c2a2105abc9d88c7b592ab308cb4e92a27631a57"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.23.jsonl.gz",
+      "events": 14,
+      "sha256": "5f7d28b81bdab6d1d51e143b63f721252dee95eeff17b69d5a5946ad6dfc7006"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.24.jsonl.gz",
+      "events": 14,
+      "sha256": "5511a7cb367527dab136b5c644c4ac800a6d9dbe83d0463135fe36d183d7fefc"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.25.jsonl.gz",
+      "events": 14,
+      "sha256": "6f80cbedbb59b92bf280330f2acdca7bdef3d01abb8591c8b6ed8486935e3838"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.26.jsonl.gz",
+      "events": 14,
+      "sha256": "be096976e3e746863faf70efb798a4de1a27b5713ed22e78fd78b72476d82c9a"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.27.jsonl.gz",
+      "events": 20,
+      "sha256": "847febe48a475b8780301904eecdf90c1b1795632e92d26e67a7c78efa490e6a"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.28.jsonl.gz",
+      "events": 15,
+      "sha256": "d333d2139b71df15604c5bfd843571376c10c2ed575a3b42b36475b973ee70de"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.29.jsonl.gz",
+      "events": 20277,
+      "sha256": "523931957aa4f1ea07bd8e78be02cf0376997deab6691498141ef3153498b31b"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.30.jsonl.gz",
+      "events": 26377,
+      "sha256": "36e75431aa69ddc12247ec9fd0c166640bff5e27101143759e4c8c24a4bd40ae"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.05.31.jsonl.gz",
+      "events": 10979,
+      "sha256": "69677b8199b0a62a5c63b364f48f508630a58b0149562d561d858e6fbaec5da5"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.01.jsonl.gz",
+      "events": 14772,
+      "sha256": "7f32b89a15f5d5b37b5c39d6ba032e677878526e6319367074a04285465f1c4e"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.02.jsonl.gz",
+      "events": 25678,
+      "sha256": "c0093f5fdf47850614f3dd1e9377c0fa25ece0af532206ec6e37e1fb5c09f480"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.03.jsonl.gz",
+      "events": 20036,
+      "sha256": "0d826fe3c4ce99d1d8621e135ae77e0c69247ae99df2dcc7a3c2f94365ec6e11"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.04.jsonl.gz",
+      "events": 40,
+      "sha256": "352e474239a7d0b9d5e97a77deffaff6d26aab61aed63aed79a4fa4ea146968e"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.05.jsonl.gz",
+      "events": 13028,
+      "sha256": "7ba968854da11efe4a99de2635dd2f76512ae0c1acf94cd266da7afd8fe9c706"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.06.jsonl.gz",
+      "events": 20910,
+      "sha256": "f4f5ad0b3247bbd97b0b6dd045a36a8f8c98a1b950036dd8ec16acf0be9d626c"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.07.jsonl.gz",
+      "events": 15952,
+      "sha256": "b28e07096dd104ba30f22bf065873ca0e1c3d57bdb59be55d49b4e2a6d6bf254"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.08.jsonl.gz",
+      "events": 25344,
+      "sha256": "3ef8d49c1710161f370d4101bbc3cd2db3619ce131da5c2237d82dd3400cb006"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.09.jsonl.gz",
+      "events": 25803,
+      "sha256": "2921017a29da793bad8f0839fb04e5deef182da408de8500043753d1e9486eda"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.10.jsonl.gz",
+      "events": 24770,
+      "sha256": "bf7f868fefe2ddf3760e83842ce808949240db73a4b8b15de0acf49404330dab"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.11.jsonl.gz",
+      "events": 28380,
+      "sha256": "0feda1cc262ff0a6e85c8f17ff20f0623656370d5409dd04163d8e56994ff45c"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.12.jsonl.gz",
+      "events": 24625,
+      "sha256": "114750f94a81d4575f38bdffa07075b8f6df596b92233d43dce320954d2ee965"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.13.jsonl.gz",
+      "events": 40434,
+      "sha256": "ff139c47aca108e36d3601b065e8c85345f998cd361771db975b268bbd8e5838"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.14.jsonl.gz",
+      "events": 52814,
+      "sha256": "00d05e9e387695150e1a4b7e3ca02cf2b3eac4ddf530be21b0745105f8533c5a"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.15.jsonl.gz",
+      "events": 51838,
+      "sha256": "3ab4287f03ff0d0ce50c18515c67a0ca2c3343fbc842647a8e9f138f5ba36c3a"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.16.jsonl.gz",
+      "events": 50503,
+      "sha256": "a21be6978b7f0a15cf3730b298b44c94a1a0bfdaf2c3d98aeb444d5a561f646a"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.17.jsonl.gz",
+      "events": 55541,
+      "sha256": "53392e5c8912c45608af7bd1f0839421e10e17b8c6b6d75bc6ea68405de7ec13"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.18.jsonl.gz",
+      "events": 52276,
+      "sha256": "b315509fd516d71bb8bdb5ed4e15fc2f0c3d28be141947f69393721e437c1507"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.19.jsonl.gz",
+      "events": 63304,
+      "sha256": "0c8c22ee5de7cbeacc4bd24b81e463d61eb9737e123932c9222e956112ce8d2e"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.20.jsonl.gz",
+      "events": 64894,
+      "sha256": "01f3addf39851827d810623cabc0e21d08df6705c0eaa6ce3d48aee20e5a783c"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.21.jsonl.gz",
+      "events": 53163,
+      "sha256": "15012191c8a9076b392ab85b5f409da055b37cbcd8b59d8c1f428c9698301549"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.22.jsonl.gz",
+      "events": 65947,
+      "sha256": "392cca83518306ddb3b6765149e94238a55aa5d000684348d31dabf17f9db47f"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.23.jsonl.gz",
+      "events": 63597,
+      "sha256": "891db726412429d186f2dbc7b1bb44248d787647918fccbf8eb887c8065489c1"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.24.jsonl.gz",
+      "events": 106798,
+      "sha256": "179fc398a5c958856e71b660b57cd9751eb8daff07fd9a98d0b404c09bfda89f"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.25.jsonl.gz",
+      "events": 41558,
+      "sha256": "7ec2058fbabd18714affea44fb8586c662cbe1e4cbe94bf462923b7cdc8bf523"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.26.jsonl.gz",
+      "events": 29661,
+      "sha256": "a930cf6bd8d496fed79eb72675c9fabbca5a8f641a2582068fe71439bd30c9eb"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.27.jsonl.gz",
+      "events": 35323,
+      "sha256": "24677aad74de8bcf3515702fd773e4aac39bfb62bc12bddbc78dc69fb5d9c690"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.28.jsonl.gz",
+      "events": 35099,
+      "sha256": "b0314300a136c6910715b5a2101e5ae539205a813e9def38474a69eb618f62e2"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.29.jsonl.gz",
+      "events": 50475,
+      "sha256": "a16fa4cbc06d0d94106c36ab66f7c31ee6abef2ae1d2ea7e19cf278a25c906fe"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.06.30.jsonl.gz",
+      "events": 52007,
+      "sha256": "44c3f81fb6c91390cb6cfb23bab6bc6c265c1b997f0569cb404c1035034012cd"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.01.jsonl.gz",
+      "events": 54818,
+      "sha256": "4d2cecd4ef26d3085830427feda79e37915ba415203609b65a31dc7f782f404d"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.02.jsonl.gz",
+      "events": 55147,
+      "sha256": "a8585686e81dcb71350b93a10d86934663e27a5098145e91aeaf8f6576582419"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.03.jsonl.gz",
+      "events": 58247,
+      "sha256": "2e10cf06f26fb751381233d4dc9644d0140f2f433dab57fde132f6dd889f9714"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.04.jsonl.gz",
+      "events": 57514,
+      "sha256": "fa4990c980ac60d0688a5db73ff158f1a6a9c38b71f2e03337dccdf190cbc871"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.05.jsonl.gz",
+      "events": 43408,
+      "sha256": "97b274e663f00fa1b67f20a5e349d674522aee04760264ad0a5cb65d79d1b843"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.06.jsonl.gz",
+      "events": 11699,
+      "sha256": "05a103a654cfc8ace5a7282d7cdfcdbeb764a12ed82ff4bca59e13dcc6e56dc7"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.07.jsonl.gz",
+      "events": 32730,
+      "sha256": "ee385acf97d321442227e0634c90de67d1106486f3e896a07bd146f3fc76f3a5"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.08.jsonl.gz",
+      "events": 94102,
+      "sha256": "0f7bdfc4d8a4df8d4bb25d983422955566de0e0f412604f1400fdae81bf1c0e7"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.09.jsonl.gz",
+      "events": 87458,
+      "sha256": "2694ba7ad97627edce2a9290dd397cbef9de6a9cb23d79a72aa0551fd65d5265"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.10.jsonl.gz",
+      "events": 41563,
+      "sha256": "7f033411dceefdb3fb93b5b7b227bf5c82a4990f8e8fdc83d79a20eab88edab6"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.11.jsonl.gz",
+      "events": 53910,
+      "sha256": "37c00d935225e21d00786866985935589e4422ced2f7c3be7bb223684a00715a"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.12.jsonl.gz",
+      "events": 41109,
+      "sha256": "ea11420b3750991487e554edf6d3da1a4bf9df0ced914c08fa3bf7390d4ab99e"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.13.jsonl.gz",
+      "events": 84273,
+      "sha256": "fc383ae966c56d651e2ca8b3fba5a65d9b0ae202c62c32c382be7f3875362cfa"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.14.jsonl.gz",
+      "events": 46866,
+      "sha256": "0e2e2207b07a7f01ac7e4d5ff8fe795bf814e644f1ffd5fb7d606c2dfd7c0be6"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.15.jsonl.gz",
+      "events": 33333,
+      "sha256": "fc8a36f424fdaba9d84ef28f0ffd9bc4052cedd232754ff414c159fc45377ae0"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.16.jsonl.gz",
+      "events": 63568,
+      "sha256": "c65aade97df75f7178b29f2f0923eb725990c37889310ab8d9834bbef9f2f1c4"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.17.jsonl.gz",
+      "events": 27742,
+      "sha256": "adff4274356b65839f72c3d4401f6acd0ed62febd43bb103537220133ca8796a"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.18.jsonl.gz",
+      "events": 30121,
+      "sha256": "899b4b8b1b4625839c61913d260d8b266fb1c423b26ca2c804a8cd68c4b08abc"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.19.jsonl.gz",
+      "events": 14137,
+      "sha256": "c1908b133a7f1e3fb0d4e61fc0a00b1c39cae89f3ce54a84612a92d224175076"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.20.jsonl.gz",
+      "events": 24864,
+      "sha256": "a0d087f30f3ee33f98ab2cfc697f1f5bc5b02c5878e9f6fcfa8eb14ae435492b"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.21.jsonl.gz",
+      "events": 53738,
+      "sha256": "1009f2ff112caf4a242eb67770519a8af80e3784134f4f771172c03023e282d3"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.22.jsonl.gz",
+      "events": 33501,
+      "sha256": "c0b83586ecd3539af5dbfe5fe4d57f0670a14b43ee9dffaccef70608d3b1d8e6"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.23.jsonl.gz",
+      "events": 17530,
+      "sha256": "fe77cebf05566524c2bb9a58106bed52043c0551f4ebe152594194ac4b81e275"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.24.jsonl.gz",
+      "events": 17769,
+      "sha256": "088b536b4b18099e30688d3f3860f3255e42c56bdb7c4087446c0a72441131ba"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.25.jsonl.gz",
+      "events": 22050,
+      "sha256": "d37805459c5b4a34a4c15e6e868c3efc4b0f78fc464a37db0f172e01487d4ce6"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.26.jsonl.gz",
+      "events": 49560,
+      "sha256": "f78b751494f968fa7e22da302410a4a89dc038436f9a7aa39fd7f2f72a22e10c"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.07.27.jsonl.gz",
+      "events": 13971,
+      "sha256": "a641e24c5ad372c805cac1deb8d0c85345d81aedcce5a339f7eac0c4900e6216"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.07.jsonl.gz",
+      "events": 28134,
+      "sha256": "8fddeab86885b9c2107d68e8703d1a8f55331c2657befdd657079b440d7749ed"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.08.jsonl.gz",
+      "events": 42206,
+      "sha256": "a686ebfe583ede330fa53f29dac948dd7a2333ff7b3b29348716a808d06853cf"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.09.jsonl.gz",
+      "events": 34493,
+      "sha256": "a1a32003f73b4763aeb4911f122ffc585d3d0eee75b6054501541d37baf2877b"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.10.jsonl.gz",
+      "events": 41850,
+      "sha256": "c51496c047a13c5d54f3116c1ed977cf6df1516673289d63f7680e0d78dee2e5"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.11.jsonl.gz",
+      "events": 34486,
+      "sha256": "bd297f8f8ecfb4cf684ab0e17fdcf7b433a934adf03e8ce917795884ebf4885f"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.12.jsonl.gz",
+      "events": 37036,
+      "sha256": "4bc4721e4aebe38b941df98e788ad822b0b55644b0891bd02f35858c03a251af"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.13.jsonl.gz",
+      "events": 39553,
+      "sha256": "9d2c47f4fb9ccab652ad49eec276e202133cd33ad8c50770085c2cf24d97fb14"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.14.jsonl.gz",
+      "events": 30831,
+      "sha256": "def1b05b6d0a31ad13d6adf759d63b56bcf6426bfafa3625e1fa18dc6f80b35e"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.15.jsonl.gz",
+      "events": 25454,
+      "sha256": "dced37321c65ed7a87f126069f79d7c7e25c38fdf625f333dea63d2b33f3a67d"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.16.jsonl.gz",
+      "events": 24217,
+      "sha256": "a5161508883725b071e41ee3853be6ee121d8b773a1844876df76795911e1b84"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.17.jsonl.gz",
+      "events": 26707,
+      "sha256": "104951ddf2ba0895766d7a85f4983fe73f533db86970b49cafd49755cc925535"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.18.jsonl.gz",
+      "events": 45227,
+      "sha256": "92d8d3b530d4bdf98ff1fa30d21fa4abf75ed5a92b6dbd65127bcb0eba9fd83e"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.19.jsonl.gz",
+      "events": 43074,
+      "sha256": "eb20fc5101f279a746157dcee8e28b09a7b4fd7fc02040b2fa2a8cc3a0811c7d"
+    },
+    {
+      "name": "wazuh-alerts-4.x-2026.08.20.jsonl.gz",
+      "events": 15206,
+      "sha256": "4c663047bc867c2a89489d5c1104eb82d95f900638c36c309d62b9d94ae05b7d"
+    }
+  ],
+  "load_seconds": 119.2
+}

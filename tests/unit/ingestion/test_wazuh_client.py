@@ -1,4 +1,4 @@
-"""Unit tests for WazuhIndexerClient (Sprint 5)."""
+"""Unit test WazuhIndexerClient."""
 from unittest.mock import MagicMock, patch
 import pytest
 import requests
@@ -7,7 +7,7 @@ from src.ingestion.wazuh_client import WazuhClientError, WazuhIndexerClient, Waz
 
 
 def test_wazuh_client_init_and_secure_tls_defaults():
-    """Client defaults to verify_tls=True and requires explicit url."""
+    """Client default ke verify_tls=True dan wajib diberi url eksplisit."""
     client = WazuhIndexerClient(
         base_url="https://172.16.83.180:9200",
         username="admin",
@@ -19,8 +19,28 @@ def test_wazuh_client_init_and_secure_tls_defaults():
     assert client.timeout == (5.0, 30.0)
 
 
+def test_tls_environment_uses_ca_and_rejects_invalid_boolean(monkeypatch, tmp_path):
+    ca = tmp_path / "campus-ca.pem"
+    ca.write_text("test certificate placeholder", encoding="utf-8")
+    monkeypatch.setenv("WAZUH_INDEXER_CA_PATH", str(ca))
+    monkeypatch.setenv("WAZUH_INDEXER_VERIFY_TLS", "true")
+    assert WazuhIndexerClient().verify_tls == str(ca)
+    monkeypatch.setenv("WAZUH_INDEXER_VERIFY_TLS", "typo")
+    with pytest.raises(ValueError, match="WAZUH_INDEXER_VERIFY_TLS"):
+        WazuhIndexerClient()
+
+
+def test_error_does_not_expose_indexer_response_body():
+    client = WazuhIndexerClient(base_url="https://wazuh-indexer:9200")
+    response = MagicMock(status_code=401, text="sensitive-response-marker")
+    with patch.object(client._session, "request", return_value=response):
+        with pytest.raises(WazuhAuthError) as error:
+            client.list_indices()
+    assert "sensitive-response-marker" not in str(error.value)
+
+
 def test_wazuh_client_401_403_fails_fast_without_retry():
-    """HTTP 401/403 status codes raise WazuhAuthError immediately without retrying."""
+    """Status HTTP 401/403 langsung melempar WazuhAuthError tanpa retry."""
     client = WazuhIndexerClient(base_url="https://wazuh-indexer:9200", username="user", password="bad")
 
     mock_resp = MagicMock()
@@ -31,19 +51,19 @@ def test_wazuh_client_401_403_fails_fast_without_retry():
         with pytest.raises(WazuhAuthError, match="Authentication failed"):
             client.create_point_in_time("wazuh-alerts-4.x-2026.04.02")
 
-        assert mock_req.call_count == 1  # No retry on 401
+        assert mock_req.call_count == 1  # tidak ada retry saat 401
 
 
 def test_wazuh_client_pit_creation_and_close():
-    """Client creates Point-In-Time and closes it properly."""
+    """Client membuat Point-In-Time dan menutupnya dengan benar."""
     client = WazuhIndexerClient(base_url="https://wazuh-indexer:9200")
 
-    # Mock create PIT response
+    # Mock response pembuatan PIT.
     mock_pit_resp = MagicMock()
     mock_pit_resp.status_code = 200
     mock_pit_resp.json.return_value = {"pit_id": "pit_xyz123", "_shards": {"total": 5, "successful": 5, "failed": 0}}
 
-    # Mock close PIT response
+    # Mock response penutupan PIT.
     mock_close_resp = MagicMock()
     mock_close_resp.status_code = 200
     mock_close_resp.json.return_value = {"succeeded": True, "num_freed": 1}
@@ -57,7 +77,7 @@ def test_wazuh_client_pit_creation_and_close():
 
 
 def test_wazuh_client_partial_pit_rejected():
-    """If PIT response contains failed shards, client raises WazuhClientError."""
+    """Bila response PIT berisi shard yang gagal, client melempar WazuhClientError."""
     client = WazuhIndexerClient(base_url="https://wazuh-indexer:9200")
 
     mock_resp = MagicMock()
@@ -103,3 +123,34 @@ def test_wazuh_client_retry_exhausted():
             client.create_point_in_time("test")
 
         assert mock_sleep.call_count == 2
+
+
+def test_network_failure_includes_host_and_cause():
+    client = WazuhIndexerClient(base_url="https://wazuh-indexer:9200")
+    with patch.object(
+        client._session, "request", side_effect=requests.exceptions.ConnectionError("refused")
+    ):
+        with pytest.raises(WazuhClientError) as error:
+            client.list_indices()
+    assert "https://wazuh-indexer:9200" in str(error.value)
+    assert error.value.__cause__ is not None
+    assert "sensitive" not in str(error.value).lower()
+
+
+def test_http_error_includes_host_and_cause_without_body():
+    client = WazuhIndexerClient(base_url="https://wazuh-indexer:9200")
+    mock_resp = MagicMock(status_code=500, text="secret-body-marker")
+    mock_resp.raise_for_status.side_effect = requests.exceptions.HTTPError("500 Server Error")
+    with patch.object(client._session, "request", return_value=mock_resp):
+        with pytest.raises(WazuhClientError) as error:
+            client.list_indices()
+    assert "https://wazuh-indexer:9200" in str(error.value)
+    assert "secret-body-marker" not in str(error.value)
+    assert error.value.__cause__ is not None
+
+
+def test_invalid_ca_path_raises_clear_error(monkeypatch, tmp_path):
+    monkeypatch.setenv("WAZUH_INDEXER_CA_PATH", str(tmp_path / "missing-ca.pem"))
+    monkeypatch.setenv("WAZUH_INDEXER_VERIFY_TLS", "true")
+    with pytest.raises(FileNotFoundError, match="WAZUH_INDEXER_CA_PATH"):
+        WazuhIndexerClient()

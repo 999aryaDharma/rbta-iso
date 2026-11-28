@@ -1,0 +1,422 @@
+{
+ "L2_01_agen_test": {
+  "sumber": [
+   "hasil-run-20261001/meta_alerts_scored.csv"
+  ],
+  "angka_kunci": {
+   "soc-1": {
+    "alert": 4203,
+    "meta": 2449,
+    "arr": 41.73
+   },
+   "proxy-manager": {
+    "alert": 7192,
+    "meta": 293,
+    "arr": 95.93
+   },
+   "DVWA": {
+    "alert": 10164,
+    "meta": 1118,
+    "arr": 89.0
+   },
+   "dfir-iris": {
+    "alert": 12016,
+    "meta": 2840,
+    "arr": 76.36
+   },
+   "pusatkarir": {
+    "alert": 15749,
+    "meta": 2706,
+    "arr": 82.82
+   },
+   "e-kuesioner": {
+    "alert": 16342,
+    "meta": 535,
+    "arr": 96.73
+   },
+   "siput": {
+    "alert": 44703,
+    "meta": 2105,
+    "arr": 95.29
+   },
+   "sads": {
+    "alert": 175787,
+    "meta": 3957,
+    "arr": 97.75
+   }
+  }
+ },
+ "L2_02_rulegroup_test": {
+  "sumber": [
+   "hasil-run-20261001/meta_alerts_scored.csv"
+  ],
+  "angka_kunci": {
+   "virus": {
+    "alert": 2900,
+    "meta": 2900,
+    "arr": 0.0
+   },
+   "local": {
+    "alert": 2893,
+    "meta": 2875,
+    "arr": 0.62
+   },
+   "audit": {
+    "alert": 5812,
+    "meta": 2888,
+    "arr": 50.31
+   },
+   "pam": {
+    "alert": 1039,
+    "meta": 429,
+    "arr": 58.71
+   },
+   "syscheck": {
+    "alert": 10101,
+    "meta": 2393,
+    "arr": 76.31
+   },
+   "attack": {
+    "alert": 3163,
+    "meta": 550,
+    "arr": 82.61
+   },
+   "syslog": {
+    "alert": 2223,
+    "meta": 287,
+    "arr": 87.09
+   },
+   "docker": {
+    "alert": 1872,
+    "meta": 129,
+    "arr": 93.11
+   },
+   "rootcheck": {
+    "alert": 29132,
+    "meta": 639,
+    "arr": 97.81
+   },
+   "web": {
+    "alert": 198428,
+    "meta": 1946,
+    "arr": 99.02
+   },
+   "vulnerability-detector": {
+    "alert": 15315,
+    "meta": 41,
+    "arr": 99.73
+   },
+   "wazuh": {
+    "alert": 12019,
+    "meta": 14,
+    "arr": 99.88
+   }
+  }
+ },
+ "L2_03_ukuran_meta": {
+  "sumber": [
+   "hasil-run-20261001/meta_alerts_scored.csv",
+   "hasil-run-20261001/new_meta_alerts_scored.csv"
+  ],
+  "angka_kunci": {
+   "Partisi test": {
+    "n_meta": 16003,
+    "tunggal_pct": 51.73,
+    "median": 1.0,
+    "maks": 85893
+   },
+   "Dataset validasi": {
+    "n_meta": 22577,
+    "tunggal_pct": 31.91,
+    "median": 6.0,
+    "maks": 21949
+   }
+  }
+ },
+ "L2_04_fitur_keputusan_test": {
+  "sumber": [
+   "hasil-run-20261001/meta_alerts_scored.csv"
+  ],
+  "angka_kunci": {
+   "median_per_kelompok": {
+    "max_severity": {
+     "NOISE": 3.0,
+     "NOISE_HIGH": 12.0,
+     "SUSPICIOUS": 4.0,
+     "CRITICAL": 12.0
+    },
+    "mitre_tactic_count": {
+     "NOISE": 0.0,
+     "NOISE_HIGH": 2.0,
+     "SUSPICIOUS": 5.0,
+     "CRITICAL": 4.0
+    },
+    "critical_mitre_tactic_present": {
+     "NOISE": 0.0,
+     "NOISE_HIGH": 0.0,
+     "SUSPICIOUS": 1.0,
+     "CRITICAL": 1.0
+    },
+    "alert_count_log": {
+     "NOISE": 0.6931,
+     "NOISE_HIGH": 1.3863,
+     "SUSPICIOUS": 1.3863,
+     "CRITICAL": 1.6094
+    },
+    "rule_diversity_shannon": {
+     "NOISE": 0.0,
+     "NOISE_HIGH": 0.0,
+     "SUSPICIOUS": 1.0,
+     "CRITICAL": 0.865
+    },
+    "severity_dispersion": {
+     "NOISE": 0.0,
+     "NOISE_HIGH": 0.0,
+     "SUSPICIOUS": 0.4714,
+     "CRITICAL": 2.5
+    },
+    "agent_criticality": {
+     "NOISE": 3.0,
+     "NOISE_HIGH": 3.0,
+     "SUSPICIOUS": 1.0,
+     "CRITICAL": 2.0
+    }
+   },
+   "n": {
+    "NOISE": 12352,
+    "NOISE_HIGH": 3629,
+    "SUSPICIOUS": 1,
+    "CRITICAL": 21
+   }
+  }
+ },
+ "L2_05_skor_agen_test": {
+  "sumber": [
+   "hasil-run-20261001/meta_alerts_scored.csv"
+  ],
+  "angka_kunci": {
+   "theta": 0.8725,
+   "per_agen": {
+    "siput": {
+     "n": 2105,
+     "median": 0.0538,
+     "eskalasi": 0
+    },
+    "sads": {
+     "n": 3957,
+     "median": 0.0756,
+     "eskalasi": 1
+    },
+    "proxy-manager": {
+     "n": 293,
+     "median": 0.1697,
+     "eskalasi": 0
+    },
+    "e-kuesioner": {
+     "n": 535,
+     "median": 0.2864,
+     "eskalasi": 11
+    },
+    "dfir-iris": {
+     "n": 2840,
+     "median": 0.3576,
+     "eskalasi": 2
+    },
+    "soc-1": {
+     "n": 2449,
+     "median": 0.3812,
+     "eskalasi": 2
+    },
+    "DVWA": {
+     "n": 1118,
+     "median": 0.4233,
+     "eskalasi": 5
+    },
+    "pusatkarir": {
+     "n": 2706,
+     "median": 0.5128,
+     "eskalasi": 1
+    }
+   }
+  }
+ },
+ "L2_06_harian_aksi_test": {
+  "sumber": [
+   "hasil-run-20261001/meta_alerts_scored.csv"
+  ],
+  "angka_kunci": {
+   "hari": 61,
+   "rata_suppress": 202.5,
+   "rata_digest": 59.5,
+   "total_escalate": 22,
+   "hari_dengan_escalate": 12
+  }
+ },
+ "L2_07_drift_fitur": {
+  "sumber": [
+   "hasil-run-20261001/meta_alerts_scored.csv",
+   "hasil-run-20261001/new_meta_alerts_scored.csv",
+   "hasil-run-20261001/new_validation_summary.json (feature_drift)"
+  ],
+  "angka_kunci": {
+   "ks_stat": {
+    "max_severity": 0.128,
+    "mitre_tactic_count": 0.142,
+    "critical_mitre_tactic_present": 0.048,
+    "alert_count_log": 0.38,
+    "rule_diversity_shannon": 0.184,
+    "severity_dispersion": 0.181,
+    "agent_criticality": 0.244
+   }
+  }
+ },
+ "L2_08_agen_validasi": {
+  "sumber": [
+   "hasil-run-20261001/new_meta_alerts_scored.csv"
+  ],
+  "angka_kunci": {
+   "test-n8n": {
+    "alert": 348,
+    "eskalasi": 4,
+    "digest": 1
+   },
+   "proxy-manager": {
+    "alert": 574,
+    "eskalasi": 0,
+    "digest": 19
+   },
+   "wazuh-soc": {
+    "alert": 3011,
+    "eskalasi": 23,
+    "digest": 73
+   },
+   "agent-test": {
+    "alert": 5050,
+    "eskalasi": 9,
+    "digest": 173
+   },
+   "siput": {
+    "alert": 55517,
+    "eskalasi": 16,
+    "digest": 512
+   },
+   "e-kuesioner": {
+    "alert": 76748,
+    "eskalasi": 32,
+    "digest": 637
+   },
+   "elsa": {
+    "alert": 892213,
+    "eskalasi": 2175,
+    "digest": 1141
+   },
+   "sads": {
+    "alert": 932781,
+    "eskalasi": 7,
+    "digest": 1890
+   },
+   "pusatkarir": {
+    "alert": 933784,
+    "eskalasi": 270,
+    "digest": 1059
+   }
+  }
+ },
+ "L2_09_keputusan_k1k2": {
+  "sumber": [
+   "hasil-komparasi-20261029/instiki_results.json"
+  ],
+  "angka_kunci": {
+   "K1_test": {
+    "NOISE": 12352,
+    "NOISE_HIGH": 3629,
+    "SUSPICIOUS": 1,
+    "CRITICAL": 21
+   },
+   "K2_test": {
+    "NOISE": 14573,
+    "NOISE_HIGH": 5925,
+    "SUSPICIOUS": 4,
+    "CRITICAL": 17
+   },
+   "K1_new": {
+    "NOISE": 14536,
+    "NOISE_HIGH": 5505,
+    "SUSPICIOUS": 7,
+    "CRITICAL": 2529
+   },
+   "K2_new": {
+    "NOISE": 31038,
+    "NOISE_HIGH": 18250,
+    "SUSPICIOUS": 27,
+    "CRITICAL": 6101
+   }
+  }
+ },
+ "L2_10_ait_skor_fase": {
+  "sumber": [
+   "hasil-komparasi-20261029/diag_ait_phases.csv"
+  ],
+  "angka_kunci": {
+   "fase": 68,
+   "terdeteksi": 37,
+   "per_skenario": {
+    "fox": 5,
+    "harrison": 6,
+    "russellmitchell": 4,
+    "santos": 8,
+    "shaw": 0,
+    "wardbeck": 4,
+    "wheeler": 5,
+    "wilson": 5
+   }
+  }
+ },
+ "L2_11_ait_eskalasi_hari": {
+  "sumber": [
+   "hasil-komparasi-20261029/ait_eval.json"
+  ],
+  "angka_kunci": {
+   "fox": {
+    "K1": 21.4,
+    "K2": 6.88,
+    "hari_uji": 2.617
+   },
+   "harrison": {
+    "K1": 25.86,
+    "K2": 25.86,
+    "hari_uji": 0.696
+   },
+   "russellmitchell": {
+    "K1": 9.49,
+    "K2": 18.98,
+    "hari_uji": 0.843
+   },
+   "santos": {
+    "K1": 25.61,
+    "K2": 27.44,
+    "hari_uji": 1.64
+   },
+   "shaw": {
+    "K1": 0.95,
+    "K2": 22.42,
+    "hari_uji": 2.096
+   },
+   "wardbeck": {
+    "K1": 3.29,
+    "K2": 30.97,
+    "hari_uji": 3.035
+   },
+   "wheeler": {
+    "K1": 10.27,
+    "K2": 68.49,
+    "hari_uji": 1.752
+   },
+   "wilson": {
+    "K1": 5.51,
+    "K2": 11.8,
+    "hari_uji": 2.542
+   }
+  }
+ }
+}

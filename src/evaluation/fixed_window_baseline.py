@@ -1,4 +1,4 @@
-"""Fixed tumbling time-window baseline implementation (time-only, non-contextual)."""
+"""Baseline fixed tumbling time-window (hanya waktu, tanpa konteks)."""
 
 from collections import Counter
 from dataclasses import dataclass
@@ -12,7 +12,7 @@ from src.evaluation.metrics import compute_arr
 
 @dataclass(frozen=True)
 class FixedWindowResult:
-    """Evaluation result for Fixed Tumbling Window Baseline."""
+    """Hasil evaluasi baseline Fixed Tumbling Window."""
 
     n_raw: int
     n_meta: int
@@ -24,20 +24,30 @@ def run_fixed_window_baseline(
     alerts: Iterable[CanonicalRawAlert],
     window_duration: timedelta = timedelta(minutes=15),
 ) -> FixedWindowResult:
-    """Partition incoming raw alerts strictly by tumbling calendar time windows.
+    """Partisi raw alert murni berdasarkan window waktu kalender (tumbling).
 
     Parameters
     ----------
     alerts : Iterable[CanonicalRawAlert]
-        Incoming sequence of canonical raw alerts.
+        Urutan raw alert kanonis yang masuk.
     window_duration : timedelta
-        Fixed time window slicing duration (default 15 minutes).
+        Durasi window tetap (default 15 menit).
 
     Returns
     -------
     FixedWindowResult
-        Aggregated results and computed ARR for fixed-window baseline.
+        Hasil agregasi dan ARR baseline fixed-window.
     """
+    return _run_tumbling_window_baseline(alerts, window_duration, contextual=False)
+
+
+def _run_tumbling_window_baseline(
+    alerts: Iterable[CanonicalRawAlert],
+    window_duration: timedelta,
+    *,
+    contextual: bool,
+) -> FixedWindowResult:
+    """Agregator window kalender yang dipakai bersama oleh dua baseline ablation."""
     sorted_alerts = sorted(list(alerts), key=lambda a: a.timestamp)
     n_raw = len(sorted_alerts)
 
@@ -45,19 +55,23 @@ def run_fixed_window_baseline(
         return FixedWindowResult(n_raw=0, n_meta=0, arr=0.0, meta_alerts=[])
 
     window_sec = window_duration.total_seconds()
-    windows: Dict[int, List[CanonicalRawAlert]] = {}
+    windows: Dict[Tuple[int, str, str], List[CanonicalRawAlert]] = {}
 
     for a in sorted_alerts:
         bucket_idx = int(a.timestamp.timestamp() // window_sec)
-        if bucket_idx not in windows:
-            windows[bucket_idx] = []
-        windows[bucket_idx].append(a)
+        bucket_key = (
+            bucket_idx,
+            a.agent_id if contextual else "*",
+            a.rule_group_primary if contextual else "*",
+        )
+        windows.setdefault(bucket_key, []).append(a)
 
     meta_alerts: List[MetaAlert] = []
     meta_id = 1
 
-    for bucket_idx in sorted(windows.keys()):
-        b_alerts = windows[bucket_idx]
+    for bucket_key in sorted(windows.keys()):
+        bucket_idx = bucket_key[0]
+        b_alerts = windows[bucket_key]
         start_t = b_alerts[0].timestamp
         end_t = b_alerts[-1].timestamp
         count = len(b_alerts)
@@ -66,7 +80,7 @@ def run_fixed_window_baseline(
         rule_counts = Counter(a.rule_id for a in b_alerts)
         sev_counts = Counter(a.rule_level for a in b_alerts)
 
-        # Baseline combines across agents/groups
+        # Baseline ini menggabungkan lintas agent/group.
         first_a = b_alerts[0]
         agent_id = "baseline_mixed" if len(set(a.agent_id for a in b_alerts)) > 1 else first_a.agent_id
         agent_name = "baseline_mixed" if len(set(a.agent_name for a in b_alerts)) > 1 else first_a.agent_name
@@ -96,7 +110,10 @@ def run_fixed_window_baseline(
             critical_mitre_present=crit_mitre,
             agent_criticality=agent_crit,
             wazuh_alert_ids=tuple(a.wazuh_alert_id for a in b_alerts),
-            metadata={"baseline_window_idx": bucket_idx},
+            metadata={
+                "baseline_window_idx": bucket_idx,
+                "baseline_variant": "contextual_fixed" if contextual else "time_only_fixed",
+            },
         )
         meta_alerts.append(meta)
         meta_id += 1

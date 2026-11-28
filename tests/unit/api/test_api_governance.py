@@ -1,11 +1,11 @@
-"""Governance tests for API package (Sprint 9)."""
+"""Test batas tanggung jawab paket API."""
 from pathlib import Path
 
 API_SRC = Path(__file__).resolve().parent.parent.parent.parent / "src" / "api"
 
 
 def test_no_research_logic_in_api_adapters():
-    """Verify that Shuffle adapter and Telegram formatter contain zero algorithmic/model logic."""
+    """Adapter Shuffle dan formatter Telegram tidak boleh berisi logika algoritma/model."""
     forbidden = [
         "IsolationForest",
         "RobustScaler",
@@ -20,3 +20,10 @@ def test_no_research_logic_in_api_adapters():
             content = file_path.read_text(encoding="utf-8")
             for f in forbidden:
                 assert f not in content, f"Forbidden logic symbol '{f}' found in {filename}"
+
+
+def test_authentication_uses_constant_time_secret_comparison():
+    auth_source = (API_SRC / "auth.py").read_text(encoding="utf-8")
+    app_source = (API_SRC / "app.py").read_text(encoding="utf-8")
+    assert "compare_digest" in auth_source
+    assert "compare_digest" in app_source

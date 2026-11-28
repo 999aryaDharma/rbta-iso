@@ -8,7 +8,7 @@ from src.runtime.service import LiveRBTAService
 
 
 def derive_system_status(service: Optional[LiveRBTAService]) -> Tuple[str, List[str]]:
-    """Derive operational system status and diagnostics based on runtime truth."""
+    """Turunkan status sistem operasional dan diagnostik dari kondisi runtime yang sebenarnya."""
     if service is None:
         return "DEGRADED", ["Live service instance is uninitialized"]
 
@@ -42,25 +42,60 @@ def derive_system_status(service: Optional[LiveRBTAService]) -> Tuple[str, List[
     return "READY", []
 
 
+def _in_scope(m: Any, agent_id: Optional[str], rule_group_primary: Optional[str],
+              start: Optional[datetime], end: Optional[datetime]) -> bool:
+    """Filter lingkup untuk MetaAlert di memori (ekor yang belum masuk SQLite)."""
+    if agent_id and m.agent_id != agent_id:
+        return False
+    if rule_group_primary and m.rule_group_primary != rule_group_primary:
+        return False
+    if start and not (m.end_time and m.end_time >= start):
+        return False
+    return not (end and not (m.end_time and m.end_time <= end))
+
+
+def get_dashboard_filter_options(service: LiveRBTAService) -> Dict[str, Any]:
+    """Pilihan filter dashboard: agen dan rule group yang pernah menjadi MetaAlert final."""
+    opts = service.state_manager.finalized_filter_options()
+    agents = {a["agent_id"]: a for a in opts["agents"]}
+    groups = set(opts["rule_groups"])
+    for m in service.unpersisted_history():
+        agents.setdefault(m.agent_id, {"agent_id": m.agent_id, "agent_name": m.agent_name})
+        groups.add(m.rule_group_primary)
+    return {"agents": sorted(agents.values(), key=lambda a: a["agent_id"]), "rule_groups": sorted(groups)}
+
+
 def get_dashboard_summary(
     service: LiveRBTAService,
     evidence_store: RawAlertEvidenceStore,
+    agent_id: Optional[str] = None,
+    rule_group_primary: Optional[str] = None,
+    start: Optional[datetime] = None,
+    end: Optional[datetime] = None,
 ) -> Dict[str, Any]:
-    """Build pure read-only dashboard summary KPIs using canonical research metrics."""
-    raw_count = evidence_store.count()
-    history = list(service.finalized_history)
-    meta_count = len(history)
+    """Susun KPI ringkasan dashboard (murni read-only) memakai metrik penelitian kanonis."""
+    scope = dict(agent_id=agent_id, rule_group_primary=rule_group_primary, start=start, end=end)
+    raw_count = evidence_store.count_scoped(agent_id, rule_group_primary, start, end)
+    # SQLite = sumber kebenaran; finalized_history di memori hanya cache 1000 terakhir.
+    # Ekor yang belum di-checkpoint belum ada di SQLite, jadi ditambahkan dari memori.
+    totals = service.state_manager.summarize_finalized(**scope)
+    tail = [m for m in service.unpersisted_history() if _in_scope(m, **scope)]
+    meta_count = totals["meta_count"] + len(tail)
 
     arr_val = compute_arr(raw_count, meta_count) if raw_count > 0 and meta_count <= raw_count else None
-    arr_percent = round(arr_val * 100.0, 2) if arr_val is not None else None
+    arr_percent = round(arr_val, 2) if arr_val is not None else None
 
-    escalate_count = sum(1 for m in history if m.action == "ESCALATE")
-    digest_count = sum(1 for m in history if m.action == "DAILY_DIGEST")
-    suppress_count = sum(1 for m in history if m.action == "SUPPRESS")
-    critical_count = sum(1 for m in history if m.decision == "CRITICAL")
-    anomalies_count = sum(1 for m in history if m.anomaly_score >= m.threshold_used)
+    escalate_count = totals["escalate"] + sum(1 for m in tail if m.action == "ESCALATE")
+    digest_count = totals["digest"] + sum(1 for m in tail if m.action == "DAILY_DIGEST")
+    suppress_count = totals["suppress"] + sum(1 for m in tail if m.action == "SUPPRESS")
+    critical_count = totals["critical"] + sum(1 for m in tail if m.decision == "CRITICAL")
+    anomalies_count = totals["anomalies"] + sum(1 for m in tail if m.anomaly_score >= m.threshold_used)
 
-    active_buckets = service.engine.snapshot_buckets()
+    active_buckets = [
+        b for b in service.engine.snapshot_buckets()
+        if (not agent_id or b.get("agent_id") == agent_id)
+        and (not rule_group_primary or b.get("rule_group_primary") == rule_group_primary)
+    ]
     status, _ = derive_system_status(service)
 
     return {
@@ -78,30 +113,108 @@ def get_dashboard_summary(
     }
 
 
-def get_dashboard_agents(service: LiveRBTAService) -> List[Dict[str, Any]]:
-    """Build pure snapshot of all per-agent temporal states."""
-    return service.engine.snapshot_agents()
+def get_dashboard_agents(
+    service: LiveRBTAService,
+    evidence_store: Optional[RawAlertEvidenceStore] = None,
+) -> List[Dict[str, Any]]:
+    """Susun snapshot state temporal dengan nama kanonis untuk run lama."""
+    agents = service.engine.snapshot_agents()
+    if evidence_store is None:
+        return agents
+
+    names_by_id = evidence_store.latest_agent_names()
+    return [
+        {**agent, "agent_name": names_by_id.get(agent["agent_id"], agent["agent_name"])}
+        if not agent.get("agent_name") or agent["agent_name"].casefold() == "unknown"
+        else agent
+        for agent in agents
+    ]
 
 
 def get_dashboard_buckets(service: LiveRBTAService) -> List[Dict[str, Any]]:
-    """Build pure snapshot of currently open RBTA buckets."""
+    """Susun snapshot bucket RBTA yang saat ini masih terbuka."""
     return service.engine.snapshot_buckets()
+
+
+class BucketNotActiveError(LookupError):
+    """Dilempar bila tidak ada bucket terbuka untuk kunci yang diminta."""
+
+    def __init__(self, agent_id: str, rule_group_primary: str, finalized_meta_id: Optional[int] = None) -> None:
+        self.agent_id = agent_id
+        self.rule_group_primary = rule_group_primary
+        self.finalized_meta_id = finalized_meta_id
+        hint = (
+            f" sudah final sebagai MetaAlert #{finalized_meta_id}; buka halaman detailnya"
+            if finalized_meta_id is not None
+            else " (sudah final atau belum pernah ada)"
+        )
+        super().__init__(
+            f"Bucket {agent_id} / {rule_group_primary} tidak aktif{hint}"
+        )
+
+
+def get_dashboard_bucket_raw_alerts(
+    service: LiveRBTAService,
+    evidence_store: RawAlertEvidenceStore,
+    agent_id: str,
+    rule_group_primary: str,
+    page: int = 1,
+    page_size: int = 20,
+) -> Dict[str, Any]:
+    """Ambil raw alert anggota satu bucket TERBUKA, dengan paginasi dan penyamaran.
+
+    Memakai envelope resolusi yang sama dengan endpoint raw-alerts MetaAlert final, sehingga
+    dashboard cukup memakai satu kontrak tabel. ``meta_id`` yang dicadangkan hanya ditampilkan;
+    bucket-nya belum final.
+    """
+    members = service.engine.active_bucket_members(agent_id, rule_group_primary)
+    if members is None:
+        finalized_meta_id: Optional[int] = next(
+            (m.meta_id for m in reversed(service.unpersisted_history())
+             if m.agent_id == agent_id and m.rule_group_primary == rule_group_primary),
+            None,
+        )
+        if finalized_meta_id is None:
+            finalized_meta_id = service.state_manager.latest_finalized_meta_id(agent_id, rule_group_primary)
+        raise BucketNotActiveError(agent_id, rule_group_primary, finalized_meta_id)
+    reserved_meta_id, alert_ids = members
+    resolved = evidence_store.get_meta_alert_raw_alerts(
+        list(alert_ids), meta_id=None, page=page, page_size=page_size
+    )
+    return {
+        "agent_id": agent_id,
+        "rule_group_primary": rule_group_primary,
+        "meta_id_reserved": reserved_meta_id,
+        "finalized": False,
+        **resolved,
+    }
 
 
 def get_dashboard_timeseries(
     service: LiveRBTAService,
     evidence_store: RawAlertEvidenceStore,
     window_hours: int = 24,
+    start: Optional[datetime] = None,
+    end: Optional[datetime] = None,
+    agent_id: Optional[str] = None,
+    rule_group_primary: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
-    """Build time series aggregation of raw incoming alerts vs finalized MetaAlerts.
+    """Susun deret waktu raw alert yang masuk vs MetaAlert yang sudah final.
 
-    Raw alert counts are derived strictly from raw evidence persistence (including active buckets).
-    MetaAlert counts are derived from finalized MetaAlert end_time.
+    Jumlah raw alert diambil murni dari persistensi raw evidence (termasuk bucket aktif).
+    Jumlah MetaAlert diambil dari end_time MetaAlert final.
     """
-    now = datetime.now(timezone.utc)
-    start_time = now - timedelta(hours=window_hours)
+    if start is not None and end is not None:
+        # Rentang kustom (inklusif); bin per jam UTC, dibatasi 31 hari oleh endpoint.
+        start_time = start.astimezone(timezone.utc) if start.tzinfo else start.replace(tzinfo=timezone.utc)
+        now = end.astimezone(timezone.utc) if end.tzinfo else end.replace(tzinfo=timezone.utc)
+        start_time = start_time.replace(minute=0, second=0, microsecond=0)
+        window_hours = max(1, int((now - start_time).total_seconds() // 3600) + 1)
+    else:
+        now = datetime.now(timezone.utc)
+        start_time = now - timedelta(hours=window_hours)
 
-    # 1. Initialize hourly bins
+    # Siapkan bin per jam.
     bins: Dict[str, Dict[str, Any]] = {}
     for h in range(window_hours):
         bin_dt = start_time + timedelta(hours=h)
@@ -112,24 +225,27 @@ def get_dashboard_timeseries(
             "meta_alerts": 0,
         }
 
-    # 2. Populate raw alerts directly from raw evidence store
-    raw_hourly = evidence_store.count_by_hour(start_time, now)
+    # Isi raw alert langsung dari raw evidence store.
+    raw_hourly = evidence_store.count_by_hour(start_time, now, agent_id, rule_group_primary)
     for k, v in raw_hourly.items():
         if k in bins:
             bins[k]["raw_alerts"] = v
 
-    # 3. Populate finalized MetaAlerts
-    for m in service.finalized_history:
-        if m.end_time and m.end_time >= start_time:
-            bin_key = m.end_time.strftime("%Y-%m-%d %H:00")
-            if bin_key in bins:
-                bins[bin_key]["meta_alerts"] += 1
+    # Isi MetaAlert final: SQLite + ekor yang belum di-checkpoint.
+    meta_hourly = service.state_manager.count_finalized_by_hour(agent_id=agent_id, rule_group_primary=rule_group_primary)
+    for m in service.unpersisted_history():
+        if m.end_time and start_time <= m.end_time <= now and _in_scope(m, agent_id, rule_group_primary, None, None):
+            k = m.end_time.strftime("%Y-%m-%d %H:00")
+            meta_hourly[k] = meta_hourly.get(k, 0) + 1
+    for k, v in meta_hourly.items():
+        if k in bins:
+            bins[k]["meta_alerts"] = v
 
     return list(bins.values())
 
 
 def get_dashboard_system(service: LiveRBTAService) -> Dict[str, Any]:
-    """Build system metadata and model configuration DTO from authoritative pipeline artifacts."""
+    """Susun DTO metadata sistem dan konfigurasi model dari artefak pipeline."""
     pipeline = getattr(service, "scoring_pipeline", None)
 
     metadata = pipeline.metadata if pipeline and isinstance(pipeline.metadata, dict) else {}
@@ -171,7 +287,7 @@ def get_dashboard_system(service: LiveRBTAService) -> Dict[str, Any]:
 
 
 def get_dashboard_integrations(service: Optional[LiveRBTAService] = None) -> Dict[str, Any]:
-    """Return backend-truth integration statuses based on runtime state."""
+    """Kembalikan status integrasi sesuai kondisi runtime backend."""
     source_mode = getattr(service, "source_mode", "DEFERRED") if service else "DEFERRED"
 
     if source_mode == "DEFERRED":

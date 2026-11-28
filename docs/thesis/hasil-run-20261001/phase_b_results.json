@@ -1,0 +1,14 @@
+{
+  "evaluation_population": "test_without_refit",
+  "is_calculable": true,
+  "uncalculable_reason": null,
+  "observed_silhouette": 0.49734682425225124,
+  "null_distribution_mean": -0.009610067946657025,
+  "null_distribution_std": 0.06596724814668925,
+  "null_distribution_min": -0.16222160472262015,
+  "null_distribution_max": 0.16531546616508205,
+  "observed_percentile": 100.0,
+  "z_score": 7.68497862866137,
+  "empirical_p_value": 0.009900990099009901,
+  "n_permutations": 100
+}

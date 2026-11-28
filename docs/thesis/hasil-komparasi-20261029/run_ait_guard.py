@@ -5,12 +5,12 @@ import sys, json, pickle, time
 from collections import defaultdict
 from types import SimpleNamespace as NS
 import numpy as np, pandas as pd
-sys.path.insert(0, "/home/claude/work/cmp")
+sys.path.insert(0, "work/cmp")
 from core import *
 from common import F as FIELDS
 from src.contracts.raw_alert import CanonicalRawAlert
 
-LAB = pd.read_csv("/mnt/user-data/uploads/rbta + iso/.test-tmp/claude/labels.csv")
+LAB = pd.read_csv("data/labels.csv")
 SCEN = ["fox", "harrison", "russellmitchell", "santos", "shaw", "wardbeck", "wheeler", "wilson"]
 COMB = {"K1": COMBOS["K1"], "R2": COMBOS["R2"], "K2": COMBOS["K2"]}
 from src.config.domain import CRITICAL_MITRE_TACTICS

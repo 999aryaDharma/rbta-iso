@@ -7,7 +7,7 @@ from core import *
 from common import load
 from src.contracts.raw_alert import CanonicalRawAlert
 
-R, C, T = (load(f"/home/claude/work/exp/{k}.pkl") for k in ("ref", "cal", "test"))
+R, C, T = (load(f"work/exp/{k}.pkl") for k in ("ref", "cal", "test"))
 mitre = pickle.load(open("mitre_id.pkl", "rb"))
 tmpl = {}
 for a in R + C + T:

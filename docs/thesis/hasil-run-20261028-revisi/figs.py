@@ -3,7 +3,7 @@ matplotlib.use("Agg"); import matplotlib.pyplot as plt
 BLUE, ORANGE, AQUA, INK, MUTED = "#2a78d6", "#eb6834", "#1baf7a", "#0b0b0b", "#52514e"
 PURPLE="#7a5bd6"
 plt.rcParams.update({"font.family": "DejaVu Serif", "font.size": 10, "axes.edgecolor": MUTED,"axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED,"axes.spines.top": False, "axes.spines.right": False, "axes.grid": True,"grid.color": "#e6e5e0", "grid.linewidth": 0.6, "figure.dpi": 150,"savefig.bbox": "tight", "legend.frameon": False})
-F="/home/claude/work/fig/"
+F="work/fig/"
 # ablation 4 bars
 labels=["Fixed window\n(waktu saja)","Kontekstual-\ntetap","Session\nstatis","RBTA\n(adaptif)"]; v=[97.20,92.83,94.25,94.41]
 fig,ax=plt.subplots(figsize=(5.6,3.0)); b=ax.bar(labels,v,color=[AQUA,ORANGE,PURPLE,BLUE],width=0.55)
@@ -12,7 +12,7 @@ ax.set_ylim(85,100); ax.set_ylabel("ARR (%)"); ax.tick_params(axis="x",labelsize
 # seed stability
 V=pickle.load(open("votes100.pkl","rb")); VT=V["VT"]; cnt=VT.sum(1)
 D=pickle.load(open("feat_dfs.pkl","rb")); ids=D["test"].meta_id.values
-s=pd.read_csv("/home/claude/work/thesis_run/hasil-run-20261001/meta_alerts_scored.csv").sort_values("anomaly_score",ascending=False)
+s=pd.read_csv("docs/thesis/hasil-run-20261001/meta_alerts_scored.csv").sort_values("anomaly_score",ascending=False)
 base=s[s.escalate.astype(str).str.lower()=="true"].meta_id.tolist()
 freq=VT[:50].mean(0); fm={i:f for i,f in zip(ids,freq)}
 fig,axs=plt.subplots(1,2,figsize=(8.6,3.3))

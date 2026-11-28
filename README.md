@@ -107,7 +107,7 @@ python old_extra.py    # statistik tambahan
 python figures.py      # gambar Bab IV
 ```
 
-Skrip pada folder hasil dijalankan di lingkungan analisis terpisah, sehingga path data di dalamnya perlu disesuaikan sebelum dijalankan ulang. Orkestrator penelitian di repositori ini juga dapat dijalankan langsung:
+Path di skrip relatif terhadap root repositori. Data mentah ditaruh di folder `data/` dan hasil antara di folder `work/`, keduanya tidak disertakan di git. Orkestrator penelitian di repositori ini juga dapat dijalankan langsung:
 
 ```bash
 python main.py --input <file-atau-folder-jsonl> --delta-t auto --seed 42

@@ -4,7 +4,7 @@ from datetime import timedelta
 import numpy as np
 from core import *
 from common import load
-P = {k: load(f"/home/claude/work/exp/{k}.pkl") for k in ("ref", "cal", "new")}
+P = {k: load(f"work/exp/{k}.pkl") for k in ("ref", "cal", "new")}
 out = {}
 GAP = timedelta(minutes=10)
 for cid, kind in (("K1", "rbta"), ("K2", "ctx")):
@@ -43,5 +43,5 @@ for cid, kind in (("K1", "rbta"), ("K2", "ctx")):
         r["esc_frag_count"] = int((frag & e).sum())
     out[cid] = r
     print(cid, {k: v for k, v in r.items()}, flush=True)
-json.dump(out, open("/home/claude/work/cmp/diag_d.json", "w"), indent=1, default=str)
+json.dump(out, open("work/cmp/diag_d.json", "w"), indent=1, default=str)
 print("DONE")

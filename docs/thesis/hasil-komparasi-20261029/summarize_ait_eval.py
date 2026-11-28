@@ -38,7 +38,7 @@ for s, p in d["combos"]["K1"]["per_scenario"].items():
 json.dump(out, open("ait_eval_summary.json", "w"), indent=1)
 # phase type totals
 import pandas as pd
-LAB = pd.read_csv("/mnt/user-data/uploads/rbta + iso/.test-tmp/claude/labels.csv")
+LAB = pd.read_csv("data/labels.csv")
 print({c: out[c]["by_phase"] for c in out})
 print("sev10 on rbta", out["K1"]["by_phase_sev10"], "sev10 on N0", out["N0"]["by_phase_sev10"])
 # union / overlap K1 vs sev10 and R2

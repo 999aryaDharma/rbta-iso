@@ -15,7 +15,7 @@ e=df[df.action=='ESCALATE']
 out['escalated']=e[['agent_name','rule_group_primary','start_time','end_time','alert_count','max_severity','mitre_tactic_count','critical_mitre_tactic_present','anomaly_score','decision']].sort_values('anomaly_score',ascending=False).to_dict(orient='records')
 out['top10_noise_high_groups']=df[df.decision=='NOISE_HIGH'].rule_group_primary.value_counts().head(8).to_dict()
 # corpus characterization from CSV
-c=pd.read_csv("/mnt/user-data/uploads/rbta + iso/.test-tmp/claude/old.csv.gz",usecols=['timestamp_utc','agent_name','rule_group_primary','rule_level','mitre_tactic'],dtype=str,keep_default_na=False)
+c=pd.read_csv("data/old.csv.gz",usecols=['timestamp_utc','agent_name','rule_group_primary','rule_level','mitre_tactic'],dtype=str,keep_default_na=False)
 c['ts']=pd.to_datetime(c.timestamp_utc,utc=True,format='mixed')
 c['lvl']=c.rule_level.astype(int)
 d=c.set_index('ts').resample('D').size()

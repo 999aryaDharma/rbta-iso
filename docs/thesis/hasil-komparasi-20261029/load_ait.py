@@ -1,10 +1,10 @@
 """Canonicalize every AIT-ADS Wazuh alert with the repo canonicalizer and store per scenario."""
 import sys, zipfile, json, pickle, collections
-sys.path.insert(0, "/home/claude/work/repo"); sys.path.insert(0, "/home/claude/work/exp")
+sys.path.insert(0, "."); sys.path.insert(0, "work/exp")
 from src.etl.wazuh_canonicalizer import canonicalize_wazuh_alert
 from common import F
 
-Z = zipfile.ZipFile("/mnt/user-data/uploads/rbta + iso/.test-tmp/claude/ait_ads.zip")
+Z = zipfile.ZipFile("data/ait_ads.zip")
 summary = {}
 for sc in ["fox", "harrison", "russellmitchell", "santos", "shaw", "wardbeck", "wheeler", "wilson"]:
     rows, mitre, rej, seen, dup = [], {}, collections.Counter(), set(), 0

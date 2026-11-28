@@ -3,7 +3,7 @@ import numpy as np, pandas as pd
 from core import *
 from common import load
 
-P = {k: load(f"/home/claude/work/exp/{k}.pkl") for k in ("ref", "cal", "test", "new")}
+P = {k: load(f"work/exp/{k}.pkl") for k in ("ref", "cal", "test", "new")}
 lut = {a.wazuh_alert_id: a for k in P for a in P[k]}
 mitre = pickle.load(open("mitre_id.pkl", "rb"))
 NDAYS = {"test": 61, "new": 74}

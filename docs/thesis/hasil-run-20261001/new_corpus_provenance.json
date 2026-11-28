@@ -1,5 +1,5 @@
 {
-  "source": "/mnt/user-data/uploads/indexer-export",
+  "source": "data/indexer-export",
   "file_count": 131,
   "valid": 2900026,
   "rejected": 0,

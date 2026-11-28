@@ -2,13 +2,13 @@
 Presisi eskalasi baru bermakna kalau lebih tinggi dari angka ini. Juga presisi ketat: eskalasi yang benar-benar memuat alert fase."""
 import sys, json, pickle
 import numpy as np, pandas as pd
-sys.path.insert(0, "/home/claude/work/cmp")
+sys.path.insert(0, "work/cmp")
 from core import *
 from common import F as FIELDS
 from src.contracts.raw_alert import CanonicalRawAlert
 from types import SimpleNamespace as NS
 
-LAB = pd.read_csv("/mnt/user-data/uploads/rbta + iso/.test-tmp/claude/labels.csv")
+LAB = pd.read_csv("data/labels.csv")
 SCEN = ["fox", "harrison", "russellmitchell", "santos", "shaw", "wardbeck", "wheeler", "wilson"]
 KINDS = {"K1": "rbta", "K2": "ctx", "K4": "time"}
 agg_tot = {c: {"units": 0, "units_overlap": 0, "esc": 0, "esc_overlap": 0, "esc_contains_attack": 0} for c in KINDS}

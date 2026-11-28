@@ -11,4 +11,4 @@ Catatan penelitian untuk dosen pembimbing, bukan bagian naskah skripsi.
 | load_ait.py, run_ait.py, run_ait_guard.py -> ait_*.json | AIT-ADS (Zenodo 8263181), 8 skenario, model per skenario dari periode sebelum serangan |
 | prep_mitre.py | Peta id alert ke teknik MITRE untuk fitur asli |
 
-Kode memakai repo pada commit 16ab574. Path di skrip mengikuti lingkungan run (/home/claude/work/...).
+Kode memakai repo pada commit 16ab574. Path di skrip relatif terhadap root repositori. Data mentah ditaruh di folder data/ dan hasil antara di folder work/, keduanya tidak disertakan di git.

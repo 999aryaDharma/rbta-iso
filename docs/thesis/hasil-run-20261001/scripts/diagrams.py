@@ -1,7 +1,7 @@
 """Bab III diagrams (Graphviz), redrawn to match the final implementation. Black & white, print-friendly."""
 import subprocess
 
-OUT = "/home/claude/work/thesis_run/out/fig/"
+OUT = "work/out/fig/"
 HEAD = 'graph [fontname="Liberation Serif", fontsize=11, nodesep=0.25, ranksep=0.28, dpi=300]; node [fontname="Liberation Serif", fontsize=11, shape=box, style=rounded, margin="0.12,0.06"]; edge [fontname="Liberation Serif", fontsize=10, arrowsize=0.6];'
 
 

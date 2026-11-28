@@ -9,7 +9,7 @@ from src.model.threshold import compute_tukey_threshold
 from src.model.decision import evaluate_decision
 from src.model.registry import ModelRegistry
 from src.model.scoring_pipeline import ScoringPipeline
-P=ScoringPipeline(ModelRegistry(base_dir="/home/claude/work/thesis_run/hasil-run-20261001").load_bundle("/home/claude/work/thesis_run/hasil-run-20261001/model"))
+P=ScoringPipeline(ModelRegistry(base_dir="docs/thesis/hasil-run-20261001").load_bundle("docs/thesis/hasil-run-20261001/model"))
 T=load("test.pkl"); R=load("ref.pkl")
 ex={}
 for a in R+T:
@@ -59,7 +59,7 @@ for s in SC:
             "rule_sev_ge10":sum(inst[k]["sev10"] for k in ks),"guard_seed42":sum(inst[k]["g42"] for k in ks),"guard_consensus":sum(inst[k]["gcons"] for k in ks),"merged_with_real_alerts":sum(inst[k]["mixed_with_real"] for k in ks),
             "best_decision_if_not_escalated":pd.Series([sorted(inst[k]["decs"])[0] for k in ks if not inst[k]["esc42"]]).value_counts().to_dict()}
 # cost of simple rule on clean test
-clean=pd.read_csv("/home/claude/work/thesis_run/hasil-run-20261001/meta_alerts_scored.csv")
+clean=pd.read_csv("docs/thesis/hasil-run-20261001/meta_alerts_scored.csv")
 out["cost_rule_sev_ge10_on_test"]=int((clean.max_severity>=10).sum()); out["cost_rule_sev_ge12_on_test"]=int((clean.max_severity>=12).sum())
 out["escalate_total_with_injection_seed42"]=int(sdf.escalate.sum()); out["escalate_total_consensus"]=int(sum(cons.values())); out["escalate_total_guard_seed42"]=int(sum(bool(escd[k] or G[k]) for k in G)); out["escalate_total_guard_cons"]=int(sum(bool(cons[k] or G[k]) for k in G))
 print(json.dumps(out,indent=1,default=str)); json.dump(out,open("exp10_synthetic_guardrail.json","w"),indent=1,default=str)

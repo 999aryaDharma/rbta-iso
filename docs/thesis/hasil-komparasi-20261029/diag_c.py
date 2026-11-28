@@ -12,7 +12,7 @@ from src.contracts.raw_alert import CanonicalRawAlert
 from sklearn.ensemble import IsolationForest
 from src.model.threshold import compute_tukey_threshold
 
-R, C, T = (load(f"/home/claude/work/exp/{k}.pkl") for k in ("ref", "cal", "test"))
+R, C, T = (load(f"work/exp/{k}.pkl") for k in ("ref", "cal", "test"))
 out = {}
 Mk = {kind: {p: aggregate(kind, A) for p, A in (("ref", R), ("cal", C), ("test", T))} for kind in ("rbta", "session")}
 X = {kind: {p: enr_features(Mk[kind][p]) for p in Mk[kind]} for kind in Mk}

@@ -8,7 +8,7 @@ from common import load
 out = {}
 X = {}; META = {}; VOL = {}
 for p in ("ref", "cal", "test", "new"):
-    A = load(f"/home/claude/work/exp/{p}.pkl")
+    A = load(f"work/exp/{p}.pkl")
     days = pd.Series([a.timestamp.date() for a in A])
     VOL[p] = {"alerts": len(A), "days": int(days.nunique()), "alerts_per_day_median": float(days.value_counts().median()),
               "agents": len({a.agent_id for a in A}), "rule_ids": len({a.rule_id for a in A}),

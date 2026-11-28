@@ -2,7 +2,7 @@
 import sys, time, pickle
 from datetime import timedelta
 import numpy as np, pandas as pd
-sys.path.insert(0, "/home/claude/work/repo"); sys.path.insert(0, "/home/claude/work/exp")
+sys.path.insert(0, "."); sys.path.insert(0, "work/exp")
 from sklearn.preprocessing import RobustScaler
 from sklearn.ensemble import IsolationForest
 from sklearn.metrics import silhouette_score

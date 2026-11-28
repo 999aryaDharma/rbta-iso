@@ -6,7 +6,7 @@ from src.rbta.reorder_buffer import LosslessReorderBuffer
 from src.runners.batch_runner import BatchResearchRunner
 from src.model.registry import ModelRegistry
 from src.model.scoring_pipeline import ScoringPipeline
-P=ScoringPipeline(ModelRegistry(base_dir="/home/claude/work/thesis_run/hasil-run-20261001").load_bundle("/home/claude/work/thesis_run/hasil-run-20261001/model"))
+P=ScoringPipeline(ModelRegistry(base_dir="docs/thesis/hasil-run-20261001").load_bundle("docs/thesis/hasil-run-20261001/model"))
 A=load("test.pkl"); DT=timedelta(minutes=10)
 def stream(flush):
     buf=LosslessReorderBuffer(capacity=50); eng=RBTAEngine(base_delta_t=DT,adaptive=True); em=[]

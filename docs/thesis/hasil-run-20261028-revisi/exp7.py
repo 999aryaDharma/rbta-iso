@@ -16,9 +16,9 @@ for sd in range(50):
     votes[sd]=esc((-m.score_samples(Xt)-lo)/(hi-lo),th,T)
 V=np.array([votes[s] for s in range(50)])
 freq=V.mean(0)
-base=set(pd.read_csv("/home/claude/work/thesis_run/hasil-run-20261001/meta_alerts_scored.csv").query("escalate==True").meta_id) if False else None
+base=set(pd.read_csv("docs/thesis/hasil-run-20261001/meta_alerts_scored.csv").query("escalate==True").meta_id) if False else None
 import pandas as pd
-sc_csv=pd.read_csv("/home/claude/work/thesis_run/hasil-run-20261001/meta_alerts_scored.csv")
+sc_csv=pd.read_csv("docs/thesis/hasil-run-20261001/meta_alerts_scored.csv")
 B=set(sc_csv.loc[sc_csv.escalate.astype(str).str.lower()=="true","meta_id"])
 out={"n_seeds":50,"escalate_count_per_seed":V.sum(1).tolist(),"freq_hist":{f">={k/10:.1f}":int((freq>=k/10).sum()) for k in range(1,11)}}
 # consensus stability across disjoint batches of 10 seeds

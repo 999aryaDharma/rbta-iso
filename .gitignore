@@ -170,3 +170,4 @@ deploy/ct/config/agent_criticality.json
 .agents/
 .codex/
 docs/thesis/**/__pycache__/
+work/

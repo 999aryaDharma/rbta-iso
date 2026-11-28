@@ -16,4 +16,4 @@ Semua uji memakai commit 16ab5741233f, data yang sama dengan run 1 Okt 2026, dan
 | (inline) | Biaya aturan pengaman di test dan validasi | exp11_guardrail_cost.json | 4.7.6 |
 | figs.py | Gambar 4.7 (4 skenario) dan Gambar 4.15 | fig/ | - |
 
-Path di skrip mengikuti lingkungan run (/home/claude/work/...). Sesuaikan path sebelum menjalankan ulang.
+Path di skrip relatif terhadap root repositori. Data mentah ditaruh di folder data/ dan hasil antara di folder work/, keduanya tidak disertakan di git.

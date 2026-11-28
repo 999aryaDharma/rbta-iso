@@ -9,7 +9,7 @@ from src.model.threshold import compute_tukey_threshold
 from src.model.decision import evaluate_decision
 from src.model.registry import ModelRegistry
 from src.model.scoring_pipeline import ScoringPipeline
-P=ScoringPipeline(ModelRegistry(base_dir="/home/claude/work/thesis_run/hasil-run-20261001").load_bundle("/home/claude/work/thesis_run/hasil-run-20261001/model"))
+P=ScoringPipeline(ModelRegistry(base_dir="docs/thesis/hasil-run-20261001").load_bundle("docs/thesis/hasil-run-20261001/model"))
 T=load("test.pkl"); R=load("ref.pkl")
 ex={}
 for a in R+T:

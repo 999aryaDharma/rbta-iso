@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import ks_2samp
 
-sys.path.insert(0, "/home/claude/work")
+sys.path.insert(0, ".")
 from thesis_run.loaders import load_new_jsonl
 from src.runners.batch_runner import BatchResearchRunner
 from src.evaluation.fixed_window_baseline import run_fixed_window_baseline
@@ -24,7 +24,7 @@ from src.features.extractor import FEATURE_COLUMNS
 from src.model.registry import ModelRegistry
 from src.model.scoring_pipeline import ScoringPipeline
 
-OUT = Path("/home/claude/work/thesis_run/out")
+OUT = Path("work/out")
 RUN = OUT / "old_main"
 dt_min = json.load(open(RUN / "phase_a_results.json"))["selected_delta_t_minutes"]
 mv = "rbta-if-thesis-v1"
@@ -32,7 +32,7 @@ mv = "rbta-if-thesis-v1"
 bundle = ModelRegistry(base_dir=RUN / "models", explicit_version=mv).load_bundle(mv)
 
 t = time.time()
-alerts, prov = load_new_jsonl("/mnt/user-data/uploads/indexer-export")
+alerts, prov = load_new_jsonl("data/indexer-export")
 prov.pop("files_detail", None)
 prov["load_seconds"] = round(time.time() - t, 1)
 json.dump(prov, open(OUT / "new_corpus_provenance.json", "w"), indent=2)

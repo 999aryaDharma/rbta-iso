@@ -5,7 +5,7 @@ from src.runners.batch_runner import BatchResearchRunner
 from src.evaluation.contextual_fixed_baseline import run_contextual_fixed_window_baseline
 from src.model.registry import ModelRegistry
 from src.model.scoring_pipeline import ScoringPipeline
-B=ModelRegistry(base_dir="/home/claude/work/thesis_run/hasil-run-20261001").load_bundle("/home/claude/work/thesis_run/hasil-run-20261001/model")
+B=ModelRegistry(base_dir="docs/thesis/hasil-run-20261001").load_bundle("docs/thesis/hasil-run-20261001/model")
 P=ScoringPipeline(B)
 out={}
 for name in ["test","new"]:
